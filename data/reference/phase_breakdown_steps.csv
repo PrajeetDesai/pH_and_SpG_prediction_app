@@ -1,0 +1,103 @@
+Group,Unit,Procedure,Operation,Code,Description,Category,From,To,Target_min,Target_s,Target_qty,UOM
+,Sorbitol Weigh Tank T-131,SORBITOL,SORBITOL SLURRY,STR,Tare and initialize Sorbitol Weigh Tank,Initialization,–,–,0.17,10,0,Kg
+DOSING,Sorbitol Weigh Tank T-131,SORBITOL,ADD Sorbitol,ADD,Automatic dosing of Bulk Sorbitol 70%,Automatic Dosing,Tank Farm,Sorbitol Tank,8.0,480,1099.85,Kg
+,Sorbitol Weigh Tank T-131,SORBITOL,ADD Sorbitol,AGT,Start agitator during sorbitol transfer,Agitation,–,–,56.0,3360,80.0 -> 40.0,%
+,Sorbitol Weigh Tank T-131,SORBITOL,MAN ADD SORBITOL,MAN,Manual hand addition of Sodium Bicarbonate (2 bags x 13kg),Manual Addition,2 SBC Bags,Sorbitol Tank,2.0,120,26,Kg
+,Sorbitol Weigh Tank T-131,SORBITOL,SRB MIXING TIME,TIM,Timed dissolution mixing of Sorbitol & Bicarbonate,Mixing & Dissolution,–,–,15.0,900,900,Secs
+,Sorbitol Weigh Tank T-131,SORBITOL,SRB MIXING TIME,SPS,Ramp down and stop Sorbitol Tank agitator,Agitation,–,–,0.17,10,40.0 -> 0.0,%
+,DI Water Weigh Tank T-135,CP HOT WATER,WATER SLURRY,STR,Tare and initialize DI Water Weigh Tank,Initialization,–,–,0.17,10,0,Kg
+DOSING,DI Water Weigh Tank T-135,CP HOT WATER,WATER SLURRY,ADD,Automatic dosing of Purified Hot Water (82°C),Automatic Dosing,Utility,Hot Water Tank,2.5,150,486.46,Kg
+,DI Water Weigh Tank T-135,CP HOT WATER,WATER SLURRY,AGT,Start agitator during water slurry compounding,Agitation,–,–,50.0,3000,60.0 -> 20.0,%
+,DI Water Weigh Tank T-135,CP HOT WATER,MAN ADD WATER,MAN,Manual hand addition of Potassium Nitrate (2 x 13kg),Manual Addition,2 PN Bags,Hot Water Tank,1.5,90,26,Kg
+,DI Water Weigh Tank T-135,CP HOT WATER,MAN ADD WATER,TIM,Dissolution mixing timer for Potassium Nitrate,Mixing & Dissolution,–,–,5.0,300,300,Secs
+,DI Water Weigh Tank T-135,CP HOT WATER,MAN ADD WATER,MAN,Manual addition of Sodium Monofluorophosphate (3 bags) & Saccharin,Manual Addition,3 SMFP + 1 Saccharin Bags,Hot Water Tank,3.0,180,53.55 (39.51 NaMFP + 14.04 Sacc),Kg
+,DI Water Weigh Tank T-135,CP HOT WATER,MAN ADD WATER,TIM,Dissolution mixing timer for NaMFP and Saccharin,Mixing & Dissolution,–,–,5.0,300,300,Secs
+DOSING,DI Water Weigh Tank T-135,CP HOT WATER,ADD SORBITOL,ADD,Automatic dosing of second charge of Sorbitol 70%,Automatic Dosing,Tank Farm,Hot Water Tank,4.67,280,460.15,Kg
+,DI Water Weigh Tank T-135,CP HOT WATER,MAN ADD WATER,MAN,Manual hand addition of L-Arginine Active (6 bags x 13kg),Manual Addition,6 L-Arginine Bags,Hot Water Tank,6.0,360,78,Kg
+,DI Water Weigh Tank T-135,CP HOT WATER,MAN ADD WATER,TIM,Final dissolution mixing timer for L-Arginine slurry,Mixing & Dissolution,–,–,10.0,600,600,Secs
+,DI Water Weigh Tank T-135,CP HOT WATER,MAN ADD WATER,SPS,Ramp down DI Water Tank agitator to stop,Agitation,–,–,0.17,10,20.0 -> 0.0,%
+,Bag Dump Hopper BD-110,GUM DOSING,GUM DOSING,STR,Tare Bag Dump Hopper scale,Initialization,–,–,0.17,10,0,Kg
+,Bag Dump Hopper BD-110,GUM DOSING,GUM DOSING,MAN,"Dump Sodium Carboxymethyl Cellulose (CMC, 2 x 13kg)",Manual Addition,2 CMC Bags,Bag Dump Hopper,2.0,120,26,Kg
+,Bag Dump Hopper BD-110,GUM DOSING,GUM DOSING,MAN,Dump Xanthan Gum powder (10.4 kg),Manual Addition,1 Xanthan Gum Bag,Bag Dump Hopper,1.0,60,10.4,Kg
+,Gel Weigh Tank T-133,GEL TANK,GEL PREPARATION,STR,Tare and initialize Gel Preparation Reactor,Initialization,–,–,0.17,10,35,Kg
+TRANSFER,Gel Weigh Tank T-133,GEL TANK,GEL PREPARATION,XFR,Transfer Sorbitol Slurry from T-131 to Gel Tank T-133,Transfer,Sorbitol Slurry,Gel Tank,4.0,240,1125.85,Kg
+,Gel Weigh Tank T-133,GEL TANK,GEL PREPARATION,HEA,Initiate steam jacket heating for Gel batch,Heating,–,–,33.33,2000,52.0 (Recipe) / 62.0 (Actual),C
+,Gel Weigh Tank T-133,GEL TANK,GEL PREPARATION,AGT,Run Gel Tank low-shear anchor agitator,Agitation,–,–,60.0,3600,30.0 -> 20.0,%
+,Gel Weigh Tank T-133,GEL TANK,GUM WTR XFR,WAH,Wait for temperature interlock before gum transfer,Heating Hold,–,–,10.0,600,52.5,C
+,Gel Weigh Tank T-133,GEL TANK,GUM WTR XFR,VAC,Pull vacuum in Gel Tank for powder eductor induction,Vacuum Pull,–,–,20.0,1200,-425,mmHg
+,Gel Weigh Tank T-133,GEL TANK,GUM WTR XFR,WAV,Wait for vacuum interlock before opening eductor,Vacuum Hold,–,–,1.0,60,-400,mmHg
+,Gel Weigh Tank T-133,GEL TANK,GUM WTR XFR,AGD,Start high-shear disperser for gum hydration,High Shear Dispersion,–,–,40.0,2400,50.0 -> 100.0,%
+ADDITION BY VACCUM,Gel Weigh Tank T-133,GEL TANK,GUM WTR XFR,XFR,Vacuum induct dry CMC/Xanthan Gums via Eductor Hopper,Powder Induction,Gum,Gel Tank,13.33,800,36.4,Kg
+TRANSFER,Gel Weigh Tank T-133,GEL TANK,GUM WTR XFR,XFR,Transfer Water/Active Slurry from T-135 into Gel Tank,Transfer,Water Slurry from Water Tank,Gel Tank,15.0,900,1104.48,Kg
+,Gel Weigh Tank T-133,GEL TANK,GUM WTR XFR,SPD,"Step up disperser speed to 70% then 100%, agitator to 80%",High Shear Dispersion,–,–,2.0,120,70.0 -> 100.0,%
+,Gel Weigh Tank T-133,GEL TANK,GEL COOKING,TIM,Short de-aeration hold under vacuum before cooking,Vacuum De-Aeration,–,–,2.0,120,120,Secs
+,Gel Weigh Tank T-133,GEL TANK,GEL COOKING,VSP/HSP,Vent vacuum to 0 mmHg and set steam heat setpoint to 60°C,Atmospheric Vent & Heat,–,–,0.17,10,0.0 mmHg / 60.0°C,mmHg / C
+,Gel Weigh Tank T-133,GEL TANK,GEL COOKING,WAH,Wait for gel temperature to reach 62°C cooking threshold,Heating Hold,–,–,0.17,10,62,C
+COOKING PHASE,Gel Weigh Tank T-133,GEL TANK,GEL COOKING,TIM,GEL COOKING & COMPLETE POLYMER HYDRATION TIMER,Gel Cooking,–,–,20.0,1200,1200,Secs
+,Gel Weigh Tank T-133,GEL TANK,GEL COOKING,SPD/SPS,"Stop disperser (0%), reduce agitator to hold speed (20%)",Agitation,–,–,0.17,10,0.0% SPD / 20.0% SPS,%
+TRANSFER,Gel Weigh Tank T-133,N-SILICATE XFR,N-Sil to GEL,XFR,"Transfer Sodium Silicate (Part 1, 52 kg) into Gel Tank",Transfer,Na Silicate(52 Kg),Gel Tank,0.75,45,52,Kg
+,Gel Weigh Tank T-133,N-SILICATE XFR,N-Sil to GEL,AGD/SPS,High shear mixing of Sodium Silicate with Gel (Disperser 100%),High Shear Dispersion,–,–,4.67,280,100.0% AGD / 40.0% SPS,%
+TRANSFER,Gel Weigh Tank T-133,GEL TANK,WATER FLUSH,XFR,Transfer second silicate rinse / Purified Water Flush (26 kg),Transfer,Water Flush,Gel Tank,0.5,30,26,Kg
+FINAL GEL TANK MIXING,Gel Weigh Tank T-133,GEL TANK,WATER FLUSH,TIM,Timed incorporation mix of silicate rinse into gel,Mixing & Dissolution,–,–,3.0,180,180,Secs
+,Gel Weigh Tank T-133,GEL TANK,WATER FLUSH,SPD/SPS,Stop disperser and agitator; Gel Phase Complete (~2345 kg),Agitation,–,–,0.17,10,0.0% SPD / 0.0% SPS,%
+,Benzyl Alcohol Weigh Tank T-150,BENZYL ALCOHOL,BENZYL ALCOHOL,STR,Tare Benzyl Alcohol Weigh Tank,Initialization,–,–,0.17,10,0,Kg
+DOSING,Benzyl Alcohol Weigh Tank T-150,BENZYL ALCOHOL,Add Benz Alc,ADD,Automatic dosing of Benzyl Alcohol preservative,Automatic Dosing,15.6 Kg Benzyl Alcohol,Benzyl Alcohol Tank,8.0,480,15.6,Kg
+,Abrasive Silica Tank T-343 ,ABS SILICA,ABS SILICA,STR,Tare Silica Powder Weigh Tank,Initialization,–,–,0.17,10,0,Kg
+DOSING,Abrasive Silica Tank T-343 ,ABS SILICA,ABS SILICA,ADD,Dose Silica-Thickener M01885 powder,Automatic Dosing,52 Kg Silica Thickner,Silica Tank,6.0,360,52,Kg
+,TiO2 Weigh Hopper T-347 ,TIO2,TIO2,STR,Tare Titanium Dioxide Weigh Hopper,Initialization,–,–,0.17,10,0,Kg
+,TiO2 Weigh Hopper T-347 ,TIO2,TIO2,MAN,Manual addition of TiO2 Whitener (4 bags x 13kg),Manual Addition,4 TiO2 Bags,TiO2 Weigh Hopper,8.0,480,52,Kg
+,Liquid SLS Weigh Tank T-148,SLS,SLS,STR,Tare Liquid SLS Weigh Tank,Initialization,–,–,0.17,10,0,Kg
+DOSING,Liquid SLS Weigh Tank T-148,SLS,ADD SLS,ADD,Automatic dosing of Liquid SLS surfactant (foaming agent),Automatic Dosing,390.78 Kg Liquid Sls,Liquid SLS Tank,4.0,240,390.78,Kg
+,Abrasive Powder Tank T-342 ,ABS PCC/RNCC,PCC ADDITION,STR,Tare Heavy Chalk / Abrasive Weigh Tank,Initialization,–,–,0.17,10,0,Kg
+DOSING,Abrasive Powder Tank T-342 ,ABS PCC/RNCC,PCC ADDITION,ADD,"Dose Precipitated Calcium Carbonate (PCC, 2 splits)",Automatic Dosing,PCC In 2 Split,Abrasive Tank,15.0,900,1092,Kg
+DOSING,Abrasive Powder Tank T-342 ,ABS PCC/RNCC,RNCC ADDITION,ADD,"Dose Refined Natural Calcium Carbonate (RNCC, 2 splits)",Automatic Dosing,RNCC In 2 Split,Abrasive Tank,16.67,1000,1222,Kg
+,NaOH/Na Silicate Tank TT-134,N-SILICATE,N-SILICATE ADD,STR,Tare Na Silicate Weigh Tank,Initialization,–,–,0.17,10,0,Kg
+DOSING,NaOH/Na Silicate Tank T-134,N-SILICATE,ADD N-SILICATE,ADD,Automatic dosing of N-Silicate solution,Automatic Dosing,Na-Silicate,NaOH/Na Silicate Tank,7.0,420,52,Kg
+DOSING,NaOH/Na Silicate Tank T-134,N-SILICATE,WATER FLUSH,ADD,Automatic dosing of Purified Water flush charge,Automatic Dosing,Purifies Water Flush,NaOH/Na Silicate Tank,0.5,30,26,Kg
+,Flavor Weigh Tank T-345,FLAVOR,FLAVOR,STR,Tare Flavor Weigh Tank,Initialization,–,–,0.17,10,0,Kg
+DOSING,Flavor Weigh Tank T-345,FLAVOR,ADD Flavour,ADD,Automatic dosing of CDC Fresh Mint Flavor oil,Automatic Dosing,CDC Fresh Mint Flavor,Flavor Weigh Tank,6.0,360,57.2,Kg
+TRANSFER,Flavor Weigh Tank T-345,FLAVOR,FLAVOR MIXING,XFR,Transfer Benzyl Alcohol from T-350 into Flavor Tank,Transfer,Benzyl Alcohol Tank,Flavor Weigh Tank,1.5,90,15.6,Kg
+,Flavor Weigh Tank T-345,FLAVOR,FLAVOR MIXING,AGT,Run Flavor Tank agitator at 80% speed,Agitation,–,–,3.33,200,80,%
+,Flavor Weigh Tank T-345,FLAVOR,FLAVOR MIXING,TIM,Timed homogenization of Mint Flavor & Benzyl Alcohol,Mixing & Dissolution,–,–,3.0,180,180,Secs
+,Flavor Weigh Tank T-345,FLAVOR,FLAVOR MIXING,SPS,Stop Flavor Tank agitator; Flavor Premix Complete (72.8 kg),Agitation,–,–,0.17,10,0,%
+,Liyuan Main Vacuum Mixer T-153,LIYUAN MIXER,LIYUAN MIXER,STR,Initialize and tare Liyuan Main Mixer (3000L),Initialization,–,–,0.17,10,137.0 (Tare),Kg
+,Liyuan Main Vacuum Mixer T-153,LIYUAN MIXER,LIYUAN MIXER,VAC,Pull main vacuum inside Liyuan Mixer body,Vacuum Pull,–,–,55.0,3300,-575.00 (Target) / -704.0 (Actual),mmHg
+,Liyuan Main Vacuum Mixer T-153,GEL TO LI-YUAN,GEL TRANSFER,WAV,Wait for initial vacuum interlock before Gel induction,Vacuum Hold,–,–,1.5,90,-550,mmHg
+TRANSFER,Liyuan Main Vacuum Mixer T-153,GEL TO LI-YUAN,GEL TRANSFER,XFR,Vacuum transfer hot cooked Gel from T-133 into Liyuan Mixer,Transfer,Gel From Gel Tank,LiYuan Mixer,5.0,300,2344.73,Kg
+,Liyuan Main Vacuum Mixer T-153,GEL TO LI-YUAN,GEL TRANSFER,AGT,Run Liyuan Main Planetary Agitator at 100% full speed,Agitation,–,–,50.0,3000,100,%
+,Liyuan Main Vacuum Mixer T-153,GEL TO LI-YUAN,GEL TRANSFER,SCR,Run Teflon Wall Scraper blades at 100% speed,Wall Scraping,–,–,50.0,3000,100,%
+,Liyuan Main Vacuum Mixer T-153,GEL TO LI-YUAN,GEL TRANSFER,HOM,Run Bottom High-Shear Rotor-Stator Homogenizer at 100%,High Shear Homogenization,–,–,50.0,3000,100,%
+COOLING PHASE,Liyuan Main Vacuum Mixer T-153,GEL TO LI-YUAN,GEL TRANSFER,COL,Initiate cooling water circulation through vessel jacket,Jacket Cooling,–,–,50.0,3000,40,C
+,Liyuan Main Vacuum Mixer T-153,LIYUAN MIXER,SILICA TO LIYUAN,VSP/WAV,Set vacuum setpoint & wait for Silica induction (-530 mmHg),Vacuum Hold,–,–,0.17,10,-530.00 VSP / -525.00 WAV,mmHg
+POWDER INDUCTION,Liyuan Main Vacuum Mixer T-153,LIYUAN MIXER,SILICA TO LIYUAN,XFR,Vacuum induct Silica-Thickener powder from T-343,Powder Induction,Silica thickner from Silica Tank,LiYuan Mixer,3.33,200,52,Kg
+,Liyuan Main Vacuum Mixer T-153,LIYUAN MIXER,SILICA TO LIYUAN,TIM,Disperse and incorporate Silica powder into gel matrix,High Shear Mixing,–,–,3.0,180,180,Secs
+POWDER INDUCTION,Liyuan Main Vacuum Mixer T-153,LIYUAN MIXER,CHALK TO LIYUAN,VSP/WAV,Set vacuum & wait for 1st Chalk split (-530 mmHg),Vacuum Hold,–,–,0.17,10,-530.00 VSP / -525.00 WAV,mmHg
+,Liyuan Main Vacuum Mixer T-153,LIYUAN MIXER,CHALK TO LIYUAN,XFR,Vacuum induct Precipitated Calcium Carbonate (PCC Split 1),Powder Induction,PCC Split 1 From Abrasive Tank,LiYuan Mixer,2.33,140,550,Kg
+,Liyuan Main Vacuum Mixer T-153,LIYUAN MIXER,CHALK TO LIYUAN,TIM,Disperse PCC Split 1 under vacuum,High Shear Mixing,–,–,2.0,120,120,Secs
+,Liyuan Main Vacuum Mixer T-153,LIYUAN MIXER,CHALK TO LIYUAN,VSP/WAV,Set vacuum & wait for 2nd Chalk split (-530 mmHg),Vacuum Hold,–,–,0.17,10,-530.00 VSP / -525.00 WAV,mmHg
+POWDER INDUCTION,Liyuan Main Vacuum Mixer T-153,LIYUAN MIXER,CHALK TO LIYUAN,XFR,Vacuum induct Precipitated Calcium Carbonate (PCC Split 2),Powder Induction,PCC Split 2 From Abrasive Tank,LiYuan Mixer,2.33,140,550,Kg
+,Liyuan Main Vacuum Mixer T-153,LIYUAN MIXER,CHALK TO LIYUAN,TIM,Disperse PCC Split 2 under vacuum,High Shear Mixing,–,–,2.0,120,120,Secs
+,Liyuan Main Vacuum Mixer T-153,LIYUAN MIXER,TiO2 TO LIYUAN,VSP/WAV,Set vacuum & wait for TiO2 induction (-550 mmHg),Vacuum Hold,–,–,0.17,10,-550.00 VSP / -525.00 WAV,mmHg
+POWDER INDUCTION,Liyuan Main Vacuum Mixer T-153,LIYUAN MIXER,TiO2 TO LIYUAN,XFR,Vacuum induct Titanium Dioxide Whitener from T-347,Powder Induction,TiO2 Powder From Tank,LiYuan Mixer,1.33,80,52,Kg
+,TiO2 Weigh Hopper T-347,TIO2,TiO2 Flush,TIM,Air blast purge flushes of TiO2 line (2 pulses x 5s),Air Purge,–,–,0.17,10,5.00 Secs x 2,Secs
+,Liyuan Main Vacuum Mixer T-153,LIYUAN MIXER,TiO2 TO LIYUAN,TIM,Disperse TiO2 whitener thoroughly across paste,High Shear Mixing,–,–,1.0,60,60,Secs
+COOLING PROCESS,Liyuan Main Vacuum Mixer T-153,LIYUAN MIXER,SLS DOSING,WAC,COOLING INTERLOCK CHECK: Wait for temp <= 52.0°C before SLS,Cooling Hold,–,–,0.17,10,52.00 (Actual: 41.6 - 49.9),C
+,Liyuan Main Vacuum Mixer T-153,LIYUAN MIXER,SLS DOSING,VSP/WAV,Set vacuum & wait for SLS addition (-530 / -520 mmHg),Vacuum Hold,–,–,0.17,10,-530.00 VSP / -520.00 WAV,mmHg
+DOSING by Vaccum,Liyuan Main Vacuum Mixer T-153,LIYUAN MIXER,SLS DOSING,XFR,Vacuum induct Liquid SLS Surfactant (Foaming Agent) from T-148,Liquid Dosing,Liquid SLS from Tank,LiYuan Mixer,2.0,120,390.78,Kg
+,Liyuan Main Vacuum Mixer T-153,LIYUAN MIXER,SLS DOSING,TIM,Controlled shear incorporation of SLS surfactant,Mixing & Emulsification,–,–,3.0,180,180,Secs
+,Liyuan Main Vacuum Mixer T-153,LIYUAN MIXER,CHALK TO LIYUAN,VSP/WAV,Set vacuum & wait for Heavy RNCC Chalk (-530 / -520 mmHg),Vacuum Hold,–,–,0.17,10,-530.00 VSP / -520.00 WAV,mmHg
+POWDER INDUCTION,Liyuan Main Vacuum Mixer T-153,LIYUAN MIXER,CHALK TO LIYUAN,XFR,Vacuum induct Refined Natural Calcium Carbonate (RNCC Chalk),Powder Induction,RNCC From Abrasive Tank,LiYuan Mixer,3.33,200,1214,Kg
+,Liyuan Main Vacuum Mixer T-153,LIYUAN MIXER,CHALK TO LIYUAN,TIM,High-load compounding mix of Heavy RNCC Chalk,High Load Compounding,–,–,4.0,240,240,Secs
+COOLING PROCESS,Liyuan Main Vacuum Mixer T-153,LIYUAN MIXER,FLAVOR DOSING,WAC,COOLING INTERLOCK CHECK: Wait for temp <= 46.0°C before Flavor,Cooling Hold,–,–,0.17,10,46,C
+,Liyuan Main Vacuum Mixer T-153,LIYUAN MIXER,FLAVOR DOSING,VSP/WAV,Set vacuum & wait for Flavor induction (-520 / -510 mmHg),Vacuum Hold,–,–,0.17,10,-520.00 VSP / -510.00 WAV,mmHg
+DOSING by Vaccum,Liyuan Main Vacuum Mixer T-153,LIYUAN MIXER,FLAVOR DOSING,XFR,Vacuum transfer CDC Fresh Mint Flavor Premix from T-345,Liquid Dosing,Flavor from Flavor Tank,LiYuan Mixer,2.5,150,72.8,Kg
+,Liyuan Main Vacuum Mixer T-153,LIYUAN MIXER,FLAVOR DOSING,TIM,Disperse volatile mint flavor oils throughout paste,Mixing & Emulsification,–,–,3.0,180,180,Secs
+,Liyuan Main Vacuum Mixer T-153,LIYUAN MIXER,FINAL MIXING,VSP,Ramp vacuum to maximum deep de-aeration setpoint (-750 mmHg),Deep Vacuum Pull,–,–,2.0,120,-700.0 -> -750.0,mmHg
+,Liyuan Main Vacuum Mixer T-153,LIYUAN MIXER,FINAL MIXING,WAV,Wait for vacuum to cross -695.0 mmHg threshold,Deep Vacuum Verification,–,–,0.25,15,-695.00 (Actual: -695.6 to -696.0),mmHg
+FINAL MIXING IN MIXER,Liyuan Main Vacuum Mixer T-153,LIYUAN MIXER,FINAL MIXING,TIM,CRITICAL FINAL DE-AERATION & HOMOGENIZATION UNDER VACUUM,Deep Vacuum De-Aeration,–,–,10.0,600,600.00 (10.00 min at -695 mmHg),Secs
+,Liyuan Main Vacuum Mixer T-153,LIYUAN MIXER,FINAL MIXING,SPA/SPS/SPH,"Stop all drives (Agitator 0%, Scraper 0%, Homogenizer 0%, Vent 0)",Process Completion,–,–,0.17,10,0.0% Speed / 0.0 mmHg Vent,% / mmHg
+,Liyuan Main Vacuum Mixer T-153,LIYUAN MIXER,BATCH KRS CHECK,LOT,Generate and register Batch Lot Record in MES,Data Logging,–,–,0.08,5,Lot ID Created,-
+,Liyuan Main Vacuum Mixer T-153,LIYUAN MIXER,BATCH KRS CHECK,PHC,Perform in-process pH laboratory quality check,Quality Verification,–,–,4.0,240,9.65,pH
+,Liyuan Main Vacuum Mixer T-153,LIYUAN MIXER,BATCH KRS CHECK,SPG,Perform in-process Specific Gravity / Density quality check,Quality Verification,–,–,0.25,15,1.62,gm/cc
+,Liyuan Main Vacuum Mixer T-153,LIYUAN MIXER,TRANSFER CREAM,CNF,QA Operator authorization and batch release confirmation,Authorization,–,–,0.17,10,Batch Release Approved,-
+TRANSFER BATCH,Drop Tank T-141,LIYUAN MIXER,TRANSFER CREAM,XFR,Pump discharge finished toothpaste to Drop Tank T-141,Discharge Transfer,LiYuan Mixer,DROP TANK,6.0,360,5200,Kg

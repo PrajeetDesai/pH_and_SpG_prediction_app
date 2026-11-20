@@ -1,0 +1,4228 @@
+{
+ "source": "MES exports of 283 real batches (CDC_AUG_FROM_4501)",
+ "built_at": "2026-11-14 13:25",
+ "n_batches": 283,
+ "trains": {
+  "INOCM1": {
+   "n_batches": 65,
+   "units": {
+    "ABS PCC/RNCC": "Abrasive Powder Tank T-142",
+    "ABS SILICA": "Abrasive Powder Tank T-143",
+    "BENZYL ALCOHOL": "Benzyl Alcohol Weigh Tank T-150",
+    "CP HOT WATER": "DI Water Weigh Tank T-135",
+    "FLAVOR": "Flavor Weigh Tank T-145",
+    "GEL TANK": "GEL Weigh Tank T-133",
+    "GEL TO LI-YUAN": "Liyuan Mixer Weigh Tank T-153",
+    "GUM DOSING": "Bag Dump Hopper BD-110",
+    "LIYUAN MIXER": "Liyuan Mixer Weigh Tank T-153",
+    "N-SILICATE": "NaOH/NA Weigh Tank T-134",
+    "N-SILICATE XFR": "GEL Weigh Tank T-133",
+    "SLS": "Liquid SLS Weigh Tank T-148",
+    "SORBITOL": "Sorbitol Weigh Tank T-131",
+    "TIO2": "TiO2 Weigh Hopper T-147",
+    "WATER FLUSH": "NaOH/NA Weigh Tank T-134",
+    "FLAVOR MIXING": "Flavor Weigh Tank T-145"
+   },
+   "quality": {
+    "ABS PCC/RNCC|PCC ADDITION|ADD / PRECIPITATED CALCIUM CARBONATE|M06228 QTY2.ACTUAL|VALUE": {
+     "ideal": 1090.6,
+     "target": 1092.0,
+     "lo_off": 6.1,
+     "hi_off": 6.1,
+     "uom": "Kg",
+     "n": 33
+    },
+    "ABS PCC/RNCC|PCC ADDITION|ADD / PRECIPITATED CALCIUM CARBONATE|M06228.IN.ACTUAL|MATERIAL": {
+     "ideal": 1091.6,
+     "target": 1092.0,
+     "lo_off": 6.9,
+     "hi_off": 6.9,
+     "uom": "Kg",
+     "n": 33
+    },
+    "ABS PCC/RNCC|RNCC ADDITION|ADD / REFINED NATURAL CALCIUM CARBONATE|M14666 QTY2.ACTUAL|VALUE": {
+     "ideal": 1221.2,
+     "target": 1222.0,
+     "lo_off": 17.7,
+     "hi_off": 17.7,
+     "uom": "Kg",
+     "n": 33
+    },
+    "ABS PCC/RNCC|RNCC ADDITION|ADD / REFINED NATURAL CALCIUM CARBONATE|M14666.IN.ACTUAL|MATERIAL": {
+     "ideal": 1221.7,
+     "target": 1222.0,
+     "lo_off": 17.5,
+     "hi_off": 17.5,
+     "uom": "Kg",
+     "n": 33
+    },
+    "ABS SILICA|ABS SILICA|ADD / SILICA-THICKENER|M01885 QTY2.ACTUAL|VALUE": {
+     "ideal": 51.53,
+     "target": 52.0,
+     "lo_off": 2.46,
+     "hi_off": 2.46,
+     "uom": "Kg",
+     "n": 34
+    },
+    "ABS SILICA|ABS SILICA|ADD / SILICA-THICKENER|M01885.IN.ACTUAL|MATERIAL": {
+     "ideal": 51.52,
+     "target": 52.0,
+     "lo_off": 1.75,
+     "hi_off": 1.75,
+     "uom": "Kg",
+     "n": 36
+    },
+    "BENZYL ALCOHOL|ADD BENZ ALC|ADD / BENZYL ALCOHOL|M07470 QTY2.ACTUAL|VALUE": {
+     "ideal": 15.9,
+     "target": 15.6,
+     "lo_off": null,
+     "hi_off": 21.7,
+     "uom": "Kg",
+     "n": 33
+    },
+    "BENZYL ALCOHOL|ADD BENZ ALC|ADD / BENZYL ALCOHOL|M07470.IN.ACTUAL|MATERIAL": {
+     "ideal": 15.586,
+     "target": 15.6,
+     "lo_off": 0.353,
+     "hi_off": 0.353,
+     "uom": "Kg",
+     "n": 36
+    },
+    "CP HOT WATER|ADD SORBITOL|ADD / SORBITOL|M06523 QTY2.ACTUAL|VALUE": {
+     "ideal": 460.02,
+     "target": 460.15,
+     "lo_off": 1.59,
+     "hi_off": 1.58,
+     "uom": "Kg",
+     "n": 36
+    },
+    "CP HOT WATER|ADD SORBITOL|ADD / SORBITOL|M06523.IN.ACTUAL|MATERIAL": {
+     "ideal": 460.01,
+     "target": 460.15,
+     "lo_off": 1.15,
+     "hi_off": 1.15,
+     "uom": "Kg",
+     "n": 38
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN / POTASSIUM NITRATE|M05495 QTY2.ACTUAL|VALUE": {
+     "ideal": 13.02,
+     "target": 13.0,
+     "lo_off": 1.47,
+     "hi_off": 1.47,
+     "uom": "Kg",
+     "n": 33
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN / POTASSIUM NITRATE|M05495.IN.ACTUAL|MATERIAL": {
+     "ideal": 13.024,
+     "target": 13.0,
+     "lo_off": 0.039,
+     "hi_off": null,
+     "uom": "Kg",
+     "n": 33
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.10 / L-ARGININE|M21781 QTY2.ACTUAL|VALUE": {
+     "ideal": 13.01,
+     "target": 13.0,
+     "lo_off": 0.99,
+     "hi_off": 0.99,
+     "uom": "Kg",
+     "n": 33
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.10 / L-ARGININE|M21781.IN.ACTUAL|MATERIAL": {
+     "ideal": 13.158,
+     "target": 13.0,
+     "lo_off": 0.132,
+     "hi_off": null,
+     "uom": "Kg",
+     "n": 34
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.11 / L-ARGININE|M21781 QTY2.ACTUAL|VALUE": {
+     "ideal": 13.01,
+     "target": 13.0,
+     "lo_off": 1.0,
+     "hi_off": 1.0,
+     "uom": "Kg",
+     "n": 33
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.11 / L-ARGININE|M21781.IN.ACTUAL|MATERIAL": {
+     "ideal": 13.16,
+     "target": 13.0,
+     "lo_off": 0.155,
+     "hi_off": null,
+     "uom": "Kg",
+     "n": 34
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.12 / L-ARGININE|M21781 QTY2.ACTUAL|VALUE": {
+     "ideal": 13.01,
+     "target": 13.0,
+     "lo_off": 0.97,
+     "hi_off": 0.97,
+     "uom": "Kg",
+     "n": 33
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.12 / L-ARGININE|M21781.IN.ACTUAL|MATERIAL": {
+     "ideal": 13.159,
+     "target": 13.0,
+     "lo_off": 0.159,
+     "hi_off": null,
+     "uom": "Kg",
+     "n": 34
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.2 / POTASSIUM NITRATE|M05495 QTY2.ACTUAL|VALUE": {
+     "ideal": 13.02,
+     "target": 13.0,
+     "lo_off": 1.32,
+     "hi_off": 1.32,
+     "uom": "Kg",
+     "n": 33
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.2 / POTASSIUM NITRATE|M05495.IN.ACTUAL|MATERIAL": {
+     "ideal": 13.024,
+     "target": 13.0,
+     "lo_off": 0.039,
+     "hi_off": null,
+     "uom": "Kg",
+     "n": 33
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.3 / SODIUM MONOFLUOROPHOSPHATE|M06565 QTY2.ACTUAL|VALUE": {
+     "ideal": 13.01,
+     "target": 13.17,
+     "lo_off": 1.08,
+     "hi_off": 1.08,
+     "uom": "Kg",
+     "n": 33
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.3 / SODIUM MONOFLUOROPHOSPHATE|M06565.IN.ACTUAL|MATERIAL": {
+     "ideal": 13.219,
+     "target": 13.172,
+     "lo_off": 0.023,
+     "hi_off": null,
+     "uom": "Kg",
+     "n": 33
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.4 / SODIUM MONOFLUOROPHOSPHATE|M06565 QTY2.ACTUAL|VALUE": {
+     "ideal": 13.01,
+     "target": 13.17,
+     "lo_off": 1.06,
+     "hi_off": 1.06,
+     "uom": "Kg",
+     "n": 33
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.4 / SODIUM MONOFLUOROPHOSPHATE|M06565.IN.ACTUAL|MATERIAL": {
+     "ideal": 13.217,
+     "target": 13.172,
+     "lo_off": 0.023,
+     "hi_off": null,
+     "uom": "Kg",
+     "n": 33
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.5 / SODIUM MONOFLUOROPHOSPHATE|M06565 QTY2.ACTUAL|VALUE": {
+     "ideal": 13.01,
+     "target": 13.18,
+     "lo_off": 1.05,
+     "hi_off": 1.04,
+     "uom": "Kg",
+     "n": 33
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.5 / SODIUM MONOFLUOROPHOSPHATE|M06565.IN.ACTUAL|MATERIAL": {
+     "ideal": 13.22,
+     "target": 13.177,
+     "lo_off": 0.023,
+     "hi_off": null,
+     "uom": "Kg",
+     "n": 35
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.6 / SODIUM SACCHARIN|M06076 QTY2.ACTUAL|VALUE": {
+     "ideal": 14.01,
+     "target": 14.04,
+     "lo_off": 1.1,
+     "hi_off": 1.1,
+     "uom": "Kg",
+     "n": 34
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.6 / SODIUM SACCHARIN|M06076.IN.ACTUAL|MATERIAL": {
+     "ideal": 14.086,
+     "target": 14.04,
+     "lo_off": 0.08,
+     "hi_off": null,
+     "uom": "Kg",
+     "n": 34
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.7 / L-ARGININE|M21781 QTY2.ACTUAL|VALUE": {
+     "ideal": 13.01,
+     "target": 13.0,
+     "lo_off": 1.07,
+     "hi_off": 1.07,
+     "uom": "Kg",
+     "n": 33
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.7 / L-ARGININE|M21781.IN.ACTUAL|MATERIAL": {
+     "ideal": 13.044,
+     "target": 13.0,
+     "lo_off": 0.158,
+     "hi_off": null,
+     "uom": "Kg",
+     "n": 35
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.8 / L-ARGININE|M21781 QTY2.ACTUAL|VALUE": {
+     "ideal": 13.01,
+     "target": 13.0,
+     "lo_off": 1.12,
+     "hi_off": 1.12,
+     "uom": "Kg",
+     "n": 34
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.8 / L-ARGININE|M21781.IN.ACTUAL|MATERIAL": {
+     "ideal": 13.044,
+     "target": 13.0,
+     "lo_off": 0.179,
+     "hi_off": null,
+     "uom": "Kg",
+     "n": 33
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.9 / L-ARGININE|M21781 QTY2.ACTUAL|VALUE": {
+     "ideal": 13.01,
+     "target": 13.0,
+     "lo_off": 1.1,
+     "hi_off": 1.1,
+     "uom": "Kg",
+     "n": 33
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.9 / L-ARGININE|M21781.IN.ACTUAL|MATERIAL": {
+     "ideal": 13.159,
+     "target": 13.0,
+     "lo_off": 0.158,
+     "hi_off": null,
+     "uom": "Kg",
+     "n": 34
+    },
+    "CP HOT WATER|MAN ADD WATER|SPS|QTY.ACTUAL|VALUE": {
+     "ideal": 20.0,
+     "target": 20.0,
+     "lo_off": null,
+     "hi_off": null,
+     "uom": "%",
+     "n": 33
+    },
+    "CP HOT WATER|WATER SLURRY|ADD / CP PURIFIED WATER|B0660804M QTY2.ACTUAL|VALUE": {
+     "ideal": 486.52,
+     "target": 486.46,
+     "lo_off": 1.96,
+     "hi_off": 1.96,
+     "uom": "Kg",
+     "n": 35
+    },
+    "CP HOT WATER|WATER SLURRY|ADD / CP PURIFIED WATER|B0660804M.IN.ACTUAL|MATERIAL": {
+     "ideal": 486.52,
+     "target": 486.46,
+     "lo_off": 1.61,
+     "hi_off": 1.61,
+     "uom": "Kg",
+     "n": 34
+    },
+    "FLAVOR|ADD FLAVOUR|ADD / CDC FRESH MINT FLAVOR|B08919780000 QTY2.ACTUAL|VALUE": {
+     "ideal": 57.6,
+     "target": 57.2,
+     "lo_off": 10.0,
+     "hi_off": 10.0,
+     "uom": "Kg",
+     "n": 35
+    },
+    "FLAVOR|ADD FLAVOUR|ADD / CDC FRESH MINT FLAVOR|B08919780000.IN.ACTUAL|MATERIAL": {
+     "ideal": 57.202,
+     "target": 57.2,
+     "lo_off": 0.17,
+     "hi_off": 0.17,
+     "uom": "Kg",
+     "n": 35
+    },
+    "GEL TANK|GEL COOKING|HSP|QTY.ACTUAL|VALUE": {
+     "ideal": 60.0,
+     "target": 60.0,
+     "lo_off": null,
+     "hi_off": null,
+     "uom": "C",
+     "n": 33
+    },
+    "GEL TANK|GEL COOKING|SPS|QTY.ACTUAL|VALUE": {
+     "ideal": 20.0,
+     "target": 20.0,
+     "lo_off": null,
+     "hi_off": null,
+     "uom": "%",
+     "n": 33
+    },
+    "GEL TANK|GEL COOKING|WAH|QTY.ACTUAL|VALUE": {
+     "ideal": 62.03,
+     "target": 62.0,
+     "lo_off": 2.54,
+     "hi_off": null,
+     "uom": "C",
+     "n": 33
+    },
+    "GEL TANK|GUM WTR XFR|SPS.2|QTY.ACTUAL|VALUE": {
+     "ideal": 80.0,
+     "target": 80.0,
+     "lo_off": null,
+     "hi_off": null,
+     "uom": "%",
+     "n": 33
+    },
+    "GEL TANK|GUM WTR XFR|SPS|QTY.ACTUAL|VALUE": {
+     "ideal": 60.0,
+     "target": 60.0,
+     "lo_off": null,
+     "hi_off": null,
+     "uom": "%",
+     "n": 33
+    },
+    "GEL TANK|GUM WTR XFR|WAH|QTY.ACTUAL|VALUE": {
+     "ideal": 52.684,
+     "target": 52.5,
+     "lo_off": 0.169,
+     "hi_off": null,
+     "uom": "C",
+     "n": 33
+    },
+    "GEL TANK|WATER FLUSH|SPS|QTY.ACTUAL|VALUE": {
+     "ideal": 20.0,
+     "target": 20.0,
+     "lo_off": null,
+     "hi_off": null,
+     "uom": "%",
+     "n": 33
+    },
+    "GEL TO LI-YUAN|GEL TRANSFER|HOM|QTY.ACTUAL|VALUE": {
+     "ideal": 100.0,
+     "target": 100.0,
+     "lo_off": null,
+     "hi_off": null,
+     "uom": "%",
+     "n": 33
+    },
+    "GEL TO LI-YUAN|GEL TRANSFER|SCR|QTY.ACTUAL|VALUE": {
+     "ideal": 100.0,
+     "target": 100.0,
+     "lo_off": null,
+     "hi_off": null,
+     "uom": "%",
+     "n": 33
+    },
+    "GUM DOSING|GUM DOSING|MAN / SODIUM CARBOXYMETHY CELLULOSE|M19941 QTY2.ACTUAL|VALUE": {
+     "ideal": 13.07,
+     "target": 13.0,
+     "lo_off": 1.29,
+     "hi_off": 1.29,
+     "uom": "Kg",
+     "n": 38
+    },
+    "GUM DOSING|GUM DOSING|MAN / SODIUM CARBOXYMETHY CELLULOSE|M19941.IN.ACTUAL|MATERIAL": {
+     "ideal": 13.042,
+     "target": 13.0,
+     "lo_off": 0.049,
+     "hi_off": null,
+     "uom": "Kg",
+     "n": 35
+    },
+    "GUM DOSING|GUM DOSING|MAN.2 / SODIUM CARBOXYMETHY CELLULOSE|M19941 QTY2.ACTUAL|VALUE": {
+     "ideal": 12.95,
+     "target": 13.0,
+     "lo_off": 0.52,
+     "hi_off": 0.52,
+     "uom": "Kg",
+     "n": 35
+    },
+    "GUM DOSING|GUM DOSING|MAN.2 / SODIUM CARBOXYMETHY CELLULOSE|M19941.IN.ACTUAL|MATERIAL": {
+     "ideal": 13.044,
+     "target": 13.0,
+     "lo_off": 0.021,
+     "hi_off": null,
+     "uom": "Kg",
+     "n": 34
+    },
+    "GUM DOSING|GUM DOSING|MAN.3 / XANTHAN GUM|M04980 QTY2.ACTUAL|VALUE": {
+     "ideal": 10.36,
+     "target": 10.4,
+     "lo_off": 0.5,
+     "hi_off": 0.5,
+     "uom": "Kg",
+     "n": 34
+    },
+    "GUM DOSING|GUM DOSING|MAN.3 / XANTHAN GUM|M04980.IN.ACTUAL|MATERIAL": {
+     "ideal": 10.443,
+     "target": 10.4,
+     "lo_off": 0.02,
+     "hi_off": null,
+     "uom": "Kg",
+     "n": 34
+    },
+    "LIYUAN MIXER|FLAVOR DOSING|WAC|QTY.ACTUAL|VALUE": {
+     "ideal": 36.41,
+     "target": 46.0,
+     "lo_off": null,
+     "hi_off": 2.11,
+     "uom": "C",
+     "n": 33
+    },
+    "LIYUAN MIXER|SLS DOSING|WAC|QTY.ACTUAL|VALUE": {
+     "ideal": 42.1,
+     "target": 52.0,
+     "lo_off": null,
+     "hi_off": 4.2,
+     "uom": "C",
+     "n": 33
+    },
+    "LIYUAN MIXER|TRANSFER CREAM|CNF|CONFIRM.ACTUAL|VALUE": {
+     "ideal": 1.0,
+     "target": 1.0,
+     "lo_off": null,
+     "hi_off": null,
+     "uom": "",
+     "n": 33
+    },
+    "N-SILICATE XFR|N-SIL TO GEL|SPS|QTY.ACTUAL|VALUE": {
+     "ideal": 40.0,
+     "target": 40.0,
+     "lo_off": null,
+     "hi_off": null,
+     "uom": "%",
+     "n": 33
+    },
+    "N-SILICATE|ADD N-SILICATE|ADD / N-SILICATE|M02019 QTY2.ACTUAL|VALUE": {
+     "ideal": 51.2,
+     "target": 52.0,
+     "lo_off": null,
+     "hi_off": 62.5,
+     "uom": "Kg",
+     "n": 34
+    },
+    "N-SILICATE|ADD N-SILICATE|ADD / N-SILICATE|M02019.IN.ACTUAL|MATERIAL": {
+     "ideal": 52.09,
+     "target": 52.0,
+     "lo_off": 1.25,
+     "hi_off": 1.25,
+     "uom": "Kg",
+     "n": 34
+    },
+    "SLS|ADD SLS|ADD / LIQUID SLS|M01789 QTY2.ACTUAL|VALUE": {
+     "ideal": 390.71,
+     "target": 390.78,
+     "lo_off": 0.6,
+     "hi_off": 0.6,
+     "uom": "Kg",
+     "n": 33
+    },
+    "SLS|ADD SLS|ADD / LIQUID SLS|M01789.IN.ACTUAL|MATERIAL": {
+     "ideal": 390.81,
+     "target": 390.78,
+     "lo_off": 0.44,
+     "hi_off": 0.44,
+     "uom": "Kg",
+     "n": 33
+    },
+    "SORBITOL|ADD SORBITOL|ADD / SORBITOL|M06523 QTY2.ACTUAL|VALUE": {
+     "ideal": 1100.02,
+     "target": 1099.85,
+     "lo_off": 1.78,
+     "hi_off": 1.78,
+     "uom": "Kg",
+     "n": 33
+    },
+    "SORBITOL|ADD SORBITOL|ADD / SORBITOL|M06523.IN.ACTUAL|MATERIAL": {
+     "ideal": 1100.02,
+     "target": 1099.85,
+     "lo_off": 1.39,
+     "hi_off": 1.39,
+     "uom": "Kg",
+     "n": 33
+    },
+    "SORBITOL|MAN ADD SORBITOL|MAN / SODIUM BICARBONATE-EXTRA FINE|M02973 QTY2.ACTUAL|VALUE": {
+     "ideal": 13.03,
+     "target": 13.0,
+     "lo_off": 2.23,
+     "hi_off": 2.23,
+     "uom": "Kg",
+     "n": 33
+    },
+    "SORBITOL|MAN ADD SORBITOL|MAN / SODIUM BICARBONATE-EXTRA FINE|M02973.IN.ACTUAL|MATERIAL": {
+     "ideal": 13.044,
+     "target": 13.0,
+     "lo_off": 0.019,
+     "hi_off": null,
+     "uom": "Kg",
+     "n": 33
+    },
+    "SORBITOL|MAN ADD SORBITOL|MAN.2 / SODIUM BICARBONATE-EXTRA FINE|M02973 QTY2.ACTUAL|VALUE": {
+     "ideal": 13.03,
+     "target": 13.0,
+     "lo_off": 2.71,
+     "hi_off": 2.71,
+     "uom": "Kg",
+     "n": 33
+    },
+    "SORBITOL|MAN ADD SORBITOL|MAN.2 / SODIUM BICARBONATE-EXTRA FINE|M02973.IN.ACTUAL|MATERIAL": {
+     "ideal": 13.042,
+     "target": 13.0,
+     "lo_off": 0.019,
+     "hi_off": null,
+     "uom": "Kg",
+     "n": 33
+    },
+    "SORBITOL|SRB MIXING TIME|SPS|QTY.ACTUAL|VALUE": {
+     "ideal": 40.0,
+     "target": 40.0,
+     "lo_off": null,
+     "hi_off": null,
+     "uom": "%",
+     "n": 33
+    },
+    "TIO2|TIO2|MAN / TITANIUM DIOXIDE|M06198 QTY2.ACTUAL|VALUE": {
+     "ideal": 13.07,
+     "target": 13.0,
+     "lo_off": 1.18,
+     "hi_off": 1.18,
+     "uom": "Kg",
+     "n": 36
+    },
+    "TIO2|TIO2|MAN / TITANIUM DIOXIDE|M06198.IN.ACTUAL|MATERIAL": {
+     "ideal": 13.042,
+     "target": 13.0,
+     "lo_off": 0.017,
+     "hi_off": null,
+     "uom": "Kg",
+     "n": 34
+    },
+    "TIO2|TIO2|MAN.2 / TITANIUM DIOXIDE|M06198 QTY2.ACTUAL|VALUE": {
+     "ideal": 13.02,
+     "target": 13.0,
+     "lo_off": 0.85,
+     "hi_off": 0.85,
+     "uom": "Kg",
+     "n": 39
+    },
+    "TIO2|TIO2|MAN.2 / TITANIUM DIOXIDE|M06198.IN.ACTUAL|MATERIAL": {
+     "ideal": 13.04,
+     "target": 13.0,
+     "lo_off": 0.021,
+     "hi_off": null,
+     "uom": "Kg",
+     "n": 34
+    },
+    "TIO2|TIO2|MAN.3 / TITANIUM DIOXIDE|M06198 QTY2.ACTUAL|VALUE": {
+     "ideal": 13.01,
+     "target": 13.0,
+     "lo_off": 0.54,
+     "hi_off": 0.54,
+     "uom": "Kg",
+     "n": 39
+    },
+    "TIO2|TIO2|MAN.3 / TITANIUM DIOXIDE|M06198.IN.ACTUAL|MATERIAL": {
+     "ideal": 13.041,
+     "target": 13.0,
+     "lo_off": 0.017,
+     "hi_off": null,
+     "uom": "Kg",
+     "n": 34
+    },
+    "TIO2|TIO2|MAN.4 / TITANIUM DIOXIDE|M06198 QTY2.ACTUAL|VALUE": {
+     "ideal": 13.06,
+     "target": 13.0,
+     "lo_off": 0.82,
+     "hi_off": 0.82,
+     "uom": "Kg",
+     "n": 38
+    },
+    "TIO2|TIO2|MAN.4 / TITANIUM DIOXIDE|M06198.IN.ACTUAL|MATERIAL": {
+     "ideal": 13.041,
+     "target": 13.0,
+     "lo_off": 0.018,
+     "hi_off": null,
+     "uom": "Kg",
+     "n": 33
+    },
+    "WATER FLUSH|WATER FLUSH|ADD / CP PURIFIED WATER|B0660804M.IN.ACTUAL|MATERIAL": {
+     "ideal": 26.02,
+     "target": 26.0,
+     "lo_off": 1.31,
+     "hi_off": 1.31,
+     "uom": "Kg",
+     "n": 33
+    }
+   },
+   "time": {
+    "ABS PCC/RNCC|PCC ADDITION|ADD / PRECIPITATED CALCIUM CARBONATE|HOLD TIME": {
+     "ideal": 0.9,
+     "limit": 7.865,
+     "n": 5,
+     "src": "plant"
+    },
+    "ABS PCC/RNCC|PCC ADDITION|ADD / PRECIPITATED CALCIUM CARBONATE|RUN TIME": {
+     "ideal": 14.9,
+     "limit": 8.0,
+     "n": 26,
+     "src": "plant"
+    },
+    "ABS PCC/RNCC|PCC ADDITION|ALLOC PROCESS|ALLOCATE TIME": {
+     "ideal": 17.5,
+     "limit": 18.065,
+     "n": 57,
+     "src": "plant"
+    },
+    "ABS PCC/RNCC|RNCC ADDITION|ADD / REFINED NATURAL CALCIUM CARBONATE|HOLD TIME": {
+     "ideal": 1.2,
+     "limit": 8.0,
+     "n": 13,
+     "src": "plant"
+    },
+    "ABS PCC/RNCC|RNCC ADDITION|ADD / REFINED NATURAL CALCIUM CARBONATE|RUN TIME": {
+     "ideal": 15.8,
+     "limit": 11.913,
+     "n": 12,
+     "src": "plant"
+    },
+    "ABS SILICA|ABS SILICA|ADD / SILICA-THICKENER|HOLD TIME": {
+     "ideal": 1.4,
+     "limit": 10.13,
+     "n": 8,
+     "src": "plant"
+    },
+    "ABS SILICA|ABS SILICA|ADD / SILICA-THICKENER|RUN TIME": {
+     "ideal": 4.6,
+     "limit": 10.0,
+     "n": 17,
+     "src": "plant"
+    },
+    "ABS SILICA|ABS SILICA|ALLOC PROCESS|ALLOCATE TIME": {
+     "ideal": 70.0,
+     "limit": 51.562,
+     "n": 52,
+     "src": "plant"
+    },
+    "BENZYL ALCOHOL|ADD BENZ ALC|ADD / BENZYL ALCOHOL|HOLD TIME": {
+     "ideal": 0.2,
+     "limit": 17.544,
+     "n": 43,
+     "src": "plant"
+    },
+    "BENZYL ALCOHOL|ADD BENZ ALC|ADD / BENZYL ALCOHOL|RUN TIME": {
+     "ideal": 6.7,
+     "limit": 2.857,
+     "n": 5,
+     "src": "plant"
+    },
+    "BENZYL ALCOHOL|ADD BENZ ALC|ALLOC PROCESS|ALLOCATE TIME": {
+     "ideal": 3.0,
+     "limit": 11.6,
+     "n": 3,
+     "src": "plant"
+    },
+    "BENZYL ALCOHOL|BENZYL ALCOHOL|ALLOC PROCESS|ALLOCATE TIME": {
+     "ideal": 68.4,
+     "limit": 49.383,
+     "n": 49,
+     "src": "plant"
+    },
+    "CP HOT WATER|ADD SORBITOL|ADD / SORBITOL|HOLD TIME": {
+     "ideal": 0.8,
+     "limit": 7.64,
+     "n": 11,
+     "src": "plant"
+    },
+    "CP HOT WATER|ADD SORBITOL|ADD / SORBITOL|RUN TIME": {
+     "ideal": 3.1,
+     "limit": 1.687,
+     "n": 1,
+     "src": "plant"
+    },
+    "CP HOT WATER|ADD SORBITOL|ALLOC PROCESS|ALLOCATE TIME": {
+     "ideal": 0.9,
+     "limit": 18.72,
+     "n": 7,
+     "src": "plant"
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN / POTASSIUM NITRATE|HOLD TIME": {
+     "ideal": 0.5,
+     "limit": 3.846,
+     "n": 3,
+     "src": "plant"
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN / POTASSIUM NITRATE|RUN TIME": {
+     "ideal": 0.8,
+     "limit": 8.333,
+     "n": 3,
+     "src": "plant"
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.10 / L-ARGININE|RUN TIME": {
+     "ideal": 0.6,
+     "limit": 1.562,
+     "n": 2,
+     "src": "plant"
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.11 / L-ARGININE|RUN TIME": {
+     "ideal": 0.5,
+     "limit": 2.673,
+     "n": 6,
+     "src": "plant"
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.12 / L-ARGININE|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 5.811,
+     "n": 20,
+     "src": "plant"
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.3 / SODIUM MONOFLUOROPHOSPHATE|HOLD TIME": {
+     "ideal": 0.7,
+     "limit": 5.825,
+     "n": 9,
+     "src": "plant"
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.3 / SODIUM MONOFLUOROPHOSPHATE|RUN TIME": {
+     "ideal": 0.5,
+     "limit": 2.253,
+     "n": 2,
+     "src": "plant"
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.4 / SODIUM MONOFLUOROPHOSPHATE|RUN TIME": {
+     "ideal": 0.6,
+     "limit": 1.142,
+     "n": 2,
+     "src": "plant"
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.5 / SODIUM MONOFLUOROPHOSPHATE|RUN TIME": {
+     "ideal": 0.4,
+     "limit": 2.5,
+     "n": 3,
+     "src": "plant"
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.6 / SODIUM SACCHARIN|RUN TIME": {
+     "ideal": 0.4,
+     "limit": 2.055,
+     "n": 1,
+     "src": "plant"
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.7 / L-ARGININE|HOLD TIME": {
+     "ideal": 1.7,
+     "limit": 13.125,
+     "n": 12,
+     "src": "plant"
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.7 / L-ARGININE|RUN TIME": {
+     "ideal": 0.4,
+     "limit": 4.1,
+     "n": 7,
+     "src": "plant"
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.8 / L-ARGININE|RUN TIME": {
+     "ideal": 0.5,
+     "limit": 2.041,
+     "n": 3,
+     "src": "plant"
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.9 / L-ARGININE|RUN TIME": {
+     "ideal": 0.5,
+     "limit": 2.593,
+     "n": 3,
+     "src": "plant"
+    },
+    "CP HOT WATER|WATER SLURRY|ADD / CP PURIFIED WATER|HOLD TIME": {
+     "ideal": 0.2,
+     "limit": 1.575,
+     "n": 5,
+     "src": "plant"
+    },
+    "CP HOT WATER|WATER SLURRY|AGT|RUN TIME": {
+     "ideal": 48.9,
+     "limit": 46.0,
+     "n": 44,
+     "src": "plant"
+    },
+    "CP HOT WATER|WATER SLURRY|ALLOC PROCESS.2|ALLOCATE TIME": {
+     "ideal": 0.5,
+     "limit": 2.349,
+     "n": 2,
+     "src": "plant"
+    },
+    "CP HOT WATER|WATER SLURRY|ALLOC PROCESS|ALLOCATE TIME": {
+     "ideal": 14.2,
+     "limit": 29.803,
+     "n": 44,
+     "src": "plant"
+    },
+    "FLAVOR MIXING|FLAVOR MIXING|XFR|HOLD TIME": {
+     "ideal": 0.1,
+     "limit": 2.919,
+     "n": 17,
+     "src": "plant"
+    },
+    "FLAVOR MIXING|FLAVOR MIXING|XFR|RUN TIME": {
+     "ideal": 1.2,
+     "limit": 0.683,
+     "n": 1,
+     "src": "plant"
+    },
+    "FLAVOR|ADD FLAVOUR|ADD / CDC FRESH MINT FLAVOR|HOLD TIME": {
+     "ideal": 2.3,
+     "limit": 14.077,
+     "n": 8,
+     "src": "plant"
+    },
+    "FLAVOR|ADD FLAVOUR|ADD / CDC FRESH MINT FLAVOR|RUN TIME": {
+     "ideal": 3.7,
+     "limit": 7.812,
+     "n": 2,
+     "src": "plant"
+    },
+    "FLAVOR|ADD FLAVOUR|ALLOC PROCESS|ALLOCATE TIME": {
+     "ideal": 2.7,
+     "limit": 9.406,
+     "n": 4,
+     "src": "plant"
+    },
+    "FLAVOR|FLAVOR|ALLOC PROCESS|ALLOCATE TIME": {
+     "ideal": 102.2,
+     "limit": 64.792,
+     "n": 53,
+     "src": "plant"
+    },
+    "GEL TANK|GEL COOKING|WAH|RUN TIME": {
+     "ideal": 0.9,
+     "limit": 5.687,
+     "n": 16,
+     "src": "plant"
+    },
+    "GEL TANK|GEL PREPARATION|AGT|HOLD TIME": {
+     "ideal": 0.5,
+     "limit": 9.372,
+     "n": 2,
+     "src": "plant"
+    },
+    "GEL TANK|GEL PREPARATION|AGT|RUN TIME": {
+     "ideal": 64.0,
+     "limit": 38.6,
+     "n": 54,
+     "src": "plant"
+    },
+    "GEL TANK|GEL PREPARATION|ALLOC PROCESS|ALLOCATE TIME": {
+     "ideal": 39.9,
+     "limit": 55.387,
+     "n": 44,
+     "src": "plant"
+    },
+    "GEL TANK|GEL PREPARATION|HEA|HOLD TIME": {
+     "ideal": 0.5,
+     "limit": 9.235,
+     "n": 2,
+     "src": "plant"
+    },
+    "GEL TANK|GEL PREPARATION|HEA|RUN TIME": {
+     "ideal": 35.5,
+     "limit": 28.947,
+     "n": 55,
+     "src": "plant"
+    },
+    "GEL TANK|GEL PREPARATION|STR|HOLD TIME": {
+     "ideal": 1.4,
+     "limit": 19.643,
+     "n": 9,
+     "src": "plant"
+    },
+    "GEL TANK|GEL PREPARATION|XFR|HOLD TIME": {
+     "ideal": 0.1,
+     "limit": 0.983,
+     "n": 13,
+     "src": "plant"
+    },
+    "GEL TANK|GUM WTR XFR|137.2|RUN TIME": {
+     "ideal": 2.2,
+     "limit": 7.0,
+     "n": 27,
+     "src": "plant"
+    },
+    "GEL TANK|GUM WTR XFR|137|RUN TIME": {
+     "ideal": 4.1,
+     "limit": 12.5,
+     "n": 50,
+     "src": "plant"
+    },
+    "GEL TANK|GUM WTR XFR|AGD|HOLD TIME": {
+     "ideal": 0.4,
+     "limit": 6.779,
+     "n": 2,
+     "src": "plant"
+    },
+    "GEL TANK|GUM WTR XFR|AGD|RUN TIME": {
+     "ideal": 41.0,
+     "limit": 24.097,
+     "n": 44,
+     "src": "plant"
+    },
+    "GEL TANK|GUM WTR XFR|VAC|HOLD TIME": {
+     "ideal": 0.8,
+     "limit": 7.753,
+     "n": 4,
+     "src": "plant"
+    },
+    "GEL TANK|GUM WTR XFR|VAC|RUN TIME": {
+     "ideal": 21.8,
+     "limit": 22.604,
+     "n": 41,
+     "src": "plant"
+    },
+    "GEL TANK|GUM WTR XFR|WAH|RUN TIME": {
+     "ideal": 8.8,
+     "limit": 5.833,
+     "n": 58,
+     "src": "plant"
+    },
+    "GEL TANK|GUM WTR XFR|XFR.2|HOLD TIME": {
+     "ideal": 0.5,
+     "limit": 20.0,
+     "n": 30,
+     "src": "plant"
+    },
+    "GEL TANK|GUM WTR XFR|XFR.2|RUN TIME": {
+     "ideal": 15.2,
+     "limit": 9.0,
+     "n": 29,
+     "src": "plant"
+    },
+    "GEL TANK|GUM WTR XFR|XFR|HOLD TIME": {
+     "ideal": 1.9,
+     "limit": 15.156,
+     "n": 17,
+     "src": "plant"
+    },
+    "GEL TANK|GUM WTR XFR|XFR|RUN TIME": {
+     "ideal": 16.6,
+     "limit": 14.344,
+     "n": 46,
+     "src": "plant"
+    },
+    "GEL TO LI-YUAN|GEL TRANSFER|AGT|HOLD TIME": {
+     "ideal": 1.0,
+     "limit": 13.439,
+     "n": 4,
+     "src": "plant"
+    },
+    "GEL TO LI-YUAN|GEL TRANSFER|AGT|RUN TIME": {
+     "ideal": 50.1,
+     "limit": 17.071,
+     "n": 64,
+     "src": "plant"
+    },
+    "GEL TO LI-YUAN|GEL TRANSFER|COL|HOLD TIME": {
+     "ideal": 1.0,
+     "limit": 13.436,
+     "n": 4,
+     "src": "plant"
+    },
+    "GEL TO LI-YUAN|GEL TRANSFER|COL|RUN TIME": {
+     "ideal": 49.8,
+     "limit": 17.071,
+     "n": 64,
+     "src": "plant"
+    },
+    "GEL TO LI-YUAN|GEL TRANSFER|HOM|HOLD TIME": {
+     "ideal": 1.0,
+     "limit": 13.436,
+     "n": 4,
+     "src": "plant"
+    },
+    "GEL TO LI-YUAN|GEL TRANSFER|HOM|RUN TIME": {
+     "ideal": 50.0,
+     "limit": 17.075,
+     "n": 64,
+     "src": "plant"
+    },
+    "GEL TO LI-YUAN|GEL TRANSFER|SCR|HOLD TIME": {
+     "ideal": 1.0,
+     "limit": 13.436,
+     "n": 4,
+     "src": "plant"
+    },
+    "GEL TO LI-YUAN|GEL TRANSFER|SCR|RUN TIME": {
+     "ideal": 50.1,
+     "limit": 17.071,
+     "n": 64,
+     "src": "plant"
+    },
+    "GEL TO LI-YUAN|GEL TRANSFER|XFR|HOLD TIME": {
+     "ideal": 0.5,
+     "limit": 7.306,
+     "n": 3,
+     "src": "plant"
+    },
+    "GEL TO LI-YUAN|GEL TRANSFER|XFR|RUN TIME": {
+     "ideal": 4.7,
+     "limit": 8.77,
+     "n": 9,
+     "src": "plant"
+    },
+    "GUM DOSING|GUM DOSING|ALLOC PROCESS|ALLOCATE TIME": {
+     "ideal": 54.2,
+     "limit": 46.503,
+     "n": 45,
+     "src": "plant"
+    },
+    "GUM DOSING|GUM DOSING|MAN / SODIUM CARBOXYMETHY CELLULOSE|HOLD TIME": {
+     "ideal": 0.1,
+     "limit": 13.0,
+     "n": 23,
+     "src": "plant"
+    },
+    "GUM DOSING|GUM DOSING|MAN / SODIUM CARBOXYMETHY CELLULOSE|RUN TIME": {
+     "ideal": 0.7,
+     "limit": 4.348,
+     "n": 15,
+     "src": "plant"
+    },
+    "GUM DOSING|GUM DOSING|MAN.2 / SODIUM CARBOXYMETHY CELLULOSE|RUN TIME": {
+     "ideal": 0.8,
+     "limit": 1.395,
+     "n": 1,
+     "src": "plant"
+    },
+    "GUM DOSING|GUM DOSING|MAN.3 / XANTHAN GUM|RUN TIME": {
+     "ideal": 0.4,
+     "limit": 3.46,
+     "n": 2,
+     "src": "plant"
+    },
+    "GUM DOSING|GUM DOSING|STR|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 1.713,
+     "n": 2,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|BATCH KRS CHECK|PHC|RUN TIME": {
+     "ideal": 10.1,
+     "limit": 60.506,
+     "n": 20,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|CHALK TO LIYUAN|XFR.2|RUN TIME": {
+     "ideal": 2.3,
+     "limit": 1.605,
+     "n": 12,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|CHALK TO LIYUAN|XFR.3|HOLD TIME": {
+     "ideal": 0.4,
+     "limit": 4.237,
+     "n": 5,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|CHALK TO LIYUAN|XFR.3|RUN TIME": {
+     "ideal": 4.3,
+     "limit": 5.974,
+     "n": 53,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|CHALK TO LIYUAN|XFR|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 0.621,
+     "n": 1,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|FLAVOR DOSING|WAV|RUN TIME": {
+     "ideal": 0.2,
+     "limit": 1.778,
+     "n": 1,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|FLAVOR DOSING|XFR|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 1.594,
+     "n": 3,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|FLAVOR DOSING|XFR|RUN TIME": {
+     "ideal": 2.0,
+     "limit": 2.2,
+     "n": 5,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|LIYUAN MIXER|ALLOC PROCESS|ALLOCATE TIME": {
+     "ideal": 0.5,
+     "limit": 6.217,
+     "n": 10,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|LIYUAN MIXER|ALLOC PROCESS|HOLD TIME": {
+     "ideal": 0.3,
+     "limit": 3.35,
+     "n": 4,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|LIYUAN MIXER|VAC|HOLD TIME": {
+     "ideal": 1.6,
+     "limit": 18.101,
+     "n": 7,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|LIYUAN MIXER|VAC|RUN TIME": {
+     "ideal": 57.3,
+     "limit": 22.857,
+     "n": 59,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|SILICA TO LIYUAN|WAV|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 1.499,
+     "n": 1,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|SILICA TO LIYUAN|WAV|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 0.314,
+     "n": 1,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|SILICA TO LIYUAN|XFR|HOLD TIME": {
+     "ideal": 0.4,
+     "limit": 6.042,
+     "n": 7,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|SILICA TO LIYUAN|XFR|RUN TIME": {
+     "ideal": 3.3,
+     "limit": 3.106,
+     "n": 62,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|SLS DOSING|XFR|HOLD TIME": {
+     "ideal": 0.4,
+     "limit": 2.676,
+     "n": 4,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|SLS DOSING|XFR|RUN TIME": {
+     "ideal": 1.7,
+     "limit": 0.981,
+     "n": 1,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|TIO2 TO LIYUAN|XFR|HOLD TIME": {
+     "ideal": 0.9,
+     "limit": 11.562,
+     "n": 5,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|TIO2 TO LIYUAN|XFR|RUN TIME": {
+     "ideal": 0.8,
+     "limit": 3.2,
+     "n": 26,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|TRANSFER CREAM|CNF|HOLD TIME": {
+     "ideal": 0.8,
+     "limit": 7.393,
+     "n": 6,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|TRANSFER CREAM|RELEASE PROCESS|HOLD TIME": {
+     "ideal": -2.2,
+     "limit": 55.0,
+     "n": 60,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|TRANSFER CREAM|RELEASE PROCESS|RUN TIME": {
+     "ideal": -2.2,
+     "limit": 55.0,
+     "n": 60,
+     "src": "plant"
+    },
+    "N-SILICATE XFR|N-SIL TO GEL|AGD|RUN TIME": {
+     "ideal": 4.5,
+     "limit": 3.224,
+     "n": 14,
+     "src": "plant"
+    },
+    "N-SILICATE XFR|N-SIL TO GEL|XFR|HOLD TIME": {
+     "ideal": 2.9,
+     "limit": 18.039,
+     "n": 15,
+     "src": "plant"
+    },
+    "N-SILICATE XFR|N-SIL TO GEL|XFR|RUN TIME": {
+     "ideal": 0.7,
+     "limit": 7.917,
+     "n": 12,
+     "src": "plant"
+    },
+    "N-SILICATE|ADD N-SILICATE|ADD / N-SILICATE|HOLD TIME": {
+     "ideal": 1.3,
+     "limit": 9.091,
+     "n": 18,
+     "src": "plant"
+    },
+    "N-SILICATE|ADD N-SILICATE|ALLOC PROCESS|ALLOCATE TIME": {
+     "ideal": 3.0,
+     "limit": 12.856,
+     "n": 2,
+     "src": "plant"
+    },
+    "SLS|ADD SLS|ADD / LIQUID SLS|HOLD TIME": {
+     "ideal": 1.2,
+     "limit": 8.0,
+     "n": 12,
+     "src": "plant"
+    },
+    "SLS|ADD SLS|ADD / LIQUID SLS|RUN TIME": {
+     "ideal": 6.5,
+     "limit": 3.556,
+     "n": 9,
+     "src": "plant"
+    },
+    "SLS|ADD SLS|ALLOC PROCESS|ALLOCATE TIME": {
+     "ideal": 3.0,
+     "limit": 10.0,
+     "n": 6,
+     "src": "plant"
+    },
+    "SLS|SLS|ALLOC PROCESS|ALLOCATE TIME": {
+     "ideal": 87.4,
+     "limit": 57.958,
+     "n": 51,
+     "src": "plant"
+    },
+    "SLS|SLS|STR|HOLD TIME": {
+     "ideal": 0.2,
+     "limit": 2.258,
+     "n": 3,
+     "src": "plant"
+    },
+    "SORBITOL|ADD SORBITOL|ADD / SORBITOL|HOLD TIME": {
+     "ideal": 0.4,
+     "limit": 5.092,
+     "n": 8,
+     "src": "plant"
+    },
+    "SORBITOL|ADD SORBITOL|ADD / SORBITOL|RUN TIME": {
+     "ideal": 6.4,
+     "limit": 2.444,
+     "n": 5,
+     "src": "plant"
+    },
+    "SORBITOL|ADD SORBITOL|AGT|RUN TIME": {
+     "ideal": 56.6,
+     "limit": 59.021,
+     "n": 51,
+     "src": "plant"
+    },
+    "SORBITOL|ADD SORBITOL|ALLOC PROCESS|ALLOCATE TIME": {
+     "ideal": 7.1,
+     "limit": 53.584,
+     "n": 3,
+     "src": "plant"
+    },
+    "SORBITOL|MAN ADD SORBITOL|MAN / SODIUM BICARBONATE-EXTRA FINE|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 13.182,
+     "n": 21,
+     "src": "plant"
+    },
+    "SORBITOL|MAN ADD SORBITOL|MAN / SODIUM BICARBONATE-EXTRA FINE|RUN TIME": {
+     "ideal": 0.3,
+     "limit": 4.643,
+     "n": 11,
+     "src": "plant"
+    },
+    "TIO2|TIO2|ALLOC PROCESS|ALLOCATE TIME": {
+     "ideal": 84.0,
+     "limit": 57.73,
+     "n": 51,
+     "src": "plant"
+    },
+    "TIO2|TIO2|MAN / TITANIUM DIOXIDE|HOLD TIME": {
+     "ideal": 2.8,
+     "limit": 25.636,
+     "n": 13,
+     "src": "plant"
+    },
+    "TIO2|TIO2|MAN / TITANIUM DIOXIDE|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 9.107,
+     "n": 30,
+     "src": "plant"
+    },
+    "TIO2|TIO2|MAN.2 / TITANIUM DIOXIDE|HOLD TIME": {
+     "ideal": 0.1,
+     "limit": 1.447,
+     "n": 3,
+     "src": "plant"
+    },
+    "TIO2|TIO2|MAN.2 / TITANIUM DIOXIDE|RUN TIME": {
+     "ideal": 0.8,
+     "limit": 1.772,
+     "n": 5,
+     "src": "plant"
+    },
+    "TIO2|TIO2|MAN.3 / TITANIUM DIOXIDE|RUN TIME": {
+     "ideal": 0.8,
+     "limit": 1.706,
+     "n": 2,
+     "src": "plant"
+    },
+    "TIO2|TIO2|MAN.4 / TITANIUM DIOXIDE|RUN TIME": {
+     "ideal": 0.6,
+     "limit": 3.95,
+     "n": 8,
+     "src": "plant"
+    },
+    "WATER FLUSH|WATER FLUSH|ADD / CP PURIFIED WATER|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 3.242,
+     "n": 9,
+     "src": "plant"
+    },
+    "WATER FLUSH|WATER FLUSH|ALLOC PROCESS|ALLOCATE TIME": {
+     "ideal": 0.6,
+     "limit": 2.484,
+     "n": 6,
+     "src": "plant"
+    },
+    "ABS PCC/RNCC|PCC ADDITION|STR|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "ABS PCC/RNCC|PCC ADDITION|STR|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "ABS SILICA|ABS SILICA|STR|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "ABS SILICA|ABS SILICA|STR|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "BENZYL ALCOHOL|BENZYL ALCOHOL|STR|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "BENZYL ALCOHOL|BENZYL ALCOHOL|STR|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.10 / L-ARGININE|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.11 / L-ARGININE|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.12 / L-ARGININE|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.2 / POTASSIUM NITRATE|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.2 / POTASSIUM NITRATE|RUN TIME": {
+     "ideal": 1.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.4 / SODIUM MONOFLUOROPHOSPHATE|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.5 / SODIUM MONOFLUOROPHOSPHATE|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.6 / SODIUM SACCHARIN|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.8 / L-ARGININE|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.9 / L-ARGININE|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "CP HOT WATER|MAN ADD WATER|TIM.2|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "CP HOT WATER|MAN ADD WATER|TIM.2|RUN TIME": {
+     "ideal": 5.0,
+     "limit": 2.5,
+     "n": 65,
+     "src": "estimated"
+    },
+    "CP HOT WATER|MAN ADD WATER|TIM.3|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "CP HOT WATER|MAN ADD WATER|TIM.3|RUN TIME": {
+     "ideal": 10.0,
+     "limit": 5.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "CP HOT WATER|MAN ADD WATER|TIM|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "CP HOT WATER|MAN ADD WATER|TIM|RUN TIME": {
+     "ideal": 5.0,
+     "limit": 2.5,
+     "n": 65,
+     "src": "estimated"
+    },
+    "CP HOT WATER|WATER SLURRY|ADD / CP PURIFIED WATER|RUN TIME": {
+     "ideal": 2.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "CP HOT WATER|WATER SLURRY|AGT|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "CP HOT WATER|WATER SLURRY|STR|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "CP HOT WATER|WATER SLURRY|STR|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "FLAVOR MIXING|FLAVOR MIXING|AGT|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "FLAVOR MIXING|FLAVOR MIXING|AGT|RUN TIME": {
+     "ideal": 3.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "FLAVOR MIXING|FLAVOR MIXING|TIM|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "FLAVOR MIXING|FLAVOR MIXING|TIM|RUN TIME": {
+     "ideal": 3.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "FLAVOR|FLAVOR|STR|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "FLAVOR|FLAVOR|STR|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "GEL TANK|GEL COOKING|TIM.2|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "GEL TANK|GEL COOKING|TIM.2|RUN TIME": {
+     "ideal": 20.0,
+     "limit": 10.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "GEL TANK|GEL COOKING|TIM|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "GEL TANK|GEL COOKING|TIM|RUN TIME": {
+     "ideal": 2.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "GEL TANK|GEL COOKING|WAH|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "GEL TANK|GEL PREPARATION|STR|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "GEL TANK|GEL PREPARATION|XFR|RUN TIME": {
+     "ideal": 3.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "GEL TANK|GUM WTR XFR|WAH|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "GEL TANK|GUM WTR XFR|WAV|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "GEL TANK|GUM WTR XFR|WAV|RUN TIME": {
+     "ideal": 1.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "GEL TANK|WATER FLUSH|TIM|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "GEL TANK|WATER FLUSH|TIM|RUN TIME": {
+     "ideal": 3.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "GEL TANK|WATER FLUSH|XFR|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "GEL TANK|WATER FLUSH|XFR|RUN TIME": {
+     "ideal": 1.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "GEL TO LI-YUAN|GEL TRANSFER|WAV|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "GEL TO LI-YUAN|GEL TRANSFER|WAV|RUN TIME": {
+     "ideal": 1.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "GUM DOSING|GUM DOSING|MAN.2 / SODIUM CARBOXYMETHY CELLULOSE|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "GUM DOSING|GUM DOSING|MAN.3 / XANTHAN GUM|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "GUM DOSING|GUM DOSING|STR|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|BATCH KRS CHECK|PHC|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|BATCH KRS CHECK|SPG|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|BATCH KRS CHECK|SPG|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|CHALK TO LIYUAN|TIM.2|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|CHALK TO LIYUAN|TIM.2|RUN TIME": {
+     "ideal": 2.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|CHALK TO LIYUAN|TIM.3|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|CHALK TO LIYUAN|TIM.3|RUN TIME": {
+     "ideal": 4.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|CHALK TO LIYUAN|TIM|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|CHALK TO LIYUAN|TIM|RUN TIME": {
+     "ideal": 2.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|CHALK TO LIYUAN|WAV.2|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|CHALK TO LIYUAN|WAV.2|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|CHALK TO LIYUAN|WAV.3|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|CHALK TO LIYUAN|WAV.3|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|CHALK TO LIYUAN|WAV|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|CHALK TO LIYUAN|WAV|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|CHALK TO LIYUAN|XFR.2|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|CHALK TO LIYUAN|XFR|RUN TIME": {
+     "ideal": 2.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|FINAL MIXING|TIM|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|FINAL MIXING|TIM|RUN TIME": {
+     "ideal": 10.0,
+     "limit": 5.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|FINAL MIXING|WAV|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|FINAL MIXING|WAV|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|FLAVOR DOSING|TIM|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|FLAVOR DOSING|TIM|RUN TIME": {
+     "ideal": 3.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|FLAVOR DOSING|WAC|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|FLAVOR DOSING|WAC|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|FLAVOR DOSING|WAV|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|LIYUAN MIXER|STR|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|LIYUAN MIXER|STR|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|SILICA TO LIYUAN|TIM|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|SILICA TO LIYUAN|TIM|RUN TIME": {
+     "ideal": 3.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|SLS DOSING|TIM|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|SLS DOSING|TIM|RUN TIME": {
+     "ideal": 3.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|SLS DOSING|WAC|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|SLS DOSING|WAC|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|SLS DOSING|WAV|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|SLS DOSING|WAV|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|TIO2 TO LIYUAN|TIM|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|TIO2 TO LIYUAN|TIM|RUN TIME": {
+     "ideal": 1.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|TIO2 TO LIYUAN|WAV.2|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|TIO2 TO LIYUAN|WAV.2|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|TIO2 TO LIYUAN|WAV.3|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|TIO2 TO LIYUAN|WAV.3|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|TIO2 TO LIYUAN|WAV|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|TIO2 TO LIYUAN|WAV|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|TRANSFER CREAM|XFR|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|TRANSFER CREAM|XFR|RUN TIME": {
+     "ideal": 5.0,
+     "limit": 2.5,
+     "n": 65,
+     "src": "estimated"
+    },
+    "N-SILICATE XFR|N-SIL TO GEL|AGD|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "N-SILICATE|ADD N-SILICATE|ADD / N-SILICATE|RUN TIME": {
+     "ideal": 8.0,
+     "limit": 4.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "N-SILICATE|N-SILICATE ADD|STR|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "N-SILICATE|N-SILICATE ADD|STR|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "SLS|SLS|STR|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "SORBITOL|ADD SORBITOL|AGT|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "SORBITOL|MAN ADD SORBITOL|MAN.2 / SODIUM BICARBONATE-EXTRA FINE|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "SORBITOL|MAN ADD SORBITOL|MAN.2 / SODIUM BICARBONATE-EXTRA FINE|RUN TIME": {
+     "ideal": 1.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "SORBITOL|SORBITOL SLURRY|STR|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "SORBITOL|SORBITOL SLURRY|STR|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "SORBITOL|SRB MIXING TIME|TIM|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "SORBITOL|SRB MIXING TIME|TIM|RUN TIME": {
+     "ideal": 15.0,
+     "limit": 7.5,
+     "n": 65,
+     "src": "estimated"
+    },
+    "TIO2 FLUSH|TIO2 FLUSH|TIM.2|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "TIO2 FLUSH|TIO2 FLUSH|TIM.2|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "TIO2 FLUSH|TIO2 FLUSH|TIM|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "TIO2 FLUSH|TIO2 FLUSH|TIM|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "TIO2|TIO2|MAN.3 / TITANIUM DIOXIDE|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "TIO2|TIO2|MAN.4 / TITANIUM DIOXIDE|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "TIO2|TIO2|STR|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "TIO2|TIO2|STR|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    },
+    "WATER FLUSH|WATER FLUSH|ADD / CP PURIFIED WATER|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 65,
+     "src": "estimated"
+    }
+   }
+  },
+  "INOCM3": {
+   "n_batches": 218,
+   "units": {
+    "ABS PCC/RNCC": "Abrasive Powder Tank T-342",
+    "ABS SILICA": "Abrasive Powder Tank T-343",
+    "BENZYL ALCOHOL": "Benzyl Alcohol Weigh Tank T-350",
+    "CP HOT WATER": "DI Water Weigh Tank T-335",
+    "FLAVOR": "Flavor Weigh Tank T-345",
+    "GEL TANK": "GEL Weigh Tank T-333",
+    "GEL TO LI-YUAN": "Liyuan Mixer Weigh Tank T-353",
+    "GUM DOSING": "Bag Dump Hopper BD-330",
+    "LIYUAN MIXER": "Liyuan Mixer Weigh Tank T-353",
+    "N-SILICATE": "NaOH/NA Weigh Tank T-334",
+    "N-SILICATE XFR": "GEL Weigh Tank T-333",
+    "SLS": "Liquid SLS Weigh Tank T-348",
+    "SORBITOL": "Sorbitol Weigh Tank T-331",
+    "TIO2": "TiO2 Weigh Hopper T-347",
+    "WATER FLUSH": "NaOH/NA Weigh Tank T-334",
+    "FLAVOR MIXING": "Flavor Weigh Tank T-345",
+    "TIO2 FLUSH": "TiO2 Weigh Hopper T-347"
+   },
+   "quality": {
+    "ABS PCC/RNCC|PCC ADDITION|ADD / PRECIPITATED CALCIUM CARBONATE|M06228 QTY2.ACTUAL|VALUE": {
+     "ideal": 1091.8,
+     "target": 1092.0,
+     "lo_off": 13.5,
+     "hi_off": 13.5,
+     "uom": "Kg",
+     "n": 162
+    },
+    "ABS PCC/RNCC|PCC ADDITION|ADD / PRECIPITATED CALCIUM CARBONATE|M06228.IN.ACTUAL|MATERIAL": {
+     "ideal": 1091.2,
+     "target": 1092.0,
+     "lo_off": 13.2,
+     "hi_off": 13.2,
+     "uom": "Kg",
+     "n": 165
+    },
+    "ABS PCC/RNCC|RNCC ADDITION|ADD / REFINED NATURAL CALCIUM CARBONATE|M14666 QTY2.ACTUAL|VALUE": {
+     "ideal": 1222.7,
+     "target": 1222.0,
+     "lo_off": 13.2,
+     "hi_off": 13.2,
+     "uom": "Kg",
+     "n": 161
+    },
+    "ABS PCC/RNCC|RNCC ADDITION|ADD / REFINED NATURAL CALCIUM CARBONATE|M14666.IN.ACTUAL|MATERIAL": {
+     "ideal": 1221.2,
+     "target": 1222.0,
+     "lo_off": 13.3,
+     "hi_off": 13.3,
+     "uom": "Kg",
+     "n": 161
+    },
+    "ABS SILICA|ABS SILICA|ADD / SILICA-THICKENER|M01885 QTY2.ACTUAL|VALUE": {
+     "ideal": 51.55,
+     "target": 52.0,
+     "lo_off": 2.79,
+     "hi_off": 2.79,
+     "uom": "Kg",
+     "n": 158
+    },
+    "ABS SILICA|ABS SILICA|ADD / SILICA-THICKENER|M01885.IN.ACTUAL|MATERIAL": {
+     "ideal": 51.55,
+     "target": 52.0,
+     "lo_off": 2.42,
+     "hi_off": 2.42,
+     "uom": "Kg",
+     "n": 159
+    },
+    "BENZYL ALCOHOL|ADD BENZ ALC|ADD / BENZYL ALCOHOL|M07470 QTY2.ACTUAL|VALUE": {
+     "ideal": 16.0,
+     "target": 15.6,
+     "lo_off": null,
+     "hi_off": 17.3,
+     "uom": "Kg",
+     "n": 157
+    },
+    "BENZYL ALCOHOL|ADD BENZ ALC|ADD / BENZYL ALCOHOL|M07470.IN.ACTUAL|MATERIAL": {
+     "ideal": 15.61,
+     "target": 15.6,
+     "lo_off": 0.48,
+     "hi_off": 0.48,
+     "uom": "Kg",
+     "n": 159
+    },
+    "CP HOT WATER|ADD SORBITOL|ADD / SORBITOL|M06523 QTY2.ACTUAL|VALUE": {
+     "ideal": 459.52,
+     "target": 460.15,
+     "lo_off": 1.51,
+     "hi_off": 1.5,
+     "uom": "Kg",
+     "n": 169
+    },
+    "CP HOT WATER|ADD SORBITOL|ADD / SORBITOL|M06523.IN.ACTUAL|MATERIAL": {
+     "ideal": 460.02,
+     "target": 460.15,
+     "lo_off": 1.26,
+     "hi_off": 1.25,
+     "uom": "Kg",
+     "n": 157
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN / POTASSIUM NITRATE|M05495 QTY2.ACTUAL|VALUE": {
+     "ideal": 13.01,
+     "target": 13.0,
+     "lo_off": 1.03,
+     "hi_off": 1.03,
+     "uom": "Kg",
+     "n": 158
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN / POTASSIUM NITRATE|M05495.IN.ACTUAL|MATERIAL": {
+     "ideal": 13.028,
+     "target": 13.0,
+     "lo_off": 0.034,
+     "hi_off": null,
+     "uom": "Kg",
+     "n": 157
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.10 / L-ARGININE|M21781 QTY2.ACTUAL|VALUE": {
+     "ideal": 13.01,
+     "target": 13.0,
+     "lo_off": 1.05,
+     "hi_off": 1.05,
+     "uom": "Kg",
+     "n": 158
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.10 / L-ARGININE|M21781.IN.ACTUAL|MATERIAL": {
+     "ideal": 13.158,
+     "target": 13.0,
+     "lo_off": 0.152,
+     "hi_off": null,
+     "uom": "Kg",
+     "n": 159
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.11 / L-ARGININE|M21781 QTY2.ACTUAL|VALUE": {
+     "ideal": 13.01,
+     "target": 13.0,
+     "lo_off": 1.05,
+     "hi_off": 1.05,
+     "uom": "Kg",
+     "n": 157
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.11 / L-ARGININE|M21781.IN.ACTUAL|MATERIAL": {
+     "ideal": 13.16,
+     "target": 13.0,
+     "lo_off": 0.17,
+     "hi_off": null,
+     "uom": "Kg",
+     "n": 157
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.12 / L-ARGININE|M21781 QTY2.ACTUAL|VALUE": {
+     "ideal": 13.01,
+     "target": 13.0,
+     "lo_off": 1.04,
+     "hi_off": 1.04,
+     "uom": "Kg",
+     "n": 158
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.12 / L-ARGININE|M21781.IN.ACTUAL|MATERIAL": {
+     "ideal": 13.162,
+     "target": 13.0,
+     "lo_off": 0.173,
+     "hi_off": null,
+     "uom": "Kg",
+     "n": 157
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.2 / POTASSIUM NITRATE|M05495 QTY2.ACTUAL|VALUE": {
+     "ideal": 13.01,
+     "target": 13.0,
+     "lo_off": 1.03,
+     "hi_off": 1.03,
+     "uom": "Kg",
+     "n": 157
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.2 / POTASSIUM NITRATE|M05495.IN.ACTUAL|MATERIAL": {
+     "ideal": 13.027,
+     "target": 13.0,
+     "lo_off": 0.042,
+     "hi_off": null,
+     "uom": "Kg",
+     "n": 157
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.3 / SODIUM MONOFLUOROPHOSPHATE|M06565 QTY2.ACTUAL|VALUE": {
+     "ideal": 13.01,
+     "target": 13.17,
+     "lo_off": 1.06,
+     "hi_off": 1.06,
+     "uom": "Kg",
+     "n": 157
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.3 / SODIUM MONOFLUOROPHOSPHATE|M06565.IN.ACTUAL|MATERIAL": {
+     "ideal": 13.22,
+     "target": 13.172,
+     "lo_off": 0.02,
+     "hi_off": null,
+     "uom": "Kg",
+     "n": 158
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.4 / SODIUM MONOFLUOROPHOSPHATE|M06565 QTY2.ACTUAL|VALUE": {
+     "ideal": 13.01,
+     "target": 13.17,
+     "lo_off": 1.05,
+     "hi_off": 1.05,
+     "uom": "Kg",
+     "n": 158
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.4 / SODIUM MONOFLUOROPHOSPHATE|M06565.IN.ACTUAL|MATERIAL": {
+     "ideal": 13.221,
+     "target": 13.172,
+     "lo_off": 0.02,
+     "hi_off": null,
+     "uom": "Kg",
+     "n": 158
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.5 / SODIUM MONOFLUOROPHOSPHATE|M06565 QTY2.ACTUAL|VALUE": {
+     "ideal": 13.01,
+     "target": 13.18,
+     "lo_off": 1.05,
+     "hi_off": 1.04,
+     "uom": "Kg",
+     "n": 157
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.5 / SODIUM MONOFLUOROPHOSPHATE|M06565.IN.ACTUAL|MATERIAL": {
+     "ideal": 13.22,
+     "target": 13.177,
+     "lo_off": 0.02,
+     "hi_off": null,
+     "uom": "Kg",
+     "n": 158
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.6 / SODIUM SACCHARIN|M06076 QTY2.ACTUAL|VALUE": {
+     "ideal": 14.01,
+     "target": 14.04,
+     "lo_off": 1.06,
+     "hi_off": 1.06,
+     "uom": "Kg",
+     "n": 157
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.6 / SODIUM SACCHARIN|M06076.IN.ACTUAL|MATERIAL": {
+     "ideal": 14.084,
+     "target": 14.04,
+     "lo_off": 0.035,
+     "hi_off": null,
+     "uom": "Kg",
+     "n": 157
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.7 / L-ARGININE|M21781 QTY2.ACTUAL|VALUE": {
+     "ideal": 13.01,
+     "target": 13.0,
+     "lo_off": 1.04,
+     "hi_off": 1.04,
+     "uom": "Kg",
+     "n": 157
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.7 / L-ARGININE|M21781.IN.ACTUAL|MATERIAL": {
+     "ideal": 13.048,
+     "target": 13.0,
+     "lo_off": 0.153,
+     "hi_off": null,
+     "uom": "Kg",
+     "n": 157
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.8 / L-ARGININE|M21781 QTY2.ACTUAL|VALUE": {
+     "ideal": 13.01,
+     "target": 13.0,
+     "lo_off": 1.05,
+     "hi_off": 1.05,
+     "uom": "Kg",
+     "n": 157
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.8 / L-ARGININE|M21781.IN.ACTUAL|MATERIAL": {
+     "ideal": 13.046,
+     "target": 13.0,
+     "lo_off": 0.19,
+     "hi_off": null,
+     "uom": "Kg",
+     "n": 157
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.9 / L-ARGININE|M21781 QTY2.ACTUAL|VALUE": {
+     "ideal": 13.01,
+     "target": 13.0,
+     "lo_off": 1.05,
+     "hi_off": 1.05,
+     "uom": "Kg",
+     "n": 157
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.9 / L-ARGININE|M21781.IN.ACTUAL|MATERIAL": {
+     "ideal": 13.158,
+     "target": 13.0,
+     "lo_off": 0.167,
+     "hi_off": null,
+     "uom": "Kg",
+     "n": 157
+    },
+    "CP HOT WATER|MAN ADD WATER|SPS|QTY.ACTUAL|VALUE": {
+     "ideal": 20.0,
+     "target": 20.0,
+     "lo_off": null,
+     "hi_off": null,
+     "uom": "%",
+     "n": 157
+    },
+    "CP HOT WATER|WATER SLURRY|ADD / CP PURIFIED WATER|B0660804M QTY2.ACTUAL|VALUE": {
+     "ideal": 486.01,
+     "target": 486.46,
+     "lo_off": 1.36,
+     "hi_off": 1.36,
+     "uom": "Kg",
+     "n": 161
+    },
+    "CP HOT WATER|WATER SLURRY|ADD / CP PURIFIED WATER|B0660804M.IN.ACTUAL|MATERIAL": {
+     "ideal": 486.51,
+     "target": 486.46,
+     "lo_off": 1.09,
+     "hi_off": 1.09,
+     "uom": "Kg",
+     "n": 161
+    },
+    "FLAVOR|ADD FLAVOUR|ADD / CDC FRESH MINT FLAVOR|B08919780000 QTY2.ACTUAL|VALUE": {
+     "ideal": 57.2,
+     "target": 57.2,
+     "lo_off": 8.7,
+     "hi_off": 8.7,
+     "uom": "Kg",
+     "n": 158
+    },
+    "FLAVOR|ADD FLAVOUR|ADD / CDC FRESH MINT FLAVOR|B08919780000.IN.ACTUAL|MATERIAL": {
+     "ideal": 57.203,
+     "target": 57.2,
+     "lo_off": 0.227,
+     "hi_off": 0.227,
+     "uom": "Kg",
+     "n": 161
+    },
+    "GEL TANK|GEL COOKING|HSP|QTY.ACTUAL|VALUE": {
+     "ideal": 60.0,
+     "target": 60.0,
+     "lo_off": null,
+     "hi_off": null,
+     "uom": "C",
+     "n": 157
+    },
+    "GEL TANK|GEL COOKING|SPS|QTY.ACTUAL|VALUE": {
+     "ideal": 20.0,
+     "target": 20.0,
+     "lo_off": null,
+     "hi_off": null,
+     "uom": "%",
+     "n": 157
+    },
+    "GEL TANK|GEL COOKING|WAH|QTY.ACTUAL|VALUE": {
+     "ideal": 62.08,
+     "target": 62.0,
+     "lo_off": 2.85,
+     "hi_off": null,
+     "uom": "C",
+     "n": 157
+    },
+    "GEL TANK|GUM WTR XFR|SPS.2|QTY.ACTUAL|VALUE": {
+     "ideal": 80.0,
+     "target": 80.0,
+     "lo_off": null,
+     "hi_off": null,
+     "uom": "%",
+     "n": 157
+    },
+    "GEL TANK|GUM WTR XFR|SPS|QTY.ACTUAL|VALUE": {
+     "ideal": 60.0,
+     "target": 60.0,
+     "lo_off": null,
+     "hi_off": null,
+     "uom": "%",
+     "n": 157
+    },
+    "GEL TANK|GUM WTR XFR|WAH|QTY.ACTUAL|VALUE": {
+     "ideal": 52.601,
+     "target": 52.5,
+     "lo_off": 0.322,
+     "hi_off": null,
+     "uom": "C",
+     "n": 157
+    },
+    "GEL TANK|WATER FLUSH|SPS|QTY.ACTUAL|VALUE": {
+     "ideal": 20.0,
+     "target": 20.0,
+     "lo_off": null,
+     "hi_off": null,
+     "uom": "%",
+     "n": 157
+    },
+    "GEL TO LI-YUAN|GEL TRANSFER|HOM|QTY.ACTUAL|VALUE": {
+     "ideal": 100.0,
+     "target": 100.0,
+     "lo_off": null,
+     "hi_off": null,
+     "uom": "%",
+     "n": 157
+    },
+    "GEL TO LI-YUAN|GEL TRANSFER|SCR|QTY.ACTUAL|VALUE": {
+     "ideal": 100.0,
+     "target": 100.0,
+     "lo_off": null,
+     "hi_off": null,
+     "uom": "%",
+     "n": 157
+    },
+    "GUM DOSING|GUM DOSING|MAN / SODIUM CARBOXYMETHY CELLULOSE|M19941 QTY2.ACTUAL|VALUE": {
+     "ideal": 13.005,
+     "target": 13.0,
+     "lo_off": 0.387,
+     "hi_off": 0.387,
+     "uom": "Kg",
+     "n": 160
+    },
+    "GUM DOSING|GUM DOSING|MAN / SODIUM CARBOXYMETHY CELLULOSE|M19941.IN.ACTUAL|MATERIAL": {
+     "ideal": 13.044,
+     "target": 13.0,
+     "lo_off": 0.017,
+     "hi_off": null,
+     "uom": "Kg",
+     "n": 157
+    },
+    "GUM DOSING|GUM DOSING|MAN.2 / SODIUM CARBOXYMETHY CELLULOSE|M19941 QTY2.ACTUAL|VALUE": {
+     "ideal": 13.004,
+     "target": 13.0,
+     "lo_off": 0.302,
+     "hi_off": 0.302,
+     "uom": "Kg",
+     "n": 157
+    },
+    "GUM DOSING|GUM DOSING|MAN.2 / SODIUM CARBOXYMETHY CELLULOSE|M19941.IN.ACTUAL|MATERIAL": {
+     "ideal": 13.044,
+     "target": 13.0,
+     "lo_off": 0.017,
+     "hi_off": null,
+     "uom": "Kg",
+     "n": 159
+    },
+    "GUM DOSING|GUM DOSING|MAN.3 / XANTHAN GUM|M04980 QTY2.ACTUAL|VALUE": {
+     "ideal": 10.402,
+     "target": 10.4,
+     "lo_off": 0.376,
+     "hi_off": 0.376,
+     "uom": "Kg",
+     "n": 168
+    },
+    "GUM DOSING|GUM DOSING|MAN.3 / XANTHAN GUM|M04980.IN.ACTUAL|MATERIAL": {
+     "ideal": 10.443,
+     "target": 10.4,
+     "lo_off": 0.017,
+     "hi_off": null,
+     "uom": "Kg",
+     "n": 157
+    },
+    "LIYUAN MIXER|FLAVOR DOSING|WAC|QTY.ACTUAL|VALUE": {
+     "ideal": 43.54,
+     "target": 46.0,
+     "lo_off": null,
+     "hi_off": 3.71,
+     "uom": "C",
+     "n": 157
+    },
+    "LIYUAN MIXER|SLS DOSING|WAC|QTY.ACTUAL|VALUE": {
+     "ideal": 50.38,
+     "target": 52.0,
+     "lo_off": null,
+     "hi_off": 3.39,
+     "uom": "C",
+     "n": 157
+    },
+    "LIYUAN MIXER|TRANSFER CREAM|CNF|CONFIRM.ACTUAL|VALUE": {
+     "ideal": 1.0,
+     "target": 1.0,
+     "lo_off": null,
+     "hi_off": null,
+     "uom": "",
+     "n": 157
+    },
+    "N-SILICATE XFR|N-SIL TO GEL|SPS|QTY.ACTUAL|VALUE": {
+     "ideal": 40.0,
+     "target": 40.0,
+     "lo_off": null,
+     "hi_off": null,
+     "uom": "%",
+     "n": 157
+    },
+    "N-SILICATE|ADD N-SILICATE|ADD / N-SILICATE|M02019 QTY2.ACTUAL|VALUE": {
+     "ideal": 53.1,
+     "target": 52.0,
+     "lo_off": null,
+     "hi_off": 69.5,
+     "uom": "Kg",
+     "n": 160
+    },
+    "N-SILICATE|ADD N-SILICATE|ADD / N-SILICATE|M02019.IN.ACTUAL|MATERIAL": {
+     "ideal": 52.03,
+     "target": 52.0,
+     "lo_off": 1.37,
+     "hi_off": 1.37,
+     "uom": "Kg",
+     "n": 163
+    },
+    "SLS|ADD SLS|ADD / LIQUID SLS|M01789 QTY2.ACTUAL|VALUE": {
+     "ideal": 390.71,
+     "target": 390.78,
+     "lo_off": 0.63,
+     "hi_off": 0.63,
+     "uom": "Kg",
+     "n": 157
+    },
+    "SLS|ADD SLS|ADD / LIQUID SLS|M01789.IN.ACTUAL|MATERIAL": {
+     "ideal": 390.805,
+     "target": 390.78,
+     "lo_off": 0.392,
+     "hi_off": 0.392,
+     "uom": "Kg",
+     "n": 157
+    },
+    "SORBITOL|ADD SORBITOL|ADD / SORBITOL|M06523 QTY2.ACTUAL|VALUE": {
+     "ideal": 1099.6,
+     "target": 1099.9,
+     "lo_off": 6.2,
+     "hi_off": 6.1,
+     "uom": "Kg",
+     "n": 159
+    },
+    "SORBITOL|ADD SORBITOL|ADD / SORBITOL|M06523.IN.ACTUAL|MATERIAL": {
+     "ideal": 1100.01,
+     "target": 1099.85,
+     "lo_off": 1.08,
+     "hi_off": 1.08,
+     "uom": "Kg",
+     "n": 163
+    },
+    "SORBITOL|MAN ADD SORBITOL|MAN / SODIUM BICARBONATE-EXTRA FINE|M02973 QTY2.ACTUAL|VALUE": {
+     "ideal": 13.02,
+     "target": 13.0,
+     "lo_off": 1.82,
+     "hi_off": 1.82,
+     "uom": "Kg",
+     "n": 158
+    },
+    "SORBITOL|MAN ADD SORBITOL|MAN / SODIUM BICARBONATE-EXTRA FINE|M02973.IN.ACTUAL|MATERIAL": {
+     "ideal": 13.044,
+     "target": 13.0,
+     "lo_off": 0.026,
+     "hi_off": null,
+     "uom": "Kg",
+     "n": 157
+    },
+    "SORBITOL|MAN ADD SORBITOL|MAN.2 / SODIUM BICARBONATE-EXTRA FINE|M02973 QTY2.ACTUAL|VALUE": {
+     "ideal": 13.03,
+     "target": 13.0,
+     "lo_off": 2.01,
+     "hi_off": 2.01,
+     "uom": "Kg",
+     "n": 157
+    },
+    "SORBITOL|MAN ADD SORBITOL|MAN.2 / SODIUM BICARBONATE-EXTRA FINE|M02973.IN.ACTUAL|MATERIAL": {
+     "ideal": 13.043,
+     "target": 13.0,
+     "lo_off": 0.017,
+     "hi_off": null,
+     "uom": "Kg",
+     "n": 157
+    },
+    "SORBITOL|SRB MIXING TIME|SPS|QTY.ACTUAL|VALUE": {
+     "ideal": 40.0,
+     "target": 40.0,
+     "lo_off": null,
+     "hi_off": null,
+     "uom": "%",
+     "n": 157
+    },
+    "TIO2|TIO2|MAN / TITANIUM DIOXIDE|M06198 QTY2.ACTUAL|VALUE": {
+     "ideal": 12.86,
+     "target": 13.0,
+     "lo_off": 0.73,
+     "hi_off": 0.73,
+     "uom": "Kg",
+     "n": 161
+    },
+    "TIO2|TIO2|MAN / TITANIUM DIOXIDE|M06198.IN.ACTUAL|MATERIAL": {
+     "ideal": 13.044,
+     "target": 13.0,
+     "lo_off": 0.016,
+     "hi_off": null,
+     "uom": "Kg",
+     "n": 157
+    },
+    "TIO2|TIO2|MAN.2 / TITANIUM DIOXIDE|M06198 QTY2.ACTUAL|VALUE": {
+     "ideal": 13.001,
+     "target": 13.0,
+     "lo_off": 0.369,
+     "hi_off": 0.369,
+     "uom": "Kg",
+     "n": 159
+    },
+    "TIO2|TIO2|MAN.2 / TITANIUM DIOXIDE|M06198.IN.ACTUAL|MATERIAL": {
+     "ideal": 13.044,
+     "target": 13.0,
+     "lo_off": 0.024,
+     "hi_off": null,
+     "uom": "Kg",
+     "n": 157
+    },
+    "TIO2|TIO2|MAN.3 / TITANIUM DIOXIDE|M06198 QTY2.ACTUAL|VALUE": {
+     "ideal": 13.002,
+     "target": 13.0,
+     "lo_off": 0.278,
+     "hi_off": 0.278,
+     "uom": "Kg",
+     "n": 158
+    },
+    "TIO2|TIO2|MAN.3 / TITANIUM DIOXIDE|M06198.IN.ACTUAL|MATERIAL": {
+     "ideal": 13.041,
+     "target": 13.0,
+     "lo_off": 0.031,
+     "hi_off": null,
+     "uom": "Kg",
+     "n": 157
+    },
+    "TIO2|TIO2|MAN.4 / TITANIUM DIOXIDE|M06198 QTY2.ACTUAL|VALUE": {
+     "ideal": 13.001,
+     "target": 13.0,
+     "lo_off": 0.291,
+     "hi_off": 0.291,
+     "uom": "Kg",
+     "n": 158
+    },
+    "TIO2|TIO2|MAN.4 / TITANIUM DIOXIDE|M06198.IN.ACTUAL|MATERIAL": {
+     "ideal": 13.043,
+     "target": 13.0,
+     "lo_off": 0.017,
+     "hi_off": null,
+     "uom": "Kg",
+     "n": 157
+    },
+    "WATER FLUSH|WATER FLUSH|ADD / CP PURIFIED WATER|B0660804M.IN.ACTUAL|MATERIAL": {
+     "ideal": 26.02,
+     "target": 26.0,
+     "lo_off": 1.78,
+     "hi_off": 1.78,
+     "uom": "Kg",
+     "n": 158
+    }
+   },
+   "time": {
+    "ABS PCC/RNCC|PCC ADDITION|ADD / PRECIPITATED CALCIUM CARBONATE|HOLD TIME": {
+     "ideal": 0.9,
+     "limit": 8.261,
+     "n": 13,
+     "src": "plant"
+    },
+    "ABS PCC/RNCC|PCC ADDITION|ADD / PRECIPITATED CALCIUM CARBONATE|RUN TIME": {
+     "ideal": 13.8,
+     "limit": 6.25,
+     "n": 57,
+     "src": "plant"
+    },
+    "ABS PCC/RNCC|PCC ADDITION|ALLOC PROCESS|ALLOCATE TIME": {
+     "ideal": 18.7,
+     "limit": 17.664,
+     "n": 148,
+     "src": "plant"
+    },
+    "ABS PCC/RNCC|RNCC ADDITION|ADD / REFINED NATURAL CALCIUM CARBONATE|HOLD TIME": {
+     "ideal": 0.9,
+     "limit": 8.333,
+     "n": 25,
+     "src": "plant"
+    },
+    "ABS PCC/RNCC|RNCC ADDITION|ADD / REFINED NATURAL CALCIUM CARBONATE|RUN TIME": {
+     "ideal": 15.3,
+     "limit": 5.333,
+     "n": 83,
+     "src": "plant"
+    },
+    "ABS SILICA|ABS SILICA|ADD / SILICA-THICKENER|HOLD TIME": {
+     "ideal": 1.4,
+     "limit": 8.632,
+     "n": 31,
+     "src": "plant"
+    },
+    "ABS SILICA|ABS SILICA|ADD / SILICA-THICKENER|RUN TIME": {
+     "ideal": 4.7,
+     "limit": 3.033,
+     "n": 36,
+     "src": "plant"
+    },
+    "ABS SILICA|ABS SILICA|ALLOC PROCESS|ALLOCATE TIME": {
+     "ideal": 66.4,
+     "limit": 48.529,
+     "n": 140,
+     "src": "plant"
+    },
+    "ABS SILICA|ABS SILICA|STR|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 0.667,
+     "n": 1,
+     "src": "plant"
+    },
+    "BENZYL ALCOHOL|ADD BENZ ALC|ADD / BENZYL ALCOHOL|HOLD TIME": {
+     "ideal": 0.1,
+     "limit": 18.889,
+     "n": 161,
+     "src": "plant"
+    },
+    "BENZYL ALCOHOL|ADD BENZ ALC|ADD / BENZYL ALCOHOL|RUN TIME": {
+     "ideal": 6.8,
+     "limit": 2.462,
+     "n": 10,
+     "src": "plant"
+    },
+    "BENZYL ALCOHOL|ADD BENZ ALC|ALLOC PROCESS|ALLOCATE TIME": {
+     "ideal": 14.1,
+     "limit": 44.0,
+     "n": 4,
+     "src": "plant"
+    },
+    "BENZYL ALCOHOL|BENZYL ALCOHOL|ALLOC PROCESS|ALLOCATE TIME": {
+     "ideal": 63.7,
+     "limit": 49.062,
+     "n": 147,
+     "src": "plant"
+    },
+    "CP HOT WATER|ADD SORBITOL|ADD / SORBITOL|HOLD TIME": {
+     "ideal": 0.8,
+     "limit": 5.671,
+     "n": 14,
+     "src": "plant"
+    },
+    "CP HOT WATER|ADD SORBITOL|ADD / SORBITOL|RUN TIME": {
+     "ideal": 3.1,
+     "limit": 1.1,
+     "n": 7,
+     "src": "plant"
+    },
+    "CP HOT WATER|ADD SORBITOL|ALLOC PROCESS|ALLOCATE TIME": {
+     "ideal": 5.9,
+     "limit": 36.471,
+     "n": 18,
+     "src": "plant"
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN / POTASSIUM NITRATE|HOLD TIME": {
+     "ideal": 0.6,
+     "limit": 8.095,
+     "n": 21,
+     "src": "plant"
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN / POTASSIUM NITRATE|RUN TIME": {
+     "ideal": 0.3,
+     "limit": 2.917,
+     "n": 15,
+     "src": "plant"
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.10 / L-ARGININE|RUN TIME": {
+     "ideal": 0.6,
+     "limit": 1.625,
+     "n": 3,
+     "src": "plant"
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.11 / L-ARGININE|RUN TIME": {
+     "ideal": 0.6,
+     "limit": 1.236,
+     "n": 3,
+     "src": "plant"
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.12 / L-ARGININE|HOLD TIME": {
+     "ideal": 0.1,
+     "limit": 2.727,
+     "n": 1,
+     "src": "plant"
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.12 / L-ARGININE|RUN TIME": {
+     "ideal": 0.2,
+     "limit": 4.194,
+     "n": 21,
+     "src": "plant"
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.2 / POTASSIUM NITRATE|RUN TIME": {
+     "ideal": 0.4,
+     "limit": 1.739,
+     "n": 3,
+     "src": "plant"
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.3 / SODIUM MONOFLUOROPHOSPHATE|HOLD TIME": {
+     "ideal": 0.8,
+     "limit": 11.538,
+     "n": 21,
+     "src": "plant"
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.3 / SODIUM MONOFLUOROPHOSPHATE|RUN TIME": {
+     "ideal": 0.2,
+     "limit": 3.883,
+     "n": 20,
+     "src": "plant"
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.4 / SODIUM MONOFLUOROPHOSPHATE|RUN TIME": {
+     "ideal": 0.5,
+     "limit": 1.283,
+     "n": 4,
+     "src": "plant"
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.5 / SODIUM MONOFLUOROPHOSPHATE|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 1.454,
+     "n": 2,
+     "src": "plant"
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.5 / SODIUM MONOFLUOROPHOSPHATE|RUN TIME": {
+     "ideal": 0.2,
+     "limit": 3.376,
+     "n": 12,
+     "src": "plant"
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.6 / SODIUM SACCHARIN|RUN TIME": {
+     "ideal": 0.5,
+     "limit": 1.521,
+     "n": 2,
+     "src": "plant"
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.7 / L-ARGININE|HOLD TIME": {
+     "ideal": 1.9,
+     "limit": 14.265,
+     "n": 35,
+     "src": "plant"
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.7 / L-ARGININE|RUN TIME": {
+     "ideal": 0.3,
+     "limit": 4.488,
+     "n": 39,
+     "src": "plant"
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.8 / L-ARGININE|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 0.928,
+     "n": 2,
+     "src": "plant"
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.8 / L-ARGININE|RUN TIME": {
+     "ideal": 0.5,
+     "limit": 1.736,
+     "n": 8,
+     "src": "plant"
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.9 / L-ARGININE|RUN TIME": {
+     "ideal": 0.5,
+     "limit": 2.262,
+     "n": 7,
+     "src": "plant"
+    },
+    "CP HOT WATER|MAN ADD WATER|TIM.2|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 3.0,
+     "n": 1,
+     "src": "plant"
+    },
+    "CP HOT WATER|MAN ADD WATER|TIM.3|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.841,
+     "n": 1,
+     "src": "plant"
+    },
+    "CP HOT WATER|WATER SLURRY|ADD / CP PURIFIED WATER|HOLD TIME": {
+     "ideal": 0.3,
+     "limit": 2.254,
+     "n": 8,
+     "src": "plant"
+    },
+    "CP HOT WATER|WATER SLURRY|ADD / CP PURIFIED WATER|RUN TIME": {
+     "ideal": 2.7,
+     "limit": 0.559,
+     "n": 3,
+     "src": "plant"
+    },
+    "CP HOT WATER|WATER SLURRY|AGT|HOLD TIME": {
+     "ideal": 0.4,
+     "limit": 10.27,
+     "n": 8,
+     "src": "plant"
+    },
+    "CP HOT WATER|WATER SLURRY|AGT|RUN TIME": {
+     "ideal": 50.5,
+     "limit": 55.709,
+     "n": 157,
+     "src": "plant"
+    },
+    "CP HOT WATER|WATER SLURRY|ALLOC PROCESS.2|ALLOCATE TIME": {
+     "ideal": 4.2,
+     "limit": 5.536,
+     "n": 3,
+     "src": "plant"
+    },
+    "CP HOT WATER|WATER SLURRY|ALLOC PROCESS|ALLOCATE TIME": {
+     "ideal": 7.7,
+     "limit": 16.262,
+     "n": 140,
+     "src": "plant"
+    },
+    "FLAVOR MIXING|FLAVOR MIXING|XFR|HOLD TIME": {
+     "ideal": 0.1,
+     "limit": 3.535,
+     "n": 43,
+     "src": "plant"
+    },
+    "FLAVOR|ADD FLAVOUR|ADD / CDC FRESH MINT FLAVOR|HOLD TIME": {
+     "ideal": 2.3,
+     "limit": 14.409,
+     "n": 19,
+     "src": "plant"
+    },
+    "FLAVOR|ADD FLAVOUR|ADD / CDC FRESH MINT FLAVOR|RUN TIME": {
+     "ideal": 6.0,
+     "limit": 2.973,
+     "n": 213,
+     "src": "plant"
+    },
+    "FLAVOR|ADD FLAVOUR|ALLOC PROCESS|ALLOCATE TIME": {
+     "ideal": 11.0,
+     "limit": 32.262,
+     "n": 2,
+     "src": "plant"
+    },
+    "FLAVOR|FLAVOR|ALLOC PROCESS|ALLOCATE TIME": {
+     "ideal": 98.8,
+     "limit": 61.75,
+     "n": 153,
+     "src": "plant"
+    },
+    "GEL TANK|GEL COOKING|WAH|RUN TIME": {
+     "ideal": 0.3,
+     "limit": 1.899,
+     "n": 9,
+     "src": "plant"
+    },
+    "GEL TANK|GEL PREPARATION|AGT|HOLD TIME": {
+     "ideal": 0.4,
+     "limit": 10.179,
+     "n": 7,
+     "src": "plant"
+    },
+    "GEL TANK|GEL PREPARATION|AGT|RUN TIME": {
+     "ideal": 58.9,
+     "limit": 40.0,
+     "n": 120,
+     "src": "plant"
+    },
+    "GEL TANK|GEL PREPARATION|ALLOC PROCESS|ALLOCATE TIME": {
+     "ideal": 35.7,
+     "limit": 59.245,
+     "n": 150,
+     "src": "plant"
+    },
+    "GEL TANK|GEL PREPARATION|HEA|HOLD TIME": {
+     "ideal": 0.3,
+     "limit": 7.895,
+     "n": 3,
+     "src": "plant"
+    },
+    "GEL TANK|GEL PREPARATION|HEA|RUN TIME": {
+     "ideal": 27.1,
+     "limit": 15.385,
+     "n": 168,
+     "src": "plant"
+    },
+    "GEL TANK|GEL PREPARATION|STR|HOLD TIME": {
+     "ideal": 1.2,
+     "limit": 17.153,
+     "n": 12,
+     "src": "plant"
+    },
+    "GEL TANK|GEL PREPARATION|XFR|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 0.97,
+     "n": 4,
+     "src": "plant"
+    },
+    "GEL TANK|GEL PREPARATION|XFR|RUN TIME": {
+     "ideal": 4.0,
+     "limit": 4.286,
+     "n": 65,
+     "src": "plant"
+    },
+    "GEL TANK|GUM WTR XFR|137.2|RUN TIME": {
+     "ideal": 1.5,
+     "limit": 4.138,
+     "n": 11,
+     "src": "plant"
+    },
+    "GEL TANK|GUM WTR XFR|137|RUN TIME": {
+     "ideal": 2.6,
+     "limit": 6.757,
+     "n": 51,
+     "src": "plant"
+    },
+    "GEL TANK|GUM WTR XFR|AGD|HOLD TIME": {
+     "ideal": 0.3,
+     "limit": 7.888,
+     "n": 4,
+     "src": "plant"
+    },
+    "GEL TANK|GUM WTR XFR|AGD|RUN TIME": {
+     "ideal": 34.7,
+     "limit": 9.6,
+     "n": 85,
+     "src": "plant"
+    },
+    "GEL TANK|GUM WTR XFR|VAC|HOLD TIME": {
+     "ideal": 0.7,
+     "limit": 7.143,
+     "n": 15,
+     "src": "plant"
+    },
+    "GEL TANK|GUM WTR XFR|VAC|RUN TIME": {
+     "ideal": 15.3,
+     "limit": 9.028,
+     "n": 77,
+     "src": "plant"
+    },
+    "GEL TANK|GUM WTR XFR|WAH|HOLD TIME": {
+     "ideal": 0.1,
+     "limit": 5.351,
+     "n": 1,
+     "src": "plant"
+    },
+    "GEL TANK|GUM WTR XFR|WAH|RUN TIME": {
+     "ideal": 6.6,
+     "limit": 6.0,
+     "n": 172,
+     "src": "plant"
+    },
+    "GEL TANK|GUM WTR XFR|XFR.2|HOLD TIME": {
+     "ideal": 0.6,
+     "limit": 9.515,
+     "n": 14,
+     "src": "plant"
+    },
+    "GEL TANK|GUM WTR XFR|XFR.2|RUN TIME": {
+     "ideal": 9.4,
+     "limit": 5.882,
+     "n": 108,
+     "src": "plant"
+    },
+    "GEL TANK|GUM WTR XFR|XFR|HOLD TIME": {
+     "ideal": 0.3,
+     "limit": 8.048,
+     "n": 4,
+     "src": "plant"
+    },
+    "GEL TANK|GUM WTR XFR|XFR|RUN TIME": {
+     "ideal": 12.0,
+     "limit": 6.603,
+     "n": 68,
+     "src": "plant"
+    },
+    "GEL TO LI-YUAN|GEL TRANSFER|AGT|HOLD TIME": {
+     "ideal": 1.2,
+     "limit": 21.613,
+     "n": 33,
+     "src": "plant"
+    },
+    "GEL TO LI-YUAN|GEL TRANSFER|AGT|RUN TIME": {
+     "ideal": 50.5,
+     "limit": 18.75,
+     "n": 139,
+     "src": "plant"
+    },
+    "GEL TO LI-YUAN|GEL TRANSFER|COL|HOLD TIME": {
+     "ideal": 1.2,
+     "limit": 21.584,
+     "n": 32,
+     "src": "plant"
+    },
+    "GEL TO LI-YUAN|GEL TRANSFER|COL|RUN TIME": {
+     "ideal": 50.1,
+     "limit": 18.796,
+     "n": 139,
+     "src": "plant"
+    },
+    "GEL TO LI-YUAN|GEL TRANSFER|HOM|HOLD TIME": {
+     "ideal": 1.2,
+     "limit": 21.667,
+     "n": 32,
+     "src": "plant"
+    },
+    "GEL TO LI-YUAN|GEL TRANSFER|HOM|RUN TIME": {
+     "ideal": 50.3,
+     "limit": 18.8,
+     "n": 139,
+     "src": "plant"
+    },
+    "GEL TO LI-YUAN|GEL TRANSFER|SCR|HOLD TIME": {
+     "ideal": 1.2,
+     "limit": 21.667,
+     "n": 33,
+     "src": "plant"
+    },
+    "GEL TO LI-YUAN|GEL TRANSFER|SCR|RUN TIME": {
+     "ideal": 50.4,
+     "limit": 18.824,
+     "n": 139,
+     "src": "plant"
+    },
+    "GEL TO LI-YUAN|GEL TRANSFER|XFR|HOLD TIME": {
+     "ideal": 0.1,
+     "limit": 1.67,
+     "n": 8,
+     "src": "plant"
+    },
+    "GEL TO LI-YUAN|GEL TRANSFER|XFR|RUN TIME": {
+     "ideal": 4.8,
+     "limit": 5.938,
+     "n": 39,
+     "src": "plant"
+    },
+    "GUM DOSING|GUM DOSING|ALLOC PROCESS|ALLOCATE TIME": {
+     "ideal": 50.6,
+     "limit": 45.153,
+     "n": 149,
+     "src": "plant"
+    },
+    "GUM DOSING|GUM DOSING|MAN / SODIUM CARBOXYMETHY CELLULOSE|HOLD TIME": {
+     "ideal": 1.8,
+     "limit": 13.565,
+     "n": 40,
+     "src": "plant"
+    },
+    "GUM DOSING|GUM DOSING|MAN / SODIUM CARBOXYMETHY CELLULOSE|RUN TIME": {
+     "ideal": 0.9,
+     "limit": 2.662,
+     "n": 18,
+     "src": "plant"
+    },
+    "GUM DOSING|GUM DOSING|MAN.2 / SODIUM CARBOXYMETHY CELLULOSE|RUN TIME": {
+     "ideal": 0.8,
+     "limit": 1.027,
+     "n": 4,
+     "src": "plant"
+    },
+    "GUM DOSING|GUM DOSING|MAN.3 / XANTHAN GUM|RUN TIME": {
+     "ideal": 0.7,
+     "limit": 2.143,
+     "n": 9,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|BATCH KRS CHECK|PHC|RUN TIME": {
+     "ideal": 1.6,
+     "limit": 54.0,
+     "n": 215,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|BATCH KRS CHECK|SPG|RUN TIME": {
+     "ideal": -0.6,
+     "limit": 20.0,
+     "n": 1,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|CHALK TO LIYUAN|TIM.2|HOLD TIME": {
+     "ideal": 0.1,
+     "limit": 9.273,
+     "n": 1,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|CHALK TO LIYUAN|TIM.3|HOLD TIME": {
+     "ideal": 0.1,
+     "limit": 6.366,
+     "n": 1,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|CHALK TO LIYUAN|TIM.3|RUN TIME": {
+     "ideal": 4.0,
+     "limit": 0.67,
+     "n": 1,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|CHALK TO LIYUAN|TIM|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 1.059,
+     "n": 2,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|CHALK TO LIYUAN|XFR.2|HOLD TIME": {
+     "ideal": 0.1,
+     "limit": 5.021,
+     "n": 4,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|CHALK TO LIYUAN|XFR.2|RUN TIME": {
+     "ideal": 2.1,
+     "limit": 1.646,
+     "n": 36,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|CHALK TO LIYUAN|XFR.3|HOLD TIME": {
+     "ideal": 0.7,
+     "limit": 7.452,
+     "n": 24,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|CHALK TO LIYUAN|XFR.3|RUN TIME": {
+     "ideal": 4.9,
+     "limit": 7.692,
+     "n": 83,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|CHALK TO LIYUAN|XFR|RUN TIME": {
+     "ideal": 2.0,
+     "limit": 1.111,
+     "n": 4,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|FINAL MIXING|TIM|HOLD TIME": {
+     "ideal": 0.1,
+     "limit": 2.795,
+     "n": 1,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|FINAL MIXING|WAV|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.846,
+     "n": 6,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|FINAL MIXING|WAV|RUN TIME": {
+     "ideal": 0.5,
+     "limit": 3.546,
+     "n": 21,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|FLAVOR DOSING|198|RUN TIME": {
+     "ideal": 0.5,
+     "limit": 2.413,
+     "n": 1,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|FLAVOR DOSING|TIM|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.401,
+     "n": 2,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|FLAVOR DOSING|WAC|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 0.578,
+     "n": 1,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|FLAVOR DOSING|WAC|RUN TIME": {
+     "ideal": 0.2,
+     "limit": 1.401,
+     "n": 1,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|FLAVOR DOSING|WAV|HOLD TIME": {
+     "ideal": 0.1,
+     "limit": 2.959,
+     "n": 2,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|FLAVOR DOSING|WAV|RUN TIME": {
+     "ideal": 0.3,
+     "limit": 2.769,
+     "n": 6,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|FLAVOR DOSING|XFR|HOLD TIME": {
+     "ideal": 0.4,
+     "limit": 3.951,
+     "n": 14,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|FLAVOR DOSING|XFR|RUN TIME": {
+     "ideal": 1.9,
+     "limit": 1.946,
+     "n": 26,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|LIYUAN MIXER|ALLOC PROCESS|ALLOCATE TIME": {
+     "ideal": 0.1,
+     "limit": 10.556,
+     "n": 95,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|LIYUAN MIXER|ALLOC PROCESS|HOLD TIME": {
+     "ideal": 0.2,
+     "limit": 2.969,
+     "n": 7,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|LIYUAN MIXER|VAC|HOLD TIME": {
+     "ideal": 1.4,
+     "limit": 20.0,
+     "n": 34,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|LIYUAN MIXER|VAC|RUN TIME": {
+     "ideal": 57.6,
+     "limit": 20.842,
+     "n": 111,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|SILICA TO LIYUAN|TIM|HOLD TIME": {
+     "ideal": 0.1,
+     "limit": 6.855,
+     "n": 1,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|SILICA TO LIYUAN|WAV|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 0.665,
+     "n": 1,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|SILICA TO LIYUAN|WAV|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 0.174,
+     "n": 1,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|SILICA TO LIYUAN|XFR|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 1.287,
+     "n": 3,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|SILICA TO LIYUAN|XFR|RUN TIME": {
+     "ideal": 3.9,
+     "limit": 2.241,
+     "n": 31,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|SLS DOSING|TIM|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 1.381,
+     "n": 3,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|SLS DOSING|WAC|RUN TIME": {
+     "ideal": 0.2,
+     "limit": 1.165,
+     "n": 1,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|SLS DOSING|XFR|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 1.526,
+     "n": 16,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|SLS DOSING|XFR|RUN TIME": {
+     "ideal": 1.6,
+     "limit": 0.915,
+     "n": 5,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|TIO2 TO LIYUAN|TIM|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 1.912,
+     "n": 1,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|TIO2 TO LIYUAN|XFR|HOLD TIME": {
+     "ideal": 0.4,
+     "limit": 5.0,
+     "n": 14,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|TIO2 TO LIYUAN|XFR|RUN TIME": {
+     "ideal": 0.7,
+     "limit": 2.464,
+     "n": 79,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|TRANSFER CREAM|10|RUN TIME": {
+     "ideal": -25.8,
+     "limit": 38.222,
+     "n": 1,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|TRANSFER CREAM|CNF|HOLD TIME": {
+     "ideal": 0.5,
+     "limit": 5.238,
+     "n": 15,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|TRANSFER CREAM|RELEASE PROCESS|HOLD TIME": {
+     "ideal": -2.3,
+     "limit": 32.857,
+     "n": 201,
+     "src": "plant"
+    },
+    "LIYUAN MIXER|TRANSFER CREAM|RELEASE PROCESS|RUN TIME": {
+     "ideal": -2.3,
+     "limit": 32.857,
+     "n": 201,
+     "src": "plant"
+    },
+    "N-SILICATE XFR|N-SIL TO GEL|AGD|RUN TIME": {
+     "ideal": 5.3,
+     "limit": 6.238,
+     "n": 16,
+     "src": "plant"
+    },
+    "N-SILICATE XFR|N-SIL TO GEL|XFR|HOLD TIME": {
+     "ideal": 1.6,
+     "limit": 27.327,
+     "n": 111,
+     "src": "plant"
+    },
+    "N-SILICATE XFR|N-SIL TO GEL|XFR|RUN TIME": {
+     "ideal": 1.3,
+     "limit": 10.191,
+     "n": 86,
+     "src": "plant"
+    },
+    "N-SILICATE|ADD N-SILICATE|ADD / N-SILICATE|HOLD TIME": {
+     "ideal": 0.8,
+     "limit": 9.643,
+     "n": 90,
+     "src": "plant"
+    },
+    "N-SILICATE|ADD N-SILICATE|ADD / N-SILICATE|RUN TIME": {
+     "ideal": 5.9,
+     "limit": 4.808,
+     "n": 28,
+     "src": "plant"
+    },
+    "N-SILICATE|ADD N-SILICATE|ALLOC PROCESS|ALLOCATE TIME": {
+     "ideal": 14.1,
+     "limit": 14.706,
+     "n": 3,
+     "src": "plant"
+    },
+    "N-SILICATE|N-SILICATE ADD|ALLOC PROCESS|ALLOCATE TIME": {
+     "ideal": 7.4,
+     "limit": 17.619,
+     "n": 1,
+     "src": "plant"
+    },
+    "SLS|ADD SLS|ADD / LIQUID SLS|HOLD TIME": {
+     "ideal": 1.1,
+     "limit": 8.824,
+     "n": 23,
+     "src": "plant"
+    },
+    "SLS|ADD SLS|ADD / LIQUID SLS|RUN TIME": {
+     "ideal": 5.2,
+     "limit": 5.714,
+     "n": 100,
+     "src": "plant"
+    },
+    "SLS|ADD SLS|ALLOC PROCESS|ALLOCATE TIME": {
+     "ideal": 10.5,
+     "limit": 41.818,
+     "n": 10,
+     "src": "plant"
+    },
+    "SLS|SLS|ALLOC PROCESS|ALLOCATE TIME": {
+     "ideal": 82.7,
+     "limit": 56.471,
+     "n": 169,
+     "src": "plant"
+    },
+    "SORBITOL|ADD SORBITOL|ADD / SORBITOL|HOLD TIME": {
+     "ideal": 0.5,
+     "limit": 3.932,
+     "n": 29,
+     "src": "plant"
+    },
+    "SORBITOL|ADD SORBITOL|ADD / SORBITOL|RUN TIME": {
+     "ideal": 6.6,
+     "limit": 2.288,
+     "n": 6,
+     "src": "plant"
+    },
+    "SORBITOL|ADD SORBITOL|AGT|HOLD TIME": {
+     "ideal": 0.4,
+     "limit": 10.541,
+     "n": 9,
+     "src": "plant"
+    },
+    "SORBITOL|ADD SORBITOL|AGT|RUN TIME": {
+     "ideal": 52.8,
+     "limit": 59.722,
+     "n": 164,
+     "src": "plant"
+    },
+    "SORBITOL|ADD SORBITOL|ALLOC PROCESS|ALLOCATE TIME": {
+     "ideal": 11.4,
+     "limit": 64.625,
+     "n": 5,
+     "src": "plant"
+    },
+    "SORBITOL|MAN ADD SORBITOL|MAN / SODIUM BICARBONATE-EXTRA FINE|HOLD TIME": {
+     "ideal": 1.6,
+     "limit": 15.276,
+     "n": 26,
+     "src": "plant"
+    },
+    "SORBITOL|MAN ADD SORBITOL|MAN / SODIUM BICARBONATE-EXTRA FINE|RUN TIME": {
+     "ideal": 0.3,
+     "limit": 4.0,
+     "n": 21,
+     "src": "plant"
+    },
+    "SORBITOL|MAN ADD SORBITOL|MAN.2 / SODIUM BICARBONATE-EXTRA FINE|RUN TIME": {
+     "ideal": 0.4,
+     "limit": 2.225,
+     "n": 6,
+     "src": "plant"
+    },
+    "SORBITOL|SORBITOL SLURRY|ALLOC PROCESS|ALLOCATE TIME": {
+     "ideal": 3.1,
+     "limit": 33.333,
+     "n": 1,
+     "src": "plant"
+    },
+    "SORBITOL|SRB MIXING TIME|TIM|HOLD TIME": {
+     "ideal": 0.1,
+     "limit": 6.579,
+     "n": 3,
+     "src": "plant"
+    },
+    "TIO2 FLUSH|TIO2 FLUSH|TIM.2|HOLD TIME": {
+     "ideal": 0.1,
+     "limit": 0.347,
+     "n": 1,
+     "src": "plant"
+    },
+    "TIO2 FLUSH|TIO2 FLUSH|TIM|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 0.296,
+     "n": 1,
+     "src": "plant"
+    },
+    "TIO2|TIO2|ALLOC PROCESS|ALLOCATE TIME": {
+     "ideal": 79.7,
+     "limit": 52.922,
+     "n": 166,
+     "src": "plant"
+    },
+    "TIO2|TIO2|MAN / TITANIUM DIOXIDE|HOLD TIME": {
+     "ideal": 2.0,
+     "limit": 20.634,
+     "n": 18,
+     "src": "plant"
+    },
+    "TIO2|TIO2|MAN / TITANIUM DIOXIDE|RUN TIME": {
+     "ideal": 0.3,
+     "limit": 6.111,
+     "n": 36,
+     "src": "plant"
+    },
+    "TIO2|TIO2|MAN.2 / TITANIUM DIOXIDE|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 0.457,
+     "n": 1,
+     "src": "plant"
+    },
+    "TIO2|TIO2|MAN.2 / TITANIUM DIOXIDE|RUN TIME": {
+     "ideal": 0.6,
+     "limit": 1.746,
+     "n": 10,
+     "src": "plant"
+    },
+    "TIO2|TIO2|MAN.3 / TITANIUM DIOXIDE|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 0.476,
+     "n": 2,
+     "src": "plant"
+    },
+    "TIO2|TIO2|MAN.3 / TITANIUM DIOXIDE|RUN TIME": {
+     "ideal": 0.7,
+     "limit": 1.646,
+     "n": 18,
+     "src": "plant"
+    },
+    "TIO2|TIO2|MAN.4 / TITANIUM DIOXIDE|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 0.465,
+     "n": 1,
+     "src": "plant"
+    },
+    "TIO2|TIO2|MAN.4 / TITANIUM DIOXIDE|RUN TIME": {
+     "ideal": 1.1,
+     "limit": 7.959,
+     "n": 7,
+     "src": "plant"
+    },
+    "WATER FLUSH|WATER FLUSH|ADD / CP PURIFIED WATER|HOLD TIME": {
+     "ideal": 0.2,
+     "limit": 3.429,
+     "n": 27,
+     "src": "plant"
+    },
+    "WATER FLUSH|WATER FLUSH|ADD / CP PURIFIED WATER|RUN TIME": {
+     "ideal": 0.8,
+     "limit": 3.81,
+     "n": 1,
+     "src": "plant"
+    },
+    "ABS PCC/RNCC|PCC ADDITION|STR|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "ABS PCC/RNCC|PCC ADDITION|STR|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "ABS SILICA|ABS SILICA|STR|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "BENZYL ALCOHOL|BENZYL ALCOHOL|STR|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "BENZYL ALCOHOL|BENZYL ALCOHOL|STR|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.10 / L-ARGININE|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.11 / L-ARGININE|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.2 / POTASSIUM NITRATE|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.4 / SODIUM MONOFLUOROPHOSPHATE|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.6 / SODIUM SACCHARIN|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "CP HOT WATER|MAN ADD WATER|MAN.9 / L-ARGININE|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "CP HOT WATER|MAN ADD WATER|TIM.2|RUN TIME": {
+     "ideal": 5.0,
+     "limit": 2.5,
+     "n": 218,
+     "src": "estimated"
+    },
+    "CP HOT WATER|MAN ADD WATER|TIM.3|RUN TIME": {
+     "ideal": 10.0,
+     "limit": 5.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "CP HOT WATER|MAN ADD WATER|TIM|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "CP HOT WATER|MAN ADD WATER|TIM|RUN TIME": {
+     "ideal": 5.0,
+     "limit": 2.5,
+     "n": 218,
+     "src": "estimated"
+    },
+    "CP HOT WATER|WATER SLURRY|STR|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "CP HOT WATER|WATER SLURRY|STR|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "FLAVOR MIXING|FLAVOR MIXING|AGT|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "FLAVOR MIXING|FLAVOR MIXING|AGT|RUN TIME": {
+     "ideal": 3.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "FLAVOR MIXING|FLAVOR MIXING|TIM|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "FLAVOR MIXING|FLAVOR MIXING|TIM|RUN TIME": {
+     "ideal": 3.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "FLAVOR MIXING|FLAVOR MIXING|XFR|RUN TIME": {
+     "ideal": 1.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "FLAVOR|FLAVOR|STR|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "FLAVOR|FLAVOR|STR|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "GEL TANK|GEL COOKING|TIM.2|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "GEL TANK|GEL COOKING|TIM.2|RUN TIME": {
+     "ideal": 20.0,
+     "limit": 10.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "GEL TANK|GEL COOKING|TIM|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "GEL TANK|GEL COOKING|TIM|RUN TIME": {
+     "ideal": 2.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "GEL TANK|GEL COOKING|WAH|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "GEL TANK|GEL PREPARATION|STR|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "GEL TANK|GUM WTR XFR|WAV|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "GEL TANK|GUM WTR XFR|WAV|RUN TIME": {
+     "ideal": 1.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "GEL TANK|WATER FLUSH|TIM|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "GEL TANK|WATER FLUSH|TIM|RUN TIME": {
+     "ideal": 3.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "GEL TANK|WATER FLUSH|XFR|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "GEL TANK|WATER FLUSH|XFR|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "GEL TO LI-YUAN|GEL TRANSFER|WAV|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "GEL TO LI-YUAN|GEL TRANSFER|WAV|RUN TIME": {
+     "ideal": 1.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "GUM DOSING|GUM DOSING|MAN.2 / SODIUM CARBOXYMETHY CELLULOSE|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "GUM DOSING|GUM DOSING|MAN.3 / XANTHAN GUM|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "GUM DOSING|GUM DOSING|STR|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "GUM DOSING|GUM DOSING|STR|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|BATCH KRS CHECK|PHC|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|BATCH KRS CHECK|SPG|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|CHALK TO LIYUAN|TIM.2|RUN TIME": {
+     "ideal": 2.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|CHALK TO LIYUAN|TIM|RUN TIME": {
+     "ideal": 2.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|CHALK TO LIYUAN|WAV.2|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|CHALK TO LIYUAN|WAV.2|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|CHALK TO LIYUAN|WAV.3|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|CHALK TO LIYUAN|WAV.3|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|CHALK TO LIYUAN|WAV|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|CHALK TO LIYUAN|WAV|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|CHALK TO LIYUAN|XFR|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|FINAL MIXING|TIM|RUN TIME": {
+     "ideal": 10.0,
+     "limit": 5.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|FLAVOR DOSING|TIM|RUN TIME": {
+     "ideal": 3.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|LIYUAN MIXER|STR|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|LIYUAN MIXER|STR|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|SILICA TO LIYUAN|TIM|RUN TIME": {
+     "ideal": 3.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|SLS DOSING|TIM|RUN TIME": {
+     "ideal": 3.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|SLS DOSING|WAC|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|SLS DOSING|WAV|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|SLS DOSING|WAV|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|TIO2 TO LIYUAN|TIM|RUN TIME": {
+     "ideal": 1.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|TIO2 TO LIYUAN|WAV.2|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|TIO2 TO LIYUAN|WAV.2|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|TIO2 TO LIYUAN|WAV.3|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|TIO2 TO LIYUAN|WAV.3|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|TIO2 TO LIYUAN|WAV|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|TIO2 TO LIYUAN|WAV|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|TRANSFER CREAM|XFR|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "LIYUAN MIXER|TRANSFER CREAM|XFR|RUN TIME": {
+     "ideal": 6.0,
+     "limit": 3.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "N-SILICATE XFR|N-SIL TO GEL|AGD|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "N-SILICATE|N-SILICATE ADD|STR|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "N-SILICATE|N-SILICATE ADD|STR|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "SLS|SLS|STR|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "SLS|SLS|STR|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "SORBITOL|MAN ADD SORBITOL|MAN.2 / SODIUM BICARBONATE-EXTRA FINE|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "SORBITOL|SORBITOL SLURRY|STR|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "SORBITOL|SORBITOL SLURRY|STR|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "SORBITOL|SRB MIXING TIME|TIM|RUN TIME": {
+     "ideal": 15.0,
+     "limit": 7.5,
+     "n": 218,
+     "src": "estimated"
+    },
+    "TIO2 FLUSH|TIO2 FLUSH|TIM.2|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "TIO2 FLUSH|TIO2 FLUSH|TIM|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "TIO2|TIO2|STR|HOLD TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    },
+    "TIO2|TIO2|STR|RUN TIME": {
+     "ideal": 0.0,
+     "limit": 2.0,
+     "n": 218,
+     "src": "estimated"
+    }
+   }
+  }
+ },
+ "default_train": "INOCM3",
+ "validation": {
+  "quality": {
+   "reference_rows": 14993,
+   "rebuilt_pct": 100.0,
+   "value_equal_pct": 100.0,
+   "score_within_2_pct": 99.3,
+   "reference_anomalies": 153,
+   "anomalies_also_found_pct": 88.9,
+   "my_anomalies_confirmed_pct": 98.6
+  },
+  "time": {
+   "reference_rows": 8697,
+   "rebuilt_pct": 86.8,
+   "value_within_1_min_pct": 97.7,
+   "score_within_15_pct": 94.0,
+   "reference_anomalies_2min": 800,
+   "anomalies_also_found_pct": 92.9,
+   "my_anomalies": 826,
+   "my_anomalies_confirmed_pct": 91.8,
+   "my_anomalies_listed_by_reference_pct": 99.0
+  },
+  "note": "Raw exports carry whole minutes, the plant system works with seconds: time values can differ by about a minute."
+ }
+}

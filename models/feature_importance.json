@@ -1,0 +1,1738 @@
+{
+ "ph_phase1": [
+  {
+   "feature": "cum_charged_kg",
+   "importance": 0.7723341536618787
+  },
+  {
+   "feature": "p1_sorbitol_kg",
+   "importance": 0.06768627439428113
+  },
+  {
+   "feature": "mass_residual_kg",
+   "importance": 0.0671832219973496
+  },
+  {
+   "feature": "p1_duration_min",
+   "importance": 0.03919406890017206
+  },
+  {
+   "feature": "prev_gap_h",
+   "importance": 0.02497863581081772
+  },
+  {
+   "feature": "prev_ph_ewma",
+   "importance": 0.011749746988948309
+  },
+  {
+   "feature": "train_m1",
+   "importance": 0.009185494340036626
+  },
+  {
+   "feature": "prev_ph_last",
+   "importance": 0.0030042321384795537
+  },
+  {
+   "feature": "prev_ph_mean5",
+   "importance": 0.0024033200628384094
+  },
+  {
+   "feature": "mass_flag_count",
+   "importance": 0.0015393507174465766
+  },
+  {
+   "feature": "prev_sg_ewma",
+   "importance": 0.00023426780817055858
+  },
+  {
+   "feature": "prev_sg_mean5",
+   "importance": 0.000199556179751097
+  },
+  {
+   "feature": "p1_sbc_kg",
+   "importance": 0.00018157151771784242
+  },
+  {
+   "feature": "prev_sg_last",
+   "importance": 0.00012123448215679315
+  },
+  {
+   "feature": "rho_ideal_proj",
+   "importance": 4.870999955102598e-06
+  }
+ ],
+ "sg_phase1": [
+  {
+   "feature": "cum_charged_kg",
+   "importance": 0.8840456611753394
+  },
+  {
+   "feature": "p1_sorbitol_kg",
+   "importance": 0.03837893095207918
+  },
+  {
+   "feature": "mass_residual_kg",
+   "importance": 0.038112603927340595
+  },
+  {
+   "feature": "p1_duration_min",
+   "importance": 0.016518506066207653
+  },
+  {
+   "feature": "prev_gap_h",
+   "importance": 0.012447673071051647
+  },
+  {
+   "feature": "prev_ph_ewma",
+   "importance": 0.002971117005997126
+  },
+  {
+   "feature": "prev_ph_mean5",
+   "importance": 0.002873230652840589
+  },
+  {
+   "feature": "train_m1",
+   "importance": 0.002087418939377739
+  },
+  {
+   "feature": "mass_flag_count",
+   "importance": 0.00126883612153636
+  },
+  {
+   "feature": "prev_ph_last",
+   "importance": 0.0010860999421595395
+  },
+  {
+   "feature": "prev_sg_ewma",
+   "importance": 0.00015311785223356457
+  },
+  {
+   "feature": "p1_sbc_kg",
+   "importance": 2.3197684494576578e-05
+  },
+  {
+   "feature": "prev_sg_mean5",
+   "importance": 1.379655193893242e-05
+  },
+  {
+   "feature": "rho_ideal_proj",
+   "importance": 1.0194194671566523e-05
+  },
+  {
+   "feature": "prev_sg_last",
+   "importance": 9.615862731460728e-06
+  }
+ ],
+ "ph_phase2": [
+  {
+   "feature": "prev_ph_ewma",
+   "importance": 0.44276995153074733
+  },
+  {
+   "feature": "prev_ph_last",
+   "importance": 0.06524641331922641
+  },
+  {
+   "feature": "prev_ph_mean5",
+   "importance": 0.04514305847651569
+  },
+  {
+   "feature": "p2_kno3_kg",
+   "importance": 0.03759358582849572
+  },
+  {
+   "feature": "p1_sbc_kg",
+   "importance": 0.03749308569412645
+  },
+  {
+   "feature": "p2_smfp_kg",
+   "importance": 0.03472668411183108
+  },
+  {
+   "feature": "prev_sg_ewma",
+   "importance": 0.03352629153704009
+  },
+  {
+   "feature": "prev_gap_h",
+   "importance": 0.03335244207707256
+  },
+  {
+   "feature": "p2_saccharin_kg",
+   "importance": 0.033008624581803404
+  },
+  {
+   "feature": "p2_arginine_kg",
+   "importance": 0.03279528425428841
+  },
+  {
+   "feature": "p2_duration_min",
+   "importance": 0.02723246803263228
+  },
+  {
+   "feature": "rho_ideal_proj",
+   "importance": 0.02644042647004599
+  },
+  {
+   "feature": "prev_sg_mean5",
+   "importance": 0.02474862151586504
+  },
+  {
+   "feature": "prev_sg_last",
+   "importance": 0.019592993699988556
+  },
+  {
+   "feature": "p2_dissolution_dev_s",
+   "importance": 0.01925929191010739
+  }
+ ],
+ "sg_phase2": [
+  {
+   "feature": "p2_sorbitol2_kg",
+   "importance": 0.34852183585026386
+  },
+  {
+   "feature": "mass_residual_kg",
+   "importance": 0.22819806954335597
+  },
+  {
+   "feature": "p1_sorbitol_kg",
+   "importance": 0.1276266983740821
+  },
+  {
+   "feature": "p2_dissolution_total_s",
+   "importance": 0.08738007582202456
+  },
+  {
+   "feature": "p2_dissolution_dev_s",
+   "importance": 0.08738007582035935
+  },
+  {
+   "feature": "p1_duration_min",
+   "importance": 0.05410064048109238
+  },
+  {
+   "feature": "p2_duration_min",
+   "importance": 0.032237919474017385
+  },
+  {
+   "feature": "prev_gap_h",
+   "importance": 0.010897128413314984
+  },
+  {
+   "feature": "cum_charged_kg",
+   "importance": 0.006451524132019015
+  },
+  {
+   "feature": "p2_kno3_kg",
+   "importance": 0.004952103182544705
+  },
+  {
+   "feature": "p2_water_kg",
+   "importance": 0.0028020837412012223
+  },
+  {
+   "feature": "prev_ph_ewma",
+   "importance": 0.0022969929580889787
+  },
+  {
+   "feature": "prev_ph_mean5",
+   "importance": 0.002256686383209437
+  },
+  {
+   "feature": "train_m1",
+   "importance": 0.002107964015386604
+  },
+  {
+   "feature": "mass_flag_count",
+   "importance": 0.0010089169443731696
+  }
+ ],
+ "ph_phase3": [
+  {
+   "feature": "prev_ph_ewma",
+   "importance": 0.43418662233026734
+  },
+  {
+   "feature": "prev_ph_last",
+   "importance": 0.058370636945126085
+  },
+  {
+   "feature": "prev_ph_mean5",
+   "importance": 0.03935524603990211
+  },
+  {
+   "feature": "p2_kno3_kg",
+   "importance": 0.03125178768815696
+  },
+  {
+   "feature": "p1_sbc_kg",
+   "importance": 0.03080617193235368
+  },
+  {
+   "feature": "prev_sg_ewma",
+   "importance": 0.02916004516682718
+  },
+  {
+   "feature": "p3_duration_min",
+   "importance": 0.028401683853238664
+  },
+  {
+   "feature": "p2_saccharin_kg",
+   "importance": 0.027958723191860563
+  },
+  {
+   "feature": "p2_smfp_kg",
+   "importance": 0.027943441981963888
+  },
+  {
+   "feature": "p3_xanthan_kg",
+   "importance": 0.027196839176267588
+  },
+  {
+   "feature": "prev_gap_h",
+   "importance": 0.027003971890654278
+  },
+  {
+   "feature": "p2_arginine_kg",
+   "importance": 0.026937286390466657
+  },
+  {
+   "feature": "p2_duration_min",
+   "importance": 0.02424794893191949
+  },
+  {
+   "feature": "rho_ideal_proj",
+   "importance": 0.022040524871864933
+  },
+  {
+   "feature": "p3_gum_total_kg",
+   "importance": 0.02176223112062093
+  }
+ ],
+ "sg_phase3": [
+  {
+   "feature": "p2_sorbitol2_kg",
+   "importance": 0.3478419708985695
+  },
+  {
+   "feature": "mass_residual_kg",
+   "importance": 0.2283642556823444
+  },
+  {
+   "feature": "p1_sorbitol_kg",
+   "importance": 0.1266675930400585
+  },
+  {
+   "feature": "p2_dissolution_total_s",
+   "importance": 0.0718347076652908
+  },
+  {
+   "feature": "p2_dissolution_dev_s",
+   "importance": 0.07183470765723944
+  },
+  {
+   "feature": "p1_duration_min",
+   "importance": 0.05727788308823698
+  },
+  {
+   "feature": "p3_duration_min",
+   "importance": 0.035444311305539364
+  },
+  {
+   "feature": "p2_duration_min",
+   "importance": 0.02637497077292179
+  },
+  {
+   "feature": "prev_gap_h",
+   "importance": 0.011021311968488679
+  },
+  {
+   "feature": "cum_charged_kg",
+   "importance": 0.006335397993947661
+  },
+  {
+   "feature": "p2_kno3_kg",
+   "importance": 0.0049432760912439845
+  },
+  {
+   "feature": "p2_water_kg",
+   "importance": 0.0027060567514360927
+  },
+  {
+   "feature": "prev_ph_ewma",
+   "importance": 0.002319406225484415
+  },
+  {
+   "feature": "prev_ph_mean5",
+   "importance": 0.00227600805129876
+  },
+  {
+   "feature": "train_m1",
+   "importance": 0.0020177419021619163
+  }
+ ],
+ "ph_phase4": [
+  {
+   "feature": "prev_ph_ewma",
+   "importance": 0.4291195181299384
+  },
+  {
+   "feature": "prev_ph_last",
+   "importance": 0.05612237807526844
+  },
+  {
+   "feature": "prev_ph_mean5",
+   "importance": 0.03679326680180424
+  },
+  {
+   "feature": "p1_sbc_kg",
+   "importance": 0.028312697746786183
+  },
+  {
+   "feature": "p2_kno3_kg",
+   "importance": 0.02804101729267239
+  },
+  {
+   "feature": "prev_sg_ewma",
+   "importance": 0.025612842714026147
+  },
+  {
+   "feature": "p2_saccharin_kg",
+   "importance": 0.025420971682089417
+  },
+  {
+   "feature": "p2_smfp_kg",
+   "importance": 0.02462067277306018
+  },
+  {
+   "feature": "p4_preheat_gate_c",
+   "importance": 0.024589755033682114
+  },
+  {
+   "feature": "prev_gap_h",
+   "importance": 0.023941202794237715
+  },
+  {
+   "feature": "p2_arginine_kg",
+   "importance": 0.023304834655104054
+  },
+  {
+   "feature": "p3_xanthan_kg",
+   "importance": 0.023198498492427697
+  },
+  {
+   "feature": "p2_duration_min",
+   "importance": 0.021316643614017493
+  },
+  {
+   "feature": "rho_ideal_proj",
+   "importance": 0.020428649711400168
+  },
+  {
+   "feature": "p3_duration_min",
+   "importance": 0.01998785519276163
+  }
+ ],
+ "sg_phase4": [
+  {
+   "feature": "p2_sorbitol2_kg",
+   "importance": 0.3001523482040886
+  },
+  {
+   "feature": "mass_residual_kg",
+   "importance": 0.21566925155446107
+  },
+  {
+   "feature": "p2_dissolution_total_s",
+   "importance": 0.08860378005713428
+  },
+  {
+   "feature": "p2_dissolution_dev_s",
+   "importance": 0.08860378005713167
+  },
+  {
+   "feature": "p1_sorbitol_kg",
+   "importance": 0.08679731373701759
+  },
+  {
+   "feature": "p4_duration_min",
+   "importance": 0.07874754881551717
+  },
+  {
+   "feature": "p3_duration_min",
+   "importance": 0.051884990646866386
+  },
+  {
+   "feature": "p1_duration_min",
+   "importance": 0.03413848076675738
+  },
+  {
+   "feature": "p2_duration_min",
+   "importance": 0.027387499270125813
+  },
+  {
+   "feature": "prev_gap_h",
+   "importance": 0.00865324144421778
+  },
+  {
+   "feature": "p4_gate_time_min",
+   "importance": 0.00607771842970594
+  },
+  {
+   "feature": "p2_kno3_kg",
+   "importance": 0.002867219512896222
+  },
+  {
+   "feature": "p4_slurry_in_kg",
+   "importance": 0.002518322526105332
+  },
+  {
+   "feature": "p4_preheat_gate_c",
+   "importance": 0.002190222208991044
+  },
+  {
+   "feature": "p2_arginine_kg",
+   "importance": 0.001815393136687806
+  }
+ ],
+ "ph_phase5": [
+  {
+   "feature": "prev_ph_ewma",
+   "importance": 0.4240998721553626
+  },
+  {
+   "feature": "prev_ph_last",
+   "importance": 0.050745428749392446
+  },
+  {
+   "feature": "prev_ph_mean5",
+   "importance": 0.03387979385349128
+  },
+  {
+   "feature": "p5_wav_actual_mmhg",
+   "importance": 0.02489585110129853
+  },
+  {
+   "feature": "p2_kno3_kg",
+   "importance": 0.024316081094033548
+  },
+  {
+   "feature": "p1_sbc_kg",
+   "importance": 0.023480787607381613
+  },
+  {
+   "feature": "prev_sg_ewma",
+   "importance": 0.023344151595020114
+  },
+  {
+   "feature": "p2_saccharin_kg",
+   "importance": 0.022197015437502535
+  },
+  {
+   "feature": "p4_preheat_gate_c",
+   "importance": 0.0217749477556845
+  },
+  {
+   "feature": "p2_arginine_kg",
+   "importance": 0.02087989610881423
+  },
+  {
+   "feature": "p3_xanthan_kg",
+   "importance": 0.020069320513093084
+  },
+  {
+   "feature": "p2_smfp_kg",
+   "importance": 0.019942577428910643
+  },
+  {
+   "feature": "prev_gap_h",
+   "importance": 0.01966598262180606
+  },
+  {
+   "feature": "p5_duration_min",
+   "importance": 0.01820226209861987
+  },
+  {
+   "feature": "p2_duration_min",
+   "importance": 0.017668991296960326
+  }
+ ],
+ "sg_phase5": [
+  {
+   "feature": "p2_sorbitol2_kg",
+   "importance": 0.28448244470514944
+  },
+  {
+   "feature": "mass_residual_kg",
+   "importance": 0.2059084475886321
+  },
+  {
+   "feature": "p2_dissolution_total_s",
+   "importance": 0.09352519627123676
+  },
+  {
+   "feature": "p2_dissolution_dev_s",
+   "importance": 0.09352519627123171
+  },
+  {
+   "feature": "p1_sorbitol_kg",
+   "importance": 0.08074714513797811
+  },
+  {
+   "feature": "p5_hopper_dwell_min",
+   "importance": 0.06607594394337903
+  },
+  {
+   "feature": "p2_duration_min",
+   "importance": 0.030219447736846657
+  },
+  {
+   "feature": "p1_duration_min",
+   "importance": 0.028394959629292383
+  },
+  {
+   "feature": "p5_duration_min",
+   "importance": 0.027305777619841504
+  },
+  {
+   "feature": "p5_wav_actual_mmhg",
+   "importance": 0.025258035613685628
+  },
+  {
+   "feature": "p4_duration_min",
+   "importance": 0.02050884949931406
+  },
+  {
+   "feature": "p3_duration_min",
+   "importance": 0.01659681029387873
+  },
+  {
+   "feature": "prev_gap_h",
+   "importance": 0.00820317061333963
+  },
+  {
+   "feature": "p4_gate_time_min",
+   "importance": 0.00500750252737762
+  },
+  {
+   "feature": "p2_kno3_kg",
+   "importance": 0.002688687723438257
+  }
+ ],
+ "ph_phase6": [
+  {
+   "feature": "prev_ph_ewma",
+   "importance": 0.42236976934499115
+  },
+  {
+   "feature": "prev_ph_last",
+   "importance": 0.04974584484795225
+  },
+  {
+   "feature": "prev_ph_mean5",
+   "importance": 0.03322639439746963
+  },
+  {
+   "feature": "p5_wav_actual_mmhg",
+   "importance": 0.023495172148445296
+  },
+  {
+   "feature": "p1_sbc_kg",
+   "importance": 0.022642996808172937
+  },
+  {
+   "feature": "p2_kno3_kg",
+   "importance": 0.022394109266272704
+  },
+  {
+   "feature": "prev_sg_ewma",
+   "importance": 0.022132174252788815
+  },
+  {
+   "feature": "p2_saccharin_kg",
+   "importance": 0.020817636907021136
+  },
+  {
+   "feature": "p4_preheat_gate_c",
+   "importance": 0.02042795816269502
+  },
+  {
+   "feature": "p2_arginine_kg",
+   "importance": 0.020314062347338527
+  },
+  {
+   "feature": "p3_xanthan_kg",
+   "importance": 0.01992142757564499
+  },
+  {
+   "feature": "p2_smfp_kg",
+   "importance": 0.019233633951127396
+  },
+  {
+   "feature": "prev_gap_h",
+   "importance": 0.01850144170393234
+  },
+  {
+   "feature": "p5_duration_min",
+   "importance": 0.017602641497617637
+  },
+  {
+   "feature": "prev_sg_mean5",
+   "importance": 0.017022773172633832
+  }
+ ],
+ "sg_phase6": [
+  {
+   "feature": "p2_sorbitol2_kg",
+   "importance": 0.2940087599925861
+  },
+  {
+   "feature": "mass_residual_kg",
+   "importance": 0.22019791785648046
+  },
+  {
+   "feature": "p2_dissolution_dev_s",
+   "importance": 0.08858674498475594
+  },
+  {
+   "feature": "p2_dissolution_total_s",
+   "importance": 0.08858674498475574
+  },
+  {
+   "feature": "p1_sorbitol_kg",
+   "importance": 0.07552099497468832
+  },
+  {
+   "feature": "p5_hopper_dwell_min",
+   "importance": 0.057324952421232096
+  },
+  {
+   "feature": "p2_duration_min",
+   "importance": 0.02775354480244121
+  },
+  {
+   "feature": "p1_duration_min",
+   "importance": 0.026457067833285868
+  },
+  {
+   "feature": "p3_duration_min",
+   "importance": 0.022827425240437457
+  },
+  {
+   "feature": "p5_wav_actual_mmhg",
+   "importance": 0.02127667210173372
+  },
+  {
+   "feature": "p5_duration_min",
+   "importance": 0.020343185230366306
+  },
+  {
+   "feature": "p4_duration_min",
+   "importance": 0.019735969010452794
+  },
+  {
+   "feature": "prev_gap_h",
+   "importance": 0.007938622958802108
+  },
+  {
+   "feature": "p6_cook_value",
+   "importance": 0.007187638379235216
+  },
+  {
+   "feature": "p4_gate_time_min",
+   "importance": 0.004612065035500913
+  }
+ ],
+ "ph_phase7": [
+  {
+   "feature": "prev_ph_ewma",
+   "importance": 0.41815638047747106
+  },
+  {
+   "feature": "prev_ph_last",
+   "importance": 0.04582140300627505
+  },
+  {
+   "feature": "prev_ph_mean5",
+   "importance": 0.030606065633440607
+  },
+  {
+   "feature": "p1_sbc_kg",
+   "importance": 0.021483399625398362
+  },
+  {
+   "feature": "p5_wav_actual_mmhg",
+   "importance": 0.020633034917169047
+  },
+  {
+   "feature": "prev_sg_ewma",
+   "importance": 0.01987508423916043
+  },
+  {
+   "feature": "p2_kno3_kg",
+   "importance": 0.019627316815458012
+  },
+  {
+   "feature": "p2_saccharin_kg",
+   "importance": 0.01900349094076707
+  },
+  {
+   "feature": "p4_preheat_gate_c",
+   "importance": 0.01755167753988193
+  },
+  {
+   "feature": "p3_xanthan_kg",
+   "importance": 0.01684674607809497
+  },
+  {
+   "feature": "p7_duration_min",
+   "importance": 0.016795546932831872
+  },
+  {
+   "feature": "p2_arginine_kg",
+   "importance": 0.016794301957642845
+  },
+  {
+   "feature": "prev_gap_h",
+   "importance": 0.016400801292810893
+  },
+  {
+   "feature": "p2_smfp_kg",
+   "importance": 0.016146270802524787
+  },
+  {
+   "feature": "p3_duration_min",
+   "importance": 0.015514000291014473
+  }
+ ],
+ "sg_phase7": [
+  {
+   "feature": "p2_sorbitol2_kg",
+   "importance": 0.2819630044168292
+  },
+  {
+   "feature": "mass_residual_kg",
+   "importance": 0.21123907955419738
+  },
+  {
+   "feature": "p2_dissolution_dev_s",
+   "importance": 0.0810998842444813
+  },
+  {
+   "feature": "p2_dissolution_total_s",
+   "importance": 0.0810998842444778
+  },
+  {
+   "feature": "p1_sorbitol_kg",
+   "importance": 0.07136651705158442
+  },
+  {
+   "feature": "p5_hopper_dwell_min",
+   "importance": 0.049077448264688066
+  },
+  {
+   "feature": "p7_duration_min",
+   "importance": 0.04644060796635931
+  },
+  {
+   "feature": "p1_duration_min",
+   "importance": 0.03531021929662465
+  },
+  {
+   "feature": "p2_duration_min",
+   "importance": 0.028407850539525267
+  },
+  {
+   "feature": "p5_duration_min",
+   "importance": 0.021107118880422018
+  },
+  {
+   "feature": "p4_duration_min",
+   "importance": 0.018808557581228114
+  },
+  {
+   "feature": "p5_wav_actual_mmhg",
+   "importance": 0.017879282017478626
+  },
+  {
+   "feature": "p3_duration_min",
+   "importance": 0.017875392459579583
+  },
+  {
+   "feature": "prev_gap_h",
+   "importance": 0.007959090071625098
+  },
+  {
+   "feature": "p6_cook_value",
+   "importance": 0.005507450597219569
+  }
+ ],
+ "ph_phase8": [
+  {
+   "feature": "prev_ph_ewma",
+   "importance": 0.41546277560987926
+  },
+  {
+   "feature": "prev_ph_last",
+   "importance": 0.043478794927243145
+  },
+  {
+   "feature": "prev_ph_mean5",
+   "importance": 0.028793698983789032
+  },
+  {
+   "feature": "p8_duration_min",
+   "importance": 0.019256274670994472
+  },
+  {
+   "feature": "p1_sbc_kg",
+   "importance": 0.019245448295631358
+  },
+  {
+   "feature": "p2_kno3_kg",
+   "importance": 0.018941826524333287
+  },
+  {
+   "feature": "p5_wav_actual_mmhg",
+   "importance": 0.018264108811023666
+  },
+  {
+   "feature": "prev_sg_ewma",
+   "importance": 0.01823249013172153
+  },
+  {
+   "feature": "p2_saccharin_kg",
+   "importance": 0.017523930589067982
+  },
+  {
+   "feature": "p4_preheat_gate_c",
+   "importance": 0.015877136568216803
+  },
+  {
+   "feature": "p2_arginine_kg",
+   "importance": 0.015383376872033056
+  },
+  {
+   "feature": "p8_wav_actual_mmhg",
+   "importance": 0.015282023063097635
+  },
+  {
+   "feature": "prev_gap_h",
+   "importance": 0.01486429268743497
+  },
+  {
+   "feature": "p3_xanthan_kg",
+   "importance": 0.01479614632699543
+  },
+  {
+   "feature": "p7_duration_min",
+   "importance": 0.014681042803107107
+  }
+ ],
+ "sg_phase8": [
+  {
+   "feature": "prev_sg_ewma",
+   "importance": 0.17429763001871787
+  },
+  {
+   "feature": "p2_arginine_kg",
+   "importance": 0.03913842669682734
+  },
+  {
+   "feature": "prev_ph_last",
+   "importance": 0.0342145163764058
+  },
+  {
+   "feature": "p8_duration_min",
+   "importance": 0.032532301963530366
+  },
+  {
+   "feature": "p3_cmc_kg",
+   "importance": 0.02989320175083059
+  },
+  {
+   "feature": "p4_preheat_gate_c",
+   "importance": 0.028933377088071616
+  },
+  {
+   "feature": "p2_kno3_kg",
+   "importance": 0.026995167286766604
+  },
+  {
+   "feature": "p2_smfp_kg",
+   "importance": 0.02554617395369012
+  },
+  {
+   "feature": "p2_duration_min",
+   "importance": 0.0252545903637275
+  },
+  {
+   "feature": "prev_sg_last",
+   "importance": 0.024833922265697635
+  },
+  {
+   "feature": "prev_gap_h",
+   "importance": 0.02483005155181821
+  },
+  {
+   "feature": "p2_saccharin_kg",
+   "importance": 0.024496151811020463
+  },
+  {
+   "feature": "p7_gel_mass_est_kg",
+   "importance": 0.02329709829093821
+  },
+  {
+   "feature": "p1_sbc_kg",
+   "importance": 0.02302753168772098
+  },
+  {
+   "feature": "prev_ph_mean5",
+   "importance": 0.02274450519920841
+  }
+ ],
+ "ph_phase9": [
+  {
+   "feature": "prev_ph_ewma",
+   "importance": 0.4116460492545189
+  },
+  {
+   "feature": "prev_ph_last",
+   "importance": 0.041238732003336054
+  },
+  {
+   "feature": "prev_ph_mean5",
+   "importance": 0.026110333209631895
+  },
+  {
+   "feature": "p1_sbc_kg",
+   "importance": 0.0176063094705892
+  },
+  {
+   "feature": "p2_kno3_kg",
+   "importance": 0.017094376281409005
+  },
+  {
+   "feature": "prev_sg_ewma",
+   "importance": 0.01620849718136115
+  },
+  {
+   "feature": "p8_duration_min",
+   "importance": 0.016191735446006796
+  },
+  {
+   "feature": "p5_wav_actual_mmhg",
+   "importance": 0.01516815199954883
+  },
+  {
+   "feature": "p9_wav_weakest_mmhg",
+   "importance": 0.014379019988535142
+  },
+  {
+   "feature": "p2_saccharin_kg",
+   "importance": 0.014329610280336769
+  },
+  {
+   "feature": "prev_sg_mean5",
+   "importance": 0.013357846296547207
+  },
+  {
+   "feature": "prev_gap_h",
+   "importance": 0.013072041713218581
+  },
+  {
+   "feature": "p4_preheat_gate_c",
+   "importance": 0.013067482771288769
+  },
+  {
+   "feature": "p2_arginine_kg",
+   "importance": 0.013007884651033308
+  },
+  {
+   "feature": "p3_xanthan_kg",
+   "importance": 0.01294526363155999
+  }
+ ],
+ "sg_phase9": [
+  {
+   "feature": "prev_sg_ewma",
+   "importance": 0.16668822466147576
+  },
+  {
+   "feature": "p2_arginine_kg",
+   "importance": 0.033898894117349504
+  },
+  {
+   "feature": "prev_ph_last",
+   "importance": 0.029324464028159858
+  },
+  {
+   "feature": "p8_duration_min",
+   "importance": 0.028262530054786333
+  },
+  {
+   "feature": "p4_preheat_gate_c",
+   "importance": 0.026622365356034752
+  },
+  {
+   "feature": "p3_cmc_kg",
+   "importance": 0.022998463928114117
+  },
+  {
+   "feature": "prev_sg_last",
+   "importance": 0.02284201865381681
+  },
+  {
+   "feature": "p2_smfp_kg",
+   "importance": 0.02144327561682864
+  },
+  {
+   "feature": "p2_kno3_kg",
+   "importance": 0.021392948486460877
+  },
+  {
+   "feature": "p7_gel_mass_est_kg",
+   "importance": 0.021200383396924195
+  },
+  {
+   "feature": "prev_gap_h",
+   "importance": 0.02030756250030246
+  },
+  {
+   "feature": "p2_duration_min",
+   "importance": 0.020226639071942335
+  },
+  {
+   "feature": "p2_saccharin_kg",
+   "importance": 0.019537546722514922
+  },
+  {
+   "feature": "p5_gum_kg",
+   "importance": 0.01936414499845208
+  },
+  {
+   "feature": "prev_sg_mean5",
+   "importance": 0.019241633069537155
+  }
+ ],
+ "ph_phase10": [
+  {
+   "feature": "prev_ph_ewma",
+   "importance": 0.4100813388886207
+  },
+  {
+   "feature": "prev_ph_last",
+   "importance": 0.04008580875266474
+  },
+  {
+   "feature": "prev_ph_mean5",
+   "importance": 0.02539305502980778
+  },
+  {
+   "feature": "p1_sbc_kg",
+   "importance": 0.016753917596976406
+  },
+  {
+   "feature": "p2_kno3_kg",
+   "importance": 0.016560748869056337
+  },
+  {
+   "feature": "p8_duration_min",
+   "importance": 0.015245576859905767
+  },
+  {
+   "feature": "prev_sg_ewma",
+   "importance": 0.014925861098155276
+  },
+  {
+   "feature": "p5_wav_actual_mmhg",
+   "importance": 0.014535069139192159
+  },
+  {
+   "feature": "p9_wav_weakest_mmhg",
+   "importance": 0.014054693181928342
+  },
+  {
+   "feature": "p2_saccharin_kg",
+   "importance": 0.013596582205887553
+  },
+  {
+   "feature": "p2_arginine_kg",
+   "importance": 0.012864680232856605
+  },
+  {
+   "feature": "p4_preheat_gate_c",
+   "importance": 0.012744185773410134
+  },
+  {
+   "feature": "prev_gap_h",
+   "importance": 0.012207090207975842
+  },
+  {
+   "feature": "p3_xanthan_kg",
+   "importance": 0.011912880167092165
+  },
+  {
+   "feature": "prev_sg_mean5",
+   "importance": 0.01186909317033488
+  }
+ ],
+ "sg_phase10": [
+  {
+   "feature": "prev_sg_ewma",
+   "importance": 0.1662415396598573
+  },
+  {
+   "feature": "p2_arginine_kg",
+   "importance": 0.03232678708789655
+  },
+  {
+   "feature": "prev_ph_last",
+   "importance": 0.027943194294078086
+  },
+  {
+   "feature": "p8_duration_min",
+   "importance": 0.02652003534809584
+  },
+  {
+   "feature": "p4_preheat_gate_c",
+   "importance": 0.02576898405211362
+  },
+  {
+   "feature": "prev_sg_last",
+   "importance": 0.022416821419112862
+  },
+  {
+   "feature": "p3_cmc_kg",
+   "importance": 0.02106177172552659
+  },
+  {
+   "feature": "p2_saccharin_kg",
+   "importance": 0.02037504565371375
+  },
+  {
+   "feature": "prev_gap_h",
+   "importance": 0.0203317712990405
+  },
+  {
+   "feature": "p2_duration_min",
+   "importance": 0.02030167530036744
+  },
+  {
+   "feature": "p2_smfp_kg",
+   "importance": 0.020205253242808436
+  },
+  {
+   "feature": "p7_gel_mass_est_kg",
+   "importance": 0.019922014119739186
+  },
+  {
+   "feature": "p2_kno3_kg",
+   "importance": 0.019069621968211034
+  },
+  {
+   "feature": "prev_sg_mean5",
+   "importance": 0.018976377602935093
+  },
+  {
+   "feature": "prev_ph_mean5",
+   "importance": 0.01854476731338659
+  }
+ ],
+ "ph_phase11": [
+  {
+   "feature": "prev_ph_ewma",
+   "importance": 0.40836440753840514
+  },
+  {
+   "feature": "prev_ph_last",
+   "importance": 0.03939227642691997
+  },
+  {
+   "feature": "prev_ph_mean5",
+   "importance": 0.024559635155884656
+  },
+  {
+   "feature": "p1_sbc_kg",
+   "importance": 0.015626076416880876
+  },
+  {
+   "feature": "p2_kno3_kg",
+   "importance": 0.015116978404327444
+  },
+  {
+   "feature": "p11_wav_mmhg",
+   "importance": 0.014725914399169964
+  },
+  {
+   "feature": "prev_sg_ewma",
+   "importance": 0.014612514095949065
+  },
+  {
+   "feature": "p8_duration_min",
+   "importance": 0.014550478459102921
+  },
+  {
+   "feature": "p9_wav_weakest_mmhg",
+   "importance": 0.013879898850661126
+  },
+  {
+   "feature": "p5_wav_actual_mmhg",
+   "importance": 0.012788050709770417
+  },
+  {
+   "feature": "p2_saccharin_kg",
+   "importance": 0.01276091778940858
+  },
+  {
+   "feature": "p2_arginine_kg",
+   "importance": 0.0125241165087665
+  },
+  {
+   "feature": "prev_gap_h",
+   "importance": 0.011987083381523747
+  },
+  {
+   "feature": "prev_sg_mean5",
+   "importance": 0.011779419295151286
+  },
+  {
+   "feature": "p4_preheat_gate_c",
+   "importance": 0.011721965578281271
+  }
+ ],
+ "sg_phase11": [
+  {
+   "feature": "prev_sg_ewma",
+   "importance": 0.16401872309847698
+  },
+  {
+   "feature": "p2_arginine_kg",
+   "importance": 0.03127123324248821
+  },
+  {
+   "feature": "prev_ph_last",
+   "importance": 0.027969638365417798
+  },
+  {
+   "feature": "p8_duration_min",
+   "importance": 0.024992998171607574
+  },
+  {
+   "feature": "p4_preheat_gate_c",
+   "importance": 0.02475628449812305
+  },
+  {
+   "feature": "prev_sg_last",
+   "importance": 0.021718412995825692
+  },
+  {
+   "feature": "p2_duration_min",
+   "importance": 0.020460945982976448
+  },
+  {
+   "feature": "p3_cmc_kg",
+   "importance": 0.020363102668115817
+  },
+  {
+   "feature": "p11_wav_mmhg",
+   "importance": 0.01883165923403455
+  },
+  {
+   "feature": "prev_gap_h",
+   "importance": 0.018761580577837132
+  },
+  {
+   "feature": "p2_smfp_kg",
+   "importance": 0.01874959921488456
+  },
+  {
+   "feature": "p2_kno3_kg",
+   "importance": 0.018437266091382153
+  },
+  {
+   "feature": "p2_saccharin_kg",
+   "importance": 0.01832205974056881
+  },
+  {
+   "feature": "p7_gel_mass_est_kg",
+   "importance": 0.018126135691061855
+  },
+  {
+   "feature": "prev_sg_mean5",
+   "importance": 0.01789987471572979
+  }
+ ],
+ "ph_phase12": [
+  {
+   "feature": "prev_ph_ewma",
+   "importance": 0.40750886976564726
+  },
+  {
+   "feature": "prev_ph_last",
+   "importance": 0.03808683512766372
+  },
+  {
+   "feature": "prev_ph_mean5",
+   "importance": 0.024235675929971456
+  },
+  {
+   "feature": "p11_wav_mmhg",
+   "importance": 0.014522407401984743
+  },
+  {
+   "feature": "prev_sg_ewma",
+   "importance": 0.014497459461090493
+  },
+  {
+   "feature": "p1_sbc_kg",
+   "importance": 0.014458132238820323
+  },
+  {
+   "feature": "p12_wav_mmhg",
+   "importance": 0.014286232491682814
+  },
+  {
+   "feature": "p2_kno3_kg",
+   "importance": 0.013944446438325226
+  },
+  {
+   "feature": "p8_duration_min",
+   "importance": 0.013068470942224056
+  },
+  {
+   "feature": "p2_saccharin_kg",
+   "importance": 0.012026203768688312
+  },
+  {
+   "feature": "p5_wav_actual_mmhg",
+   "importance": 0.011863665525297357
+  },
+  {
+   "feature": "p9_wav_weakest_mmhg",
+   "importance": 0.011582344590324582
+  },
+  {
+   "feature": "p2_arginine_kg",
+   "importance": 0.01114619507821543
+  },
+  {
+   "feature": "prev_sg_mean5",
+   "importance": 0.011007942114031137
+  },
+  {
+   "feature": "p4_preheat_gate_c",
+   "importance": 0.010758449659329889
+  }
+ ],
+ "sg_phase12": [
+  {
+   "feature": "prev_sg_ewma",
+   "importance": 0.16327954081115842
+  },
+  {
+   "feature": "p2_arginine_kg",
+   "importance": 0.02993210374186249
+  },
+  {
+   "feature": "p4_preheat_gate_c",
+   "importance": 0.02486382027661489
+  },
+  {
+   "feature": "prev_ph_last",
+   "importance": 0.024792183451982336
+  },
+  {
+   "feature": "p8_duration_min",
+   "importance": 0.02325820897202332
+  },
+  {
+   "feature": "p3_cmc_kg",
+   "importance": 0.0200370053225579
+  },
+  {
+   "feature": "prev_sg_last",
+   "importance": 0.019866747113914486
+  },
+  {
+   "feature": "p2_duration_min",
+   "importance": 0.019844803077678254
+  },
+  {
+   "feature": "p12_wav_mmhg",
+   "importance": 0.018942020804222092
+  },
+  {
+   "feature": "p2_smfp_kg",
+   "importance": 0.01863802933922262
+  },
+  {
+   "feature": "p7_gel_mass_est_kg",
+   "importance": 0.01856486848063538
+  },
+  {
+   "feature": "prev_sg_mean5",
+   "importance": 0.017813031542436814
+  },
+  {
+   "feature": "p2_saccharin_kg",
+   "importance": 0.017579052497359887
+  },
+  {
+   "feature": "p11_wav_mmhg",
+   "importance": 0.017329260565390473
+  },
+  {
+   "feature": "prev_gap_h",
+   "importance": 0.017315220697434023
+  }
+ ],
+ "ph_phase13": [
+  {
+   "feature": "prev_ph_ewma",
+   "importance": 0.4050005025644325
+  },
+  {
+   "feature": "prev_ph_last",
+   "importance": 0.03695334825061485
+  },
+  {
+   "feature": "prev_ph_mean5",
+   "importance": 0.023370492838887254
+  },
+  {
+   "feature": "prev_sg_ewma",
+   "importance": 0.013544541281781498
+  },
+  {
+   "feature": "p12_wav_mmhg",
+   "importance": 0.01335679086186378
+  },
+  {
+   "feature": "p8_duration_min",
+   "importance": 0.013114696451780986
+  },
+  {
+   "feature": "p1_sbc_kg",
+   "importance": 0.013107398383141547
+  },
+  {
+   "feature": "p11_wav_mmhg",
+   "importance": 0.01301908866753317
+  },
+  {
+   "feature": "p2_kno3_kg",
+   "importance": 0.012485081232776907
+  },
+  {
+   "feature": "p2_saccharin_kg",
+   "importance": 0.011314174611417236
+  },
+  {
+   "feature": "p13_wav_mmhg",
+   "importance": 0.010930698983455762
+  },
+  {
+   "feature": "p4_preheat_gate_c",
+   "importance": 0.010725509042161538
+  },
+  {
+   "feature": "p2_arginine_kg",
+   "importance": 0.010465537982101846
+  },
+  {
+   "feature": "p9_wav_weakest_mmhg",
+   "importance": 0.010415857249865613
+  },
+  {
+   "feature": "p5_wav_actual_mmhg",
+   "importance": 0.010333711963717985
+  }
+ ],
+ "sg_phase13": [
+  {
+   "feature": "prev_sg_ewma",
+   "importance": 0.1621803786929048
+  },
+  {
+   "feature": "p2_arginine_kg",
+   "importance": 0.028458161467533785
+  },
+  {
+   "feature": "prev_ph_last",
+   "importance": 0.025132408179605093
+  },
+  {
+   "feature": "p4_preheat_gate_c",
+   "importance": 0.02330099431967047
+  },
+  {
+   "feature": "p8_duration_min",
+   "importance": 0.021515353398018078
+  },
+  {
+   "feature": "prev_sg_last",
+   "importance": 0.018908849505254902
+  },
+  {
+   "feature": "p2_duration_min",
+   "importance": 0.01880452057137337
+  },
+  {
+   "feature": "p3_cmc_kg",
+   "importance": 0.018185410047092142
+  },
+  {
+   "feature": "p2_smfp_kg",
+   "importance": 0.01778789154226805
+  },
+  {
+   "feature": "p12_wav_mmhg",
+   "importance": 0.016945469219893077
+  },
+  {
+   "feature": "prev_sg_mean5",
+   "importance": 0.016819601052123052
+  },
+  {
+   "feature": "p2_kno3_kg",
+   "importance": 0.016690116851447983
+  },
+  {
+   "feature": "p13_wav_mmhg",
+   "importance": 0.016589753583347515
+  },
+  {
+   "feature": "prev_ph_mean5",
+   "importance": 0.016300230402868026
+  },
+  {
+   "feature": "prev_gap_h",
+   "importance": 0.016171008469873762
+  }
+ ],
+ "ph_phase14": [
+  {
+   "feature": "prev_ph_ewma",
+   "importance": 0.40439436621604885
+  },
+  {
+   "feature": "prev_ph_last",
+   "importance": 0.03670008527092754
+  },
+  {
+   "feature": "prev_ph_mean5",
+   "importance": 0.022704208212489658
+  },
+  {
+   "feature": "prev_sg_ewma",
+   "importance": 0.01314062790920662
+  },
+  {
+   "feature": "p11_wav_mmhg",
+   "importance": 0.012770795456338416
+  },
+  {
+   "feature": "p8_duration_min",
+   "importance": 0.012420376953096567
+  },
+  {
+   "feature": "p1_sbc_kg",
+   "importance": 0.012372335749317879
+  },
+  {
+   "feature": "p2_kno3_kg",
+   "importance": 0.012125303571576181
+  },
+  {
+   "feature": "p12_wav_mmhg",
+   "importance": 0.012113967362819498
+  },
+  {
+   "feature": "p2_saccharin_kg",
+   "importance": 0.01141546372482386
+  },
+  {
+   "feature": "p4_preheat_gate_c",
+   "importance": 0.010522116384516014
+  },
+  {
+   "feature": "p2_arginine_kg",
+   "importance": 0.010404212407417148
+  },
+  {
+   "feature": "p13_premix_kg",
+   "importance": 0.010104976948580367
+  },
+  {
+   "feature": "p5_wav_actual_mmhg",
+   "importance": 0.01009090418080472
+  },
+  {
+   "feature": "p5_duration_min",
+   "importance": 0.009796294115735132
+  }
+ ],
+ "sg_phase14": [
+  {
+   "feature": "prev_sg_ewma",
+   "importance": 0.16081497415886387
+  },
+  {
+   "feature": "p2_arginine_kg",
+   "importance": 0.027955243807216
+  },
+  {
+   "feature": "prev_ph_last",
+   "importance": 0.02432326093753377
+  },
+  {
+   "feature": "p4_preheat_gate_c",
+   "importance": 0.02261891350406942
+  },
+  {
+   "feature": "p8_duration_min",
+   "importance": 0.020664044952979462
+  },
+  {
+   "feature": "p2_duration_min",
+   "importance": 0.018099396048960117
+  },
+  {
+   "feature": "prev_sg_last",
+   "importance": 0.017857258544647762
+  },
+  {
+   "feature": "p3_cmc_kg",
+   "importance": 0.017256225994060192
+  },
+  {
+   "feature": "p2_smfp_kg",
+   "importance": 0.0167209961232933
+  },
+  {
+   "feature": "p12_wav_mmhg",
+   "importance": 0.016116441393736834
+  },
+  {
+   "feature": "p2_kno3_kg",
+   "importance": 0.016032641618588514
+  },
+  {
+   "feature": "prev_sg_mean5",
+   "importance": 0.01602426248212717
+  },
+  {
+   "feature": "prev_gap_h",
+   "importance": 0.016013430496379228
+  },
+  {
+   "feature": "p13_wav_mmhg",
+   "importance": 0.016010907104447362
+  },
+  {
+   "feature": "prev_ph_mean5",
+   "importance": 0.015825687528961917
+  }
+ ]
+}

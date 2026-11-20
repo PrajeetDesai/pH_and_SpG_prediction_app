@@ -1,0 +1,1216 @@
+[
+ {
+  "phase": 1,
+  "feature": "p1_sorbitol_kg",
+  "unit": "kg",
+  "description": "Sorbitol 70% charged to T-131",
+  "band": [
+   1098.8,
+   1100.9
+  ],
+  "source": "[PFD] P1"
+ },
+ {
+  "phase": 1,
+  "feature": "p1_sbc_kg",
+  "unit": "kg",
+  "description": "Sodium bicarbonate charged (2 bags)",
+  "band": [
+   22.3,
+   29.7
+  ],
+  "source": "[PFD] P1"
+ },
+ {
+  "phase": 1,
+  "feature": "p1_dissolution_s",
+  "unit": "s",
+  "description": "SBC dissolution timer actual",
+  "band": [
+   850,
+   950
+  ],
+  "source": "[PFD] P1"
+ },
+ {
+  "phase": 1,
+  "feature": "p1_dissolution_dev_s",
+  "unit": "s",
+  "description": "SBC dissolution timer deviation vs 900s target",
+  "band": [
+   -50,
+   50
+  ],
+  "source": "[PFD] P1"
+ },
+ {
+  "phase": 1,
+  "feature": "p1_duration_min",
+  "unit": "min",
+  "description": "Operative duration: STR start -> dissolution TIM end",
+  "band": [
+   20,
+   35
+  ],
+  "source": "[CRIT] P1"
+ },
+ {
+  "phase": 2,
+  "feature": "p2_water_kg",
+  "unit": "kg",
+  "description": "Hot purified water charged",
+  "band": [
+   485.1,
+   487.8
+  ],
+  "source": "[PFD] P2"
+ },
+ {
+  "phase": 2,
+  "feature": "p2_kno3_kg",
+  "unit": "kg",
+  "description": "KNO3 charged",
+  "band": [
+   25.5,
+   26.5
+  ],
+  "source": "[PFD] P2"
+ },
+ {
+  "phase": 2,
+  "feature": "p2_smfp_kg",
+  "unit": "kg",
+  "description": "SMFP charged",
+  "band": [
+   39.2,
+   39.8
+  ],
+  "source": "[PFD] P2"
+ },
+ {
+  "phase": 2,
+  "feature": "p2_saccharin_kg",
+  "unit": "kg",
+  "description": "Sodium saccharin charged",
+  "band": [
+   13.9,
+   14.2
+  ],
+  "source": "[PFD] P2"
+ },
+ {
+  "phase": 2,
+  "feature": "p2_sorbitol2_kg",
+  "unit": "kg",
+  "description": "2nd sorbitol charge",
+  "band": [
+   458.0,
+   462.0
+  ],
+  "source": "[PFD] P2"
+ },
+ {
+  "phase": 2,
+  "feature": "p2_arginine_kg",
+  "unit": "kg",
+  "description": "L-arginine charged (6 bags)",
+  "band": [
+   77.5,
+   78.5
+  ],
+  "source": "[PFD] P2"
+ },
+ {
+  "phase": 2,
+  "feature": "p2_dissolution_total_s",
+  "unit": "s",
+  "description": "Sum of dissolution timers (300+300+600)",
+  "band": [
+   1200,
+   null
+  ],
+  "source": "[PFD] P2"
+ },
+ {
+  "phase": 2,
+  "feature": "p2_dissolution_dev_s",
+  "unit": "s",
+  "description": "Sum of dissolution timers deviation vs 1200s target",
+  "band": [
+   0,
+   null
+  ],
+  "source": "[PFD] P2"
+ },
+ {
+  "phase": 2,
+  "feature": "p2_duration_min",
+  "unit": "min",
+  "description": "Operative duration: STR start -> last TIM end",
+  "band": [
+   32,
+   48
+  ],
+  "source": "[CRIT] P2"
+ },
+ {
+  "phase": 3,
+  "feature": "p3_cmc_kg",
+  "unit": "kg",
+  "description": "Na-CMC charged",
+  "band": [
+   25.8,
+   26.2
+  ],
+  "source": "[PFD] P3"
+ },
+ {
+  "phase": 3,
+  "feature": "p3_xanthan_kg",
+  "unit": "kg",
+  "description": "Xanthan charged",
+  "band": [
+   10.2,
+   10.55
+  ],
+  "source": "[PFD] P3"
+ },
+ {
+  "phase": 3,
+  "feature": "p3_gum_total_kg",
+  "unit": "kg",
+  "description": "Total gum mass staged",
+  "band": [
+   36.0,
+   36.75
+  ],
+  "source": "[PFD] P3"
+ },
+ {
+  "phase": 3,
+  "feature": "p3_duration_min",
+  "unit": "min",
+  "description": "Operative duration: STR -> last bag",
+  "band": [
+   2,
+   6
+  ],
+  "source": "[CRIT] P3"
+ },
+ {
+  "phase": 4,
+  "feature": "p4_slurry_in_kg",
+  "unit": "kg",
+  "description": "Sorbitol/SBC slurry received in T-133",
+  "band": [
+   1120.0,
+   1132.0
+  ],
+  "source": "[PFD] P4"
+ },
+ {
+  "phase": 4,
+  "feature": "p4_preheat_gate_c",
+  "unit": "C",
+  "description": "Temperature at WAH 52.5 gate clearance",
+  "band": [
+   52.0,
+   55.0
+  ],
+  "source": "[PFD] P4"
+ },
+ {
+  "phase": 4,
+  "feature": "p4_heating_peak_c",
+  "unit": "C",
+  "description": "HEA record actual (temperature reached by the steam ramp)",
+  "band": null,
+  "source": "MES"
+ },
+ {
+  "phase": 4,
+  "feature": "p4_heating_run_min",
+  "unit": "min",
+  "description": "HEA record run time (steam ramp)",
+  "band": null,
+  "source": "[CRIT] P4 ideal 26.9, statistical"
+ },
+ {
+  "phase": 4,
+  "feature": "p4_gate_time_min",
+  "unit": "min",
+  "description": "Slurry transfer start -> 52.5C gate cleared",
+  "band": [
+   null,
+   46
+  ],
+  "source": "[CRIT] P4 rule 2 (>46 min flag)"
+ },
+ {
+  "phase": 4,
+  "feature": "p4_duration_min",
+  "unit": "min",
+  "description": "Operative duration: STR -> 52.5C gate cleared (ramp-from-cold target 38 min)",
+  "band": [
+   null,
+   46
+  ],
+  "source": "[CRIT] P4 (upper bound only)"
+ },
+ {
+  "phase": 5,
+  "feature": "p5_vac_actual_mmhg",
+  "unit": "mmHg",
+  "description": "Kettle vacuum VAC record actual",
+  "band": [
+   -450,
+   -400
+  ],
+  "source": "[PFD] P5"
+ },
+ {
+  "phase": 5,
+  "feature": "p5_wav_actual_mmhg",
+  "unit": "mmHg",
+  "description": "Vacuum at WAV gate (eductor permissive)",
+  "band": [
+   -450,
+   -400
+  ],
+  "source": "[PFD] P5"
+ },
+ {
+  "phase": 5,
+  "feature": "p5_gum_kg",
+  "unit": "kg",
+  "description": "Gums inducted through eductor",
+  "band": [
+   34.6,
+   38.2
+  ],
+  "source": "[PFD] P5"
+ },
+ {
+  "phase": 5,
+  "feature": "p5_slurry_kg",
+  "unit": "kg",
+  "description": "Hot active slurry transferred from T-135",
+  "band": [
+   1100.0,
+   1109.0
+  ],
+  "source": "[PFD] P5"
+ },
+ {
+  "phase": 5,
+  "feature": "p5_agd_run_min",
+  "unit": "min",
+  "description": "High-shear disperser run time",
+  "band": [
+   34,
+   50
+  ],
+  "source": "[PFD] P5 (2040-3000 s)"
+ },
+ {
+  "phase": 5,
+  "feature": "p5_disperser_final_pct",
+  "unit": "%",
+  "description": "Final disperser setpoint reached",
+  "band": [
+   90,
+   100
+  ],
+  "source": "[PFD] P5"
+ },
+ {
+  "phase": 5,
+  "feature": "p5_hopper_dwell_min",
+  "unit": "min",
+  "description": "Gum hopper dwell: last bag -> eductor start",
+  "band": [
+   null,
+   15
+  ],
+  "source": "[PFD] P3"
+ },
+ {
+  "phase": 5,
+  "feature": "p5_duration_min",
+  "unit": "min",
+  "description": "Operative duration: VAC start -> slurry/disperser end",
+  "band": [
+   34,
+   50
+  ],
+  "source": "[CRIT] P5"
+ },
+ {
+  "phase": 6,
+  "feature": "p6_deaeration_s",
+  "unit": "s",
+  "description": "Pre-cook vacuum de-aeration timer",
+  "band": null,
+  "source": "[PBD] 120 s"
+ },
+ {
+  "phase": 6,
+  "feature": "p6_cook_gate_c",
+  "unit": "C",
+  "description": "Temperature at the 62C cook gate",
+  "band": [
+   60.0,
+   65.0
+  ],
+  "source": "[PFD] P6"
+ },
+ {
+  "phase": 6,
+  "feature": "p6_cook_hold_min",
+  "unit": "min",
+  "description": "Cook hold TIM record duration",
+  "band": [
+   18,
+   25
+  ],
+  "source": "[PFD]/[CRIT] P6"
+ },
+ {
+  "phase": 6,
+  "feature": "p6_cook_dev_min",
+  "unit": "min",
+  "description": "Cook hold duration deviation vs 20 min recipe target",
+  "band": [
+   -2,
+   5
+  ],
+  "source": "[PFD] P6"
+ },
+ {
+  "phase": 6,
+  "feature": "p6_cook_value",
+  "unit": "C.min",
+  "description": "Hold minutes x (gate temperature - 55C): thermal-dose interaction feature",
+  "band": null,
+  "source": "[CRIT] 'Features' #4 (hypothesis)"
+ },
+ {
+  "phase": 6,
+  "feature": "p6_disperser_during_cook_pct",
+  "unit": "%",
+  "description": "Disperser setpoint during cook (must be 0)",
+  "band": [
+   0,
+   0
+  ],
+  "source": "[PFD] P6"
+ },
+ {
+  "phase": 6,
+  "feature": "p6_duration_min",
+  "unit": "min",
+  "description": "Operative duration: de-aeration TIM start -> drives reset",
+  "band": [
+   18,
+   25
+  ],
+  "source": "[CRIT] P6 (cook hold)"
+ },
+ {
+  "phase": 7,
+  "feature": "p7_silicate_kg",
+  "unit": "kg",
+  "description": "Sodium silicate transferred into gel",
+  "band": [
+   50.6,
+   53.4
+  ],
+  "source": "[PFD] P7 (+0.082 pH/kg)"
+ },
+ {
+  "phase": 7,
+  "feature": "p7_silicate_dev_kg",
+  "unit": "kg",
+  "description": "Silicate minus 52.0 kg (signed)",
+  "band": [
+   -1.4,
+   1.4
+  ],
+  "source": "[PFD] P7"
+ },
+ {
+  "phase": 7,
+  "feature": "p7_flush_kg",
+  "unit": "kg",
+  "description": "Purified water flush",
+  "band": [
+   24.4,
+   27.6
+  ],
+  "source": "[PFD] P7"
+ },
+ {
+  "phase": 7,
+  "feature": "p7_agd_run_min",
+  "unit": "min",
+  "description": "Disperser run during silicate incorporation",
+  "band": [
+   4.333333333333333,
+   5.333333333333333
+  ],
+  "source": "[PFD] P7"
+ },
+ {
+  "phase": 7,
+  "feature": "p7_agd_pct",
+  "unit": "%",
+  "description": "Disperser setpoint during incorporation",
+  "band": [
+   90,
+   100
+  ],
+  "source": "[PFD] P7"
+ },
+ {
+  "phase": 7,
+  "feature": "p7_mix_s",
+  "unit": "s",
+  "description": "Flush mix timer",
+  "band": [
+   160,
+   200
+  ],
+  "source": "[PFD] P7"
+ },
+ {
+  "phase": 7,
+  "feature": "p7_silicate_mix_dev_s",
+  "unit": "s",
+  "description": "Silicate incorporation dispersion deviation vs 280s target",
+  "band": [
+   -20,
+   40
+  ],
+  "source": "[PFD] P7"
+ },
+ {
+  "phase": 7,
+  "feature": "p7_duration_min",
+  "unit": "min",
+  "description": "Operative duration: silicate start -> drives stop",
+  "band": [
+   6,
+   15
+  ],
+  "source": "[CRIT] P7"
+ },
+ {
+  "phase": 7,
+  "feature": "p7_gel_mass_est_kg",
+  "unit": "kg",
+  "description": "Gel mass by input sum (slurry+gums+water slurry+silicate+flush)",
+  "band": [
+   2335,
+   2354
+  ],
+  "source": "[PFD] P7"
+ },
+ {
+  "phase": 8,
+  "feature": "p8_vac_actual_mmhg",
+  "unit": "mmHg",
+  "description": "Mixer main vacuum pull actual",
+  "band": [
+   -600,
+   -530
+  ],
+  "source": "[PFD] P8"
+ },
+ {
+  "phase": 8,
+  "feature": "p8_wav_actual_mmhg",
+  "unit": "mmHg",
+  "description": "Vacuum at the -550 transfer gate",
+  "band": [
+   -560,
+   -540
+  ],
+  "source": "[PFD] P8"
+ },
+ {
+  "phase": 8,
+  "feature": "p8_gel_kg",
+  "unit": "kg",
+  "description": "Gel received in T-153",
+  "band": [
+   2335,
+   2354
+  ],
+  "source": "[PFD] P8"
+ },
+ {
+  "phase": 8,
+  "feature": "p8_gel_heel_kg",
+  "unit": "kg",
+  "description": "Gel input estimate minus received (line hold-up)",
+  "band": null,
+  "source": "[PDF] 4.2 (15-40 kg typical)"
+ },
+ {
+  "phase": 8,
+  "feature": "p8_transfer_min",
+  "unit": "min",
+  "description": "Gel transfer record duration",
+  "band": null,
+  "source": "[PBD] 5 min target"
+ },
+ {
+  "phase": 8,
+  "feature": "p8_vac_run_min",
+  "unit": "min",
+  "description": "Main vacuum record run time",
+  "band": null,
+  "source": "[PBD] 55 min target"
+ },
+ {
+  "phase": 8,
+  "feature": "p8_wav_time_min",
+  "unit": "min",
+  "description": "Time to reach the -550 gate",
+  "band": null,
+  "source": "[PBD] 1.5 min"
+ },
+ {
+  "phase": 8,
+  "feature": "p8_col_actual_c",
+  "unit": "C",
+  "description": "Cooling record actual",
+  "band": [
+   38,
+   43
+  ],
+  "source": "[PFD] P8"
+ },
+ {
+  "phase": 8,
+  "feature": "p8_agt_pct",
+  "unit": "%",
+  "description": "Planetary agitator",
+  "band": [
+   90,
+   100
+  ],
+  "source": "[PFD] P8"
+ },
+ {
+  "phase": 8,
+  "feature": "p8_scr_pct",
+  "unit": "%",
+  "description": "Scraper",
+  "band": [
+   90,
+   100
+  ],
+  "source": "[PFD] P8"
+ },
+ {
+  "phase": 8,
+  "feature": "p8_hom_pct",
+  "unit": "%",
+  "description": "Homogenizer",
+  "band": [
+   70,
+   100
+  ],
+  "source": "[PFD] P8"
+ },
+ {
+  "phase": 8,
+  "feature": "p8_duration_min",
+  "unit": "min",
+  "description": "Operative duration: STR -> gel transfer end",
+  "band": null,
+  "source": "statistical"
+ },
+ {
+  "phase": 9,
+  "feature": "p9_silica_kg",
+  "unit": "kg",
+  "description": "Silica inducted",
+  "band": [
+   49.3,
+   54.7
+  ],
+  "source": "[PFD] P9"
+ },
+ {
+  "phase": 9,
+  "feature": "p9_pcc1_kg",
+  "unit": "kg",
+  "description": "PCC split 1",
+  "band": [
+   535,
+   555
+  ],
+  "source": "[PFD] P9"
+ },
+ {
+  "phase": 9,
+  "feature": "p9_pcc2_kg",
+  "unit": "kg",
+  "description": "PCC split 2",
+  "band": [
+   535,
+   555
+  ],
+  "source": "[PFD] P9"
+ },
+ {
+  "phase": 9,
+  "feature": "p9_pcc_total_kg",
+  "unit": "kg",
+  "description": "PCC total",
+  "band": [
+   1079,
+   1105
+  ],
+  "source": "[PFD] P9"
+ },
+ {
+  "phase": 9,
+  "feature": "p9_pcc_mixer_kg",
+  "unit": "kg",
+  "description": "PCC as read by the mixer load cell (sum of 'Chalk Output' splits)",
+  "band": null,
+  "source": "MES cross-check"
+ },
+ {
+  "phase": 9,
+  "feature": "p9_pcc_transfer_diff_kg",
+  "unit": "kg",
+  "description": "Mixer-side PCC minus weigh-tank PCC (line hold-up / bridging)",
+  "band": null,
+  "source": "[PDF] 4.2 bottleneck 2"
+ },
+ {
+  "phase": 9,
+  "feature": "p9_pcc_split_imbalance_kg",
+  "unit": "kg",
+  "description": "|split1 - split2|",
+  "band": [
+   null,
+   54.6
+  ],
+  "source": "[CRIT] P9 rule 2 (10 % of 546)"
+ },
+ {
+  "phase": 9,
+  "feature": "p9_wav_weakest_mmhg",
+  "unit": "mmHg",
+  "description": "Weakest (least negative) vacuum at any induction gate",
+  "band": [
+   null,
+   -520
+  ],
+  "source": "[PFD] P9 interlock"
+ },
+ {
+  "phase": 9,
+  "feature": "p9_mix_total_s",
+  "unit": "s",
+  "description": "Sum of dispersion holds (180+120+120)",
+  "band": [
+   360,
+   480
+  ],
+  "source": "[PFD] P9"
+ },
+ {
+  "phase": 9,
+  "feature": "p9_duration_min",
+  "unit": "min",
+  "description": "Operative duration: first gate -> last hold end",
+  "band": [
+   12,
+   22
+  ],
+  "source": "[CRIT] P9"
+ },
+ {
+  "phase": 10,
+  "feature": "p10_tio2_kg",
+  "unit": "kg",
+  "description": "TiO2 inducted",
+  "band": [
+   51.5,
+   52.5
+  ],
+  "source": "[PFD] P10"
+ },
+ {
+  "phase": 10,
+  "feature": "p10_wav_mmhg",
+  "unit": "mmHg",
+  "description": "Vacuum at TiO2 gate",
+  "band": [
+   -555,
+   -525
+  ],
+  "source": "[PFD] P10"
+ },
+ {
+  "phase": 10,
+  "feature": "p10_hold_s",
+  "unit": "s",
+  "description": "TiO2 dispersion hold",
+  "band": [
+   50,
+   90
+  ],
+  "source": "[PFD] P10"
+ },
+ {
+  "phase": 10,
+  "feature": "p10_duration_min",
+  "unit": "min",
+  "description": "Operative duration: gate -> hold end",
+  "band": [
+   2,
+   6
+  ],
+  "source": "[CRIT] P10"
+ },
+ {
+  "phase": 10,
+  "feature": "p10_queue_delay_min",
+  "unit": "min",
+  "description": "Idle time between phase 9 end and phase 10 start",
+  "band": [
+   null,
+   15
+  ],
+  "source": "[CRIT] P10 rule 1"
+ },
+ {
+  "phase": 11,
+  "feature": "p11_wac_temp_c",
+  "unit": "C",
+  "description": "Batch temperature at the SLS cooling gate",
+  "band": [
+   41.6,
+   52.0
+  ],
+  "source": "[PFD] P11 (hard <=52)"
+ },
+ {
+  "phase": 11,
+  "feature": "p11_temp_margin_c",
+  "unit": "C",
+  "description": "52.0 - temperature at SLS gate",
+  "band": [
+   0,
+   null
+  ],
+  "source": "[CRIT] 'Features' #7"
+ },
+ {
+  "phase": 11,
+  "feature": "p11_wav_mmhg",
+  "unit": "mmHg",
+  "description": "Vacuum at SLS gate",
+  "band": [
+   -535,
+   -515
+  ],
+  "source": "[PFD] P11"
+ },
+ {
+  "phase": 11,
+  "feature": "p11_sls_kg",
+  "unit": "kg",
+  "description": "Liquid SLS dosed",
+  "band": [
+   390.1,
+   391.4
+  ],
+  "source": "[PFD] P11"
+ },
+ {
+  "phase": 11,
+  "feature": "p11_mix_s",
+  "unit": "s",
+  "description": "Emulsification hold",
+  "band": [
+   150,
+   210
+  ],
+  "source": "[PFD] P11"
+ },
+ {
+  "phase": 11,
+  "feature": "p11_cooling_wait_min",
+  "unit": "min",
+  "description": "WAC record duration (wait for <=52C)",
+  "band": null,
+  "source": "[PDF] 4.2 cooling lag"
+ },
+ {
+  "phase": 11,
+  "feature": "p11_duration_min",
+  "unit": "min",
+  "description": "Operative duration: WAC -> hold end",
+  "band": [
+   3,
+   10
+  ],
+  "source": "[CRIT] P11"
+ },
+ {
+  "phase": 12,
+  "feature": "p12_rncc_kg",
+  "unit": "kg",
+  "description": "RNCC inducted",
+  "band": [
+   1209.6,
+   1234.4
+  ],
+  "source": "[PFD] P12"
+ },
+ {
+  "phase": 12,
+  "feature": "p12_rncc_mixer_kg",
+  "unit": "kg",
+  "description": "RNCC as read by the mixer load cell",
+  "band": null,
+  "source": "MES cross-check"
+ },
+ {
+  "phase": 12,
+  "feature": "p12_rncc_transfer_diff_kg",
+  "unit": "kg",
+  "description": "Mixer-side RNCC minus weigh-tank RNCC",
+  "band": null,
+  "source": "[PDF] 4.2"
+ },
+ {
+  "phase": 12,
+  "feature": "p12_wav_mmhg",
+  "unit": "mmHg",
+  "description": "Vacuum at RNCC gate",
+  "band": [
+   -535,
+   -515
+  ],
+  "source": "[PFD] P12"
+ },
+ {
+  "phase": 12,
+  "feature": "p12_mix_s",
+  "unit": "s",
+  "description": "High-load compounding hold",
+  "band": [
+   210,
+   300
+  ],
+  "source": "[PFD] P12"
+ },
+ {
+  "phase": 12,
+  "feature": "p12_duration_min",
+  "unit": "min",
+  "description": "Operative duration: gate -> hold end",
+  "band": [
+   5,
+   12
+  ],
+  "source": "[CRIT] P12"
+ },
+ {
+  "phase": 13,
+  "feature": "p13_wac_temp_c",
+  "unit": "C",
+  "description": "Batch temperature at the flavor cooling gate",
+  "band": [
+   36.4,
+   46.0
+  ],
+  "source": "[PFD] P13 (hard <=46)"
+ },
+ {
+  "phase": 13,
+  "feature": "p13_temp_margin_c",
+  "unit": "C",
+  "description": "46.0 - temperature at flavor gate",
+  "band": [
+   0,
+   null
+  ],
+  "source": "[CRIT] 'Features' #7"
+ },
+ {
+  "phase": 13,
+  "feature": "p13_wav_mmhg",
+  "unit": "mmHg",
+  "description": "Vacuum at flavor gate",
+  "band": [
+   -525,
+   -505
+  ],
+  "source": "[PFD] P13"
+ },
+ {
+  "phase": 13,
+  "feature": "p13_premix_kg",
+  "unit": "kg",
+  "description": "Flavor premix transferred",
+  "band": [
+   71.5,
+   74.0
+  ],
+  "source": "[PFD] P13"
+ },
+ {
+  "phase": 13,
+  "feature": "p13_flavor_kg",
+  "unit": "kg",
+  "description": "Flavor oil weighed",
+  "band": [
+   48.2,
+   66.2
+  ],
+  "source": "[PFD] P13"
+ },
+ {
+  "phase": 13,
+  "feature": "p13_benzyl_kg",
+  "unit": "kg",
+  "description": "Benzyl alcohol weighed",
+  "band": [
+   15.1,
+   16.1
+  ],
+  "source": "[PFD] P13"
+ },
+ {
+  "phase": 13,
+  "feature": "p13_mix_s",
+  "unit": "s",
+  "description": "Flavor dispersion hold",
+  "band": [
+   150,
+   210
+  ],
+  "source": "[PFD] P13"
+ },
+ {
+  "phase": 13,
+  "feature": "p13_cooling_wait_min",
+  "unit": "min",
+  "description": "WAC record duration (wait for <=46C)",
+  "band": null,
+  "source": "[PDF] 4.2 cooling lag"
+ },
+ {
+  "phase": 13,
+  "feature": "p13_duration_min",
+  "unit": "min",
+  "description": "Operative duration: WAC -> hold end",
+  "band": [
+   4,
+   10
+  ],
+  "source": "[CRIT] P13"
+ },
+ {
+  "phase": 14,
+  "feature": "p14_vsp_final_mmhg",
+  "unit": "mmHg",
+  "description": "Final deep-vacuum setpoint",
+  "band": [
+   -760,
+   -700
+  ],
+  "source": "[PFD] P14"
+ },
+ {
+  "phase": 14,
+  "feature": "p14_wav_actual_mmhg",
+  "unit": "mmHg",
+  "description": "Vacuum at the -695 de-aeration gate",
+  "band": [
+   null,
+   -695
+  ],
+  "source": "[PFD] P14"
+ },
+ {
+  "phase": 14,
+  "feature": "p14_hold_min",
+  "unit": "min",
+  "description": "De-aeration hold record duration",
+  "band": [
+   10,
+   12
+  ],
+  "source": "[PFD]/[CRIT] P14 (hard floor 10)"
+ },
+ {
+  "phase": 14,
+  "feature": "p14_hold_dev_min",
+  "unit": "min",
+  "description": "Deep vacuum de-aeration hold deviation vs 10 min recipe target",
+  "band": [
+   0,
+   2
+  ],
+  "source": "[PFD] P14"
+ },
+ {
+  "phase": 14,
+  "feature": "p14_drop_kg",
+  "unit": "kg",
+  "description": "Finished paste discharged to T-141",
+  "band": [
+   5180,
+   5220
+  ],
+  "source": "[PFD] P14"
+ },
+ {
+  "phase": 14,
+  "feature": "p14_duration_min",
+  "unit": "min",
+  "description": "Operative duration: deep-vacuum VSP -> CNF/drop end",
+  "band": [
+   18,
+   30
+  ],
+  "source": "[CRIT] P14"
+ },
+ {
+  "phase": 0,
+  "feature": "cum_charged_kg",
+  "unit": "kg",
+  "description": "Sum of all material masses charged to the main line so far",
+  "band": null,
+  "source": "mass balance"
+ },
+ {
+  "phase": 0,
+  "feature": "rho_ideal_proj",
+  "unit": "g/cc",
+  "description": "Air-free density from actual masses so far + recipe targets for the rest",
+  "band": [
+   1.6185,
+   1.6215
+  ],
+  "source": "[PDF] 3.2"
+ },
+ {
+  "phase": 0,
+  "feature": "ph_prior",
+  "unit": "pH",
+  "description": "Documented pH prior (9.65 + 0.082 x silicate deviation once dosed)",
+  "band": [
+   9.0,
+   10.3
+  ],
+  "source": "[PFD] P7"
+ },
+ {
+  "phase": 0,
+  "feature": "vacuum_flag_count",
+  "unit": "count",
+  "description": "Cumulative documented vacuum flags (P5 weak, P8 <-550, P9 >-520, P11 >-515, P13 <-510)",
+  "band": null,
+  "source": "[CRIT] 'Features' #3"
+ },
+ {
+  "phase": 0,
+  "feature": "mass_flag_count",
+  "unit": "count",
+  "description": "Cumulative charges outside their capability band (G4)",
+  "band": null,
+  "source": "[CRIT] G4"
+ },
+ {
+  "phase": 0,
+  "feature": "mass_residual_kg",
+  "unit": "kg",
+  "description": "Signed sum of (actual - target) over all charges so far",
+  "band": null,
+  "source": "[CRIT] 'Features' #8"
+ },
+ {
+  "phase": 0,
+  "feature": "elapsed_min",
+  "unit": "min",
+  "description": "Wall-clock minutes from first record to the end of the current phase",
+  "band": null,
+  "source": "time"
+ },
+ {
+  "phase": 0,
+  "feature": "prev_ph_ewma",
+  "unit": "pH",
+  "description": "Exponentially weighted mean (alpha 0.3) of the measured final pH of the preceding batches",
+  "band": null,
+  "source": "plant history"
+ },
+ {
+  "phase": 0,
+  "feature": "prev_ph_last",
+  "unit": "pH",
+  "description": "Measured final pH of the immediately preceding batch",
+  "band": null,
+  "source": "plant history"
+ },
+ {
+  "phase": 0,
+  "feature": "prev_ph_mean5",
+  "unit": "pH",
+  "description": "Mean measured final pH of the 5 preceding batches",
+  "band": null,
+  "source": "plant history"
+ },
+ {
+  "phase": 0,
+  "feature": "prev_sg_ewma",
+  "unit": "g/cc",
+  "description": "Exponentially weighted mean (alpha 0.3) of the measured final SG of the preceding batches",
+  "band": null,
+  "source": "plant history"
+ },
+ {
+  "phase": 0,
+  "feature": "prev_sg_last",
+  "unit": "g/cc",
+  "description": "Measured final SG of the immediately preceding batch",
+  "band": null,
+  "source": "plant history"
+ },
+ {
+  "phase": 0,
+  "feature": "prev_sg_mean5",
+  "unit": "g/cc",
+  "description": "Mean measured final SG of the 5 preceding batches",
+  "band": null,
+  "source": "plant history"
+ },
+ {
+  "phase": 0,
+  "feature": "prev_gap_h",
+  "unit": "h",
+  "description": "Hours between the start of the preceding batch with a known result and this batch (capped at 24 h)",
+  "band": null,
+  "source": "plant history"
+ },
+ {
+  "phase": 0,
+  "feature": "train_m1",
+  "unit": "flag",
+  "description": "Compounding train: 1 = INOCM1, 0 = INOCM3 (INOCM1 runs about 0.016 pH lower on average)",
+  "band": null,
+  "source": "plant history"
+ }
+]

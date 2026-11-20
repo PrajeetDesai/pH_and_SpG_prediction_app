@@ -1,0 +1,25 @@
+__pycache__/
+.pytest_cache/
+data/_uploads/
+data/demo/history/
+.venv/
+data/live_db.json
+data/live_demo.db
+data/live_demo.db-*
+data/live_demo.building
+data/users.json
+data/users.tmp
+data/session.key
+data/speech_model/
+
+# real plant data, uploads and their backups stay out of version control
+data/*.db
+data/*.db-*
+data/*.json
+# backup copies made before earlier changes (git keeps the history from now on)
+*.pre_*
+*.before_*
+models_backup*/
+# personal / scratch files
+.claude/settings.local.json
+scratch_*

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="Colgate Anomaly Detection">
+  <defs>
+    <linearGradient id="lg-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff5a6e"/>
+      <stop offset="1" stop-color="#d10028"/>
+    </linearGradient>
+    <radialGradient id="lg-shine" cx="0.22" cy="0.12" r="0.9">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".38"/>
+      <stop offset=".55" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="48" height="48" rx="14" fill="url(#lg-bg)"/>
+  <rect width="48" height="48" rx="14" fill="url(#lg-shine)"/>
+  <!-- the signal: a steady line, one spike, and the point that was caught -->
+  <path d="M7 27h8.5l4-11 5.5 18 4-11.5h3.5" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="38.5" cy="22.5" r="6.4" fill="#ffffff" fill-opacity=".24"/>
+  <circle cx="38.5" cy="22.5" r="3.3" fill="#ffffff"/>
+</svg>

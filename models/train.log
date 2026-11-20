@@ -1,0 +1,38 @@
+C:\Users\Prajeet.desai\Desktop\NEW\cdc_twin_project 1\cdc_twin\scripts\train.py:39: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  ft["train_m1"] = ft["train"].map(train_code)
+loading feature table C:/Users/PRAJEE~1.DES/AppData/Local/Temp/2/claude/9a9e32170bbfe04a/1b2af300-02be-44fb-969e-3151ef462c27/scratchpad/ft/training_feature_table.csv ...
+  feature table: 20549 rows (batch x phase); 1467 batches with final pH & SG labels
+  golden envelope from 1467 in-spec batches
+  plant results for the recent-history inputs: 1480 batches -> plant_results.csv
+dropped 1 batches with implausible final pH/SG labels (outside {'ph': (8.0, 11.0), 'sg': (1.5, 1.7)})
+ignoring 12 features that are empty in the training data: ['p4_heating_peak_c', 'p4_heating_run_min', 'p5_vac_actual_mmhg', 'p5_agd_run_min', 'p8_vac_actual_mmhg', 'p8_wav_time_min', 'p8_vac_run_min', 'p8_col_actual_c', 'p8_agt_pct', 'p8_scr_pct', 'p8_hom_pct', 'p13_mix_s']
+phase  1 ph: best=ridge            CV RMSE=0.0437 MAE=0.0327 R2=0.376 | mean RMSE=0.0553 physics RMSE=0.0677 mono RMSE=0.0460 | holdout RMSE=0.0392 cov90=0.90 (cond)
+phase  1 sg: best=ridge            CV RMSE=0.0032 MAE=0.0024 R2=0.121 | mean RMSE=0.0034 physics RMSE=0.0036 mono RMSE=0.0034 | holdout RMSE=0.0032 cov90=0.88 (cond)
+phase  2 ph: best=rf               CV RMSE=0.0451 MAE=0.0340 R2=0.335 | mean RMSE=0.0553 physics RMSE=0.0677 mono RMSE=0.0461 | holdout RMSE=0.0426 cov90=0.90 (cond)
+phase  2 sg: best=ridge_cv         CV RMSE=0.0032 MAE=0.0024 R2=0.099 | mean RMSE=0.0034 physics RMSE=0.0062 mono RMSE=0.0035 | holdout RMSE=0.0032 cov90=0.90 (cond)
+phase  3 ph: best=rf               CV RMSE=0.0449 MAE=0.0338 R2=0.341 | mean RMSE=0.0553 physics RMSE=0.0677 mono RMSE=0.0461 | holdout RMSE=0.0421 cov90=0.91 (cond)
+phase  3 sg: best=ridge_cv         CV RMSE=0.0032 MAE=0.0024 R2=0.092 | mean RMSE=0.0034 physics RMSE=0.0062 mono RMSE=0.0035 | holdout RMSE=0.0033 cov90=0.88 (cond)
+phase  4 ph: best=rf               CV RMSE=0.0449 MAE=0.0338 R2=0.342 | mean RMSE=0.0553 physics RMSE=0.0677 mono RMSE=0.0459 | holdout RMSE=0.0418 cov90=0.90 (cond)
+phase  4 sg: best=ridge_cv         CV RMSE=0.0032 MAE=0.0024 R2=0.091 | mean RMSE=0.0034 physics RMSE=0.0062 mono RMSE=0.0035 | holdout RMSE=0.0033 cov90=0.88 (cond)
+phase  5 ph: best=rf               CV RMSE=0.0448 MAE=0.0337 R2=0.344 | mean RMSE=0.0553 physics RMSE=0.0677 mono RMSE=0.0461 | holdout RMSE=0.0413 cov90=0.88 (cond)
+phase  5 sg: best=ridge_cv         CV RMSE=0.0032 MAE=0.0024 R2=0.092 | mean RMSE=0.0034 physics RMSE=0.0062 mono RMSE=0.0035 | holdout RMSE=0.0033 cov90=0.89 (cond)
+phase  6 ph: best=rf               CV RMSE=0.0448 MAE=0.0338 R2=0.343 | mean RMSE=0.0553 physics RMSE=0.0677 mono RMSE=0.0463 | holdout RMSE=0.0413 cov90=0.88 (cond)
+phase  6 sg: best=ridge_cv         CV RMSE=0.0032 MAE=0.0024 R2=0.095 | mean RMSE=0.0034 physics RMSE=0.0062 mono RMSE=0.0035 | holdout RMSE=0.0033 cov90=0.89 (cond)
+phase  7 ph: best=rf               CV RMSE=0.0448 MAE=0.0337 R2=0.344 | mean RMSE=0.0553 physics RMSE=0.0992 mono RMSE=0.0525 | holdout RMSE=0.0411 cov90=0.89 (cond)
+phase  7 sg: best=ridge_cv         CV RMSE=0.0032 MAE=0.0024 R2=0.097 | mean RMSE=0.0034 physics RMSE=0.0062 mono RMSE=0.0035 | holdout RMSE=0.0033 cov90=0.89 (cond)
+phase  8 ph: best=rf               CV RMSE=0.0448 MAE=0.0336 R2=0.344 | mean RMSE=0.0553 physics RMSE=0.0992 mono RMSE=0.0526 | holdout RMSE=0.0411 cov90=0.89 (cond)
+phase  8 sg: best=rf               CV RMSE=0.0032 MAE=0.0024 R2=0.092 | mean RMSE=0.0034 physics RMSE=0.0062 mono RMSE=0.0035 | holdout RMSE=0.0033 cov90=0.90 (cond)
+phase  9 ph: best=rf               CV RMSE=0.0450 MAE=0.0338 R2=0.339 | mean RMSE=0.0553 physics RMSE=0.0992 mono RMSE=0.0556 | holdout RMSE=0.0407 cov90=0.89 (cond)
+phase  9 sg: best=rf               CV RMSE=0.0032 MAE=0.0024 R2=0.107 | mean RMSE=0.0034 physics RMSE=0.0062 mono RMSE=0.0035 | holdout RMSE=0.0032 cov90=0.91 (cond)
+phase 10 ph: best=rf               CV RMSE=0.0450 MAE=0.0339 R2=0.337 | mean RMSE=0.0553 physics RMSE=0.0992 mono RMSE=0.0558 | holdout RMSE=0.0403 cov90=0.90 (cond)
+phase 10 sg: best=rf               CV RMSE=0.0032 MAE=0.0024 R2=0.106 | mean RMSE=0.0034 physics RMSE=0.0062 mono RMSE=0.0035 | holdout RMSE=0.0032 cov90=0.91 (cond)
+phase 11 ph: best=rf               CV RMSE=0.0450 MAE=0.0338 R2=0.337 | mean RMSE=0.0553 physics RMSE=0.0992 mono RMSE=0.0560 | holdout RMSE=0.0403 cov90=0.87 (cond)
+phase 11 sg: best=rf               CV RMSE=0.0032 MAE=0.0024 R2=0.106 | mean RMSE=0.0034 physics RMSE=0.0062 mono RMSE=0.0035 | holdout RMSE=0.0032 cov90=0.90 (cond)
+phase 12 ph: best=rf               CV RMSE=0.0450 MAE=0.0338 R2=0.339 | mean RMSE=0.0553 physics RMSE=0.0992 mono RMSE=0.0567 | holdout RMSE=0.0404 cov90=0.89 (cond)
+phase 12 sg: best=rf               CV RMSE=0.0032 MAE=0.0024 R2=0.101 | mean RMSE=0.0034 physics RMSE=0.0063 mono RMSE=0.0036 | holdout RMSE=0.0032 cov90=0.91 (cond)
+phase 13 ph: best=rf               CV RMSE=0.0449 MAE=0.0337 R2=0.340 | mean RMSE=0.0553 physics RMSE=0.0992 mono RMSE=0.0562 | holdout RMSE=0.0403 cov90=0.90 (cond)
+phase 13 sg: best=rf               CV RMSE=0.0032 MAE=0.0024 R2=0.106 | mean RMSE=0.0034 physics RMSE=0.0063 mono RMSE=0.0036 | holdout RMSE=0.0032 cov90=0.89 (cond)
+phase 14 ph: best=rf               CV RMSE=0.0449 MAE=0.0336 R2=0.341 | mean RMSE=0.0553 physics RMSE=0.0992 mono RMSE=0.0560 | holdout RMSE=0.0404 cov90=0.88 (cond)
+phase 14 sg: best=rf               CV RMSE=0.0032 MAE=0.0024 R2=0.105 | mean RMSE=0.0034 physics RMSE=0.0063 mono RMSE=0.0036 | holdout RMSE=0.0032 cov90=0.90 (cond)
+phases that keep an earlier phase's model (it was more accurate): ph p2<-p1, ph p3<-p1, ph p4<-p1, ph p5<-p1, ph p6<-p1, ph p7<-p1, ph p8<-p1, ph p9<-p1, ph p10<-p1, ph p11<-p1, ph p12<-p1, ph p13<-p1, ph p14<-p1, sg p2<-p1, sg p3<-p1, sg p4<-p1, sg p5<-p1, sg p6<-p1, sg p7<-p1, sg p8<-p1, sg p9<-p1, sg p10<-p1, sg p11<-p1, sg p12<-p1, sg p13<-p1, sg p14<-p1
+done in 1898s -> C:\Users\PRAJEE~1.DES\AppData\Local\Temp\2\claude\9a9e32170bbfe04a\1b2af300-02be-44fb-969e-3151ef462c27\scratchpad\models_final
