@@ -614,10 +614,16 @@ def discover_batch_sources(path_or_bytes, root_filename: str = "upload.zip") -> 
     tt_roles = _member_roles(zf, valid_members)
     is_tt = any(r in ("batch", "in", "out", "process", "time", "detail") for r in tt_roles.values())
     if is_tt:
+        # group by batch folder; folders shared by every file (a zipped export folder: CDC_AUG/26061609-03300/...)
+        # are skipped first, otherwise the whole export would land in one group and be read as a single batch
+        parts = [pathlib.PurePosixPath(m.filename).parts for m in valid_members]
+        lead = 0
+        while all(len(p) > lead + 1 for p in parts) and len({p[lead] for p in parts}) == 1:
+            lead += 1
         folder_groups = {}
-        for m in valid_members:
-            p = pathlib.PurePosixPath(m.filename)
-            folder = p.parts[0] if len(p.parts) > 1 else ""
+        for m, p in zip(valid_members, parts):
+            rest = p[lead:]
+            folder = rest[0] if len(rest) > 1 else ""
             folder_groups.setdefault(folder, []).append(m)
 
         valid_folders = {f: mems for f, mems in folder_groups.items() if any(x.filename in tt_roles for x in mems)}

@@ -55,11 +55,14 @@ class History:
         result["upload_id"] = uid
         result["uploaded_at"] = now
         use_cal = (source in ("upload", "reference")) if use_for_calibration is None else bool(use_for_calibration)
+        # the original file is kept so that a batch can be re-evaluated later; an upload that gave no batch has nothing to
+        # re-evaluate and is not listed on the History page, so its file (up to hundreds of MB) is not stored
+        keep_file = bool(file_bytes) and bool(result.get("batches"))
         with self._conn() as c:
             c.execute("INSERT OR REPLACE INTO uploads VALUES (?,?,?,?,?,?,?,?,?,?)",
                       (uid, now, filename, len(file_bytes) if file_bytes else None, len(result.get("batches", {})),
                        result.get("elapsed_s"), source, data_label, gzip.compress(json.dumps(result, default=str).encode()),
-                       gzip.compress(file_bytes) if file_bytes else None))
+                       gzip.compress(file_bytes) if keep_file else None))
             for bid, b in result.get("batches", {}).items():
                 c.execute("INSERT OR REPLACE INTO batches (upload_id, batch_id, analysed_at, current_phase, progress, complete, "
                           "pred_ph, ph_lo, ph_hi, pred_sg, sg_lo, sg_hi, raw_pred_ph, raw_pred_sg, actual_ph, actual_sg, actual_source, "
@@ -131,6 +134,27 @@ class History:
         with self._conn() as c:
             c.execute("DELETE FROM batches WHERE upload_id=?", (upload_id,))
             c.execute("DELETE FROM uploads WHERE id=?", (upload_id,))
+        self.compact()
+
+    def compact(self) -> bool:
+        """Give the space of deleted uploads back to the disk (SQLite keeps it in the file otherwise).
+        Skipped, without an error, while another connection is writing."""
+        try:
+            c = sqlite3.connect(self.path, timeout=5, isolation_level=None)
+            try:
+                c.execute("VACUUM")
+            finally:
+                c.close()
+            return True
+        except sqlite3.Error:
+            return False
+
+    def orphan_uploads(self) -> list:
+        """Uploads with no batch row: failed analyses, not shown on the History page (id, time, file name, stored MB)."""
+        with self._conn() as c:
+            rows = c.execute("SELECT u.id, u.uploaded_at, u.filename, COALESCE(length(u.file_gz), 0) + COALESCE(length(u.result_gz), 0) AS n "
+                             "FROM uploads u WHERE NOT EXISTS (SELECT 1 FROM batches b WHERE b.upload_id = u.id) ORDER BY u.uploaded_at").fetchall()
+        return [{"id": r["id"], "uploaded_at": r["uploaded_at"], "filename": r["filename"], "mb": round(r["n"] / 1048576, 1)} for r in rows]
 
     def set_calibration_flag(self, upload_id: str, batch_id: str, use: bool):
         with self._conn() as c:

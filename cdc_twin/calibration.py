@@ -15,10 +15,22 @@ model value, so the correction is visible, not hidden.
 """
 from __future__ import annotations
 import numpy as np
+from .features import norm_batch_id
 
 N0 = 1.0
 MIN_N_FOR_SPREAD = 3
 MIN_SD = {"ph": 0.03, "sg": 0.0015}   # never shrink an interval below the measurement resolution
+
+
+# ids of the batches the shipped models were trained on (set by predict.Engine from models/training_feature_table.csv)
+TRAINED: frozenset = frozenset()
+
+
+def set_trained(ids) -> None:
+    """A batch the model was trained on has an in-sample residual, close to zero by construction. Counting it would pull the
+    plant offset towards zero and hide the real bias on new batches, so compute() leaves such batches out."""
+    global TRAINED
+    TRAINED = frozenset(norm_batch_id(i) for i in ids)
 
 
 def dedupe(rows: list) -> list:
@@ -37,6 +49,8 @@ def dedupe(rows: list) -> list:
 def compute(rows: list, exclude_batch_id: str | None = None) -> dict:
     out = {}
     rows = dedupe(rows)
+    n_all = len(rows)
+    rows = [r for r in rows if norm_batch_id(r["batch_id"]) not in TRAINED]
     for t in ("ph", "sg"):
         res, used = [], []
         for r in rows:
@@ -59,6 +73,7 @@ def compute(rows: list, exclude_batch_id: str | None = None) -> dict:
         out[t] = {"n": n, "offset": round(offset, 4), "sd": None if sd is None else round(max(sd, MIN_SD[t]), 4),
                   "batches": used, "residuals": [round(x, 4) for x in res], "mean_residual": round(float(arr.mean()), 4)}
     out["excluded"] = exclude_batch_id
+    out["trained_left_out"] = n_all - len(rows)      # batches the model was trained on: not used for the calibration
     out["basis"] = "offset = sum(actual - model) / (n + 1); interval widened to 1.645 x robust sd of residuals when n >= 3; leave-one-out"
     return out
 

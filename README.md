@@ -70,6 +70,11 @@ A ZIP (or a single `.xlsx` / `.csv`) with one or more batch exports in the layou
 * Unsupported files are listed as *ignored*; unsafe ZIP members (path traversal, zip bombs) are rejected. There is no limit on
   the number of files or the size of an upload: a whole plant history can be uploaded as one ZIP.
 * MES exports (one folder per batch with `Batch Raw Details-*.csv` and `Batch Time Detail-*.csv`) are understood directly.
+  A zipped export folder (one folder around all the batch folders) is split into its batches; every batch gets its own
+  History entry. On the plant PC this takes about 3 s per batch, so a 1,484-batch export takes a bit over an hour.
+* An upload that gives no batch keeps no copy of its file. `python scripts/compact_history.py` lists older failed
+  uploads that still hold one; `--delete` removes them and shrinks `data/history.db`. Deleting an upload on the
+  History page gives its space back too.
 * A running batch is simply an export truncated at the current time (records still running have no end time).
 
 Sample uploads in `data/sample_upload/`:
@@ -216,6 +221,8 @@ Training needs ≥ 20 labelled batches (final PHC/SPG records). It builds the fe
 envelope from in-spec batches, trains and compares mean / physics / ridge / random-forest / gradient-boosting /
 physics-hybrid models per phase and target with batch-grouped 5-fold CV plus a chronological hold-out, keeps the best
 by CV RMSE, derives interval quantiles from out-of-fold residuals and reports MAE / RMSE / R² / coverage per phase.
+The batches in `models/training_feature_table.csv` never feed the plant calibration: the model has already seen them, so
+their errors are close to zero and would hide the real bias on new batches.
 
 To regenerate the synthetic demonstration data: `python scripts/generate_demo_data.py --n 240`.
 

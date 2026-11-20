@@ -11,6 +11,7 @@ Ollama when it runs with the model, else offline = fixed answers only), OLLAMA_M
 """
 from __future__ import annotations
 import json, os, re, time, urllib.error, urllib.request
+from datetime import datetime
 
 OLLAMA_URL = os.environ.get("OLLAMA_HOST", "http://localhost:11434").rstrip("/")
 if not OLLAMA_URL.startswith("http"):
@@ -59,14 +60,28 @@ ANOM = re.compile(r"\b(anomal\w*|problem\w*|issue\w*|garbad|bhool|deviation\w*|o
 FAILS = re.compile(r"\b(fail\w*|nishfal|rejected|bad)\b", re.I)
 MANY = re.compile(r"\b(batches|which|kaya|kai|list|ketla|how many|all|badha)\b", re.I)
 
-TIME_PATTERNS = [
-    re.compile(r'\b(time|samay|tarikh|tareekh|vagya|vaagya|baje|ghadi|ghadiyal)\b.*?\b(su|shu|che|chhe|thayu|thayun|thayo|thyo|huyo|hua|kya|hai|kitn\w*|ketl\w*|bata\w*|bol\w*)\b', re.I),
-    re.compile(r'\b(su|shu|kya|kitn\w*|ketl\w*)\b.*?\b(time|samay|tarikh|tareekh|vagya|vaagya|baje)\b', re.I),
-    re.compile(r'\b(what\s*(is|\'s)?\s*(the)?\s*(current)?\s*(time|date|clock)|current\s*(time|date)|what\s*time\s*is\s*it|tell\s*(me)?\s*(the)?\s*(time|date)|today\'?s?\s*date)\b', re.I),
-    re.compile(r'^\s*(time|date|tarikh|tareekh|samay|clock|ketla\s*vagya|kitne\s*baje)\s*[?!.]*\s*$', re.I),
-    re.compile(r'\b(batch\b.*?\b(time|timing|duration)|(time|timing|duration)\b.*?\bbatch|how\s*(long|much\s*time)|run\s*time|hold\s*time|working\s*time|ketlo\s*time|ketlo\s*samay)\b', re.I),
-    re.compile(r'(સમય|તારીખ|વાગ્યા|કેટલા|શું\s*થયું|तारीख|समय|कितने\s*बजे|क्या\s*समय)', re.I),
+# "what time is it" / "today's date": the whole question is about the clock (answered from this computer's clock)
+CLOCK = [
+    re.compile(r"^(?:(?:hey|hi|hello|ok|okay|please|plz|pls)[\s,!.]+)*"
+               r"(?:what(?:'s|\s+is)\s+(?:the\s+(?:current\s+|exact\s+)?|current\s+)(?:time|date|day)(?:\s+(?:now|today|right\s+now))?"
+               r"|what(?:'s|\s+is)\s+(?:the\s+)?date(?:\s+today)?|what(?:'s|\s+is)\s+today'?s?\s+date|what\s+day\s+is\s+(?:it|today)"
+               r"|what\s+time(?:\s+(?:is\s+it|now|is\s+it\s+now))?|(?:current|today'?s?)\s+(?:time|date)|tell\s+(?:me\s+)?the\s+(?:time|date)(?:\s+now)?"
+               r"|(?:the\s+)?(?:time|date|clock)(?:\s+now)?|time\s+please)[\s?!.]*$", re.I),
+    re.compile(r"^(?:atyare|abhi|aaje?|aaj|hamna|hal)?\s*(?:ketla\s+va+gya(?:\s+ch+e)?|kitne\s+baje(?:\s+(?:hai|hain|he))?|kya\s+time\s+(?:hua|ho\s+gaya|hai)"
+               r"|(?:time|samay)\s+(?:su|shu|kya)\s+(?:thayo|thayu|che|chhe|hua|hai)"
+               r"|(?:ki|ni|nu)?\s*(?:tarikh|tareekh|tarik|date)\s+(?:su|shu|kai|kya|kaun\s*si)\s*(?:che|chhe|hai)?)[\s?!.]*$", re.I),
+    re.compile(r"કેટલા\s*વાગ્યા|આજે?\s*(?:કઈ|કઇ)?\s*તારીખ|તારીખ\s*(?:શું|કઈ|કઇ)|સમય\s*શું|कितने\s*बजे|क्या\s*समय|समय\s*क्या|आज\s*(?:की\s*)?(?:तारीख|तिथि)|तारीख\s*क्या"),
 ]
+NOT_CLOCK = re.compile(r"batch|step|phase|stage|anomal|બેચ|બૅચ|बैच|स्टेप|સ્ટેપ", re.I)   # a question about the data, not about the clock
+# how long a batch (or its steps) took: answered from the batch's own step timings
+DURATION = re.compile(r"\b(?:how\s+long|how\s+much\s+time|duration|run\s*time|cycle\s+time|total\s+time|time\s+taken|took|timing"
+                      r"|ketlo\s+(?:time|samay)|kitna\s+(?:time|samay)|kitni\s+der|kitne\s+ghante|time\s+(?:lagyo|lagyu|laga|lagi|lidho))\b|કેટલો\s*સમય|कितना\s*समय", re.I)
+TIME_WORD = re.compile(r"\b(?:time|samay)\b|સમય|समय", re.I)   # "batch 3815 time": enough when the batch is named in the question
+# a question about many batches: the open batch's timing would not answer it
+RANK = re.compile(r"\b(?:which|most|longest|slowest|fastest|shortest|quickest|all|every|batches|compare|kaya|kayo|kai|kaun\s*s[aei]|sabse|saathi|sauthi|vadhare|vadhu|badha)\b", re.I)
+# questions where today's date helps the local model ("how many days ago ...")
+DATE_WORDS = re.compile(r"\b(?:today|yesterday|tomorrow|tonight|ago|days?|weeks?|months?|years?|dated?|when|now|recent|aaje?|aaj|kal|kyare|kab|hamna|atyare|abhi|pehle|pahela|pachhi)\b"
+                        r"|આજે|ગઈકાલે|ક્યારે|आज|कल|कब", re.I)
 
 
 def _f(v, d):
@@ -96,6 +111,8 @@ class FixedAnswers:
         sm = STEP.search(q)
         bid = self._batch_ref(q, open_batch)
         try:
+            if self.is_clock_query(q):
+                return self.clock()
             if sm:
                 n = int(sm.group(1) or sm.group(2))
                 if 1 <= n <= 14:
@@ -103,8 +120,9 @@ class FixedAnswers:
             if ANOM.search(q) and (bid or open_batch):
                 kinds = [k for k in ("quality", "time") if re.search(k if k == "quality" else r"\b(time|samay|slow|late|duration)\b", q, re.I)] or ["quality", "time"]
                 return self.anomalies(bid or open_batch, kinds)
-            if self.is_time_query(q):
-                return self.time_info(q, bid or open_batch)
+            tb = bid or (open_batch if DURATION.search(q) and not RANK.search(q) else None)
+            if tb and (DURATION.search(q) or (bid and TIME_WORD.search(q))):
+                return self.batch_timing(tb)
             if FAILS.search(q) and MANY.search(q) and not NUM.search(q):
                 return self.failed()
             if PHSG.search(q) and RANGE.search(q) and not bid:
@@ -194,54 +212,38 @@ class FixedAnswers:
         return "\n".join(out)
 
     @staticmethod
-    def is_time_query(text: str) -> bool:
+    def is_clock_query(text: str) -> bool:
         q = (text or "").strip()
-        return any(p.search(q) for p in TIME_PATTERNS)
+        if not q or NUM.search(q) or NOT_CLOCK.search(q):
+            return False
+        return any(p.search(q) for p in CLOCK)
 
-    def time_info(self, text: str, bid=None) -> str:
-        from datetime import datetime
+    @staticmethod
+    def clock() -> str:
         now = datetime.now()
-        time_str = now.strftime("%I:%M %p")
-        date_str = now.strftime("%A, %d %B %Y")
+        return f"It is **{now.strftime('%I:%M %p').lstrip('0')}** on **{now:%A, %d %B %Y}**, by the clock of the computer that runs this dashboard."
 
-        lines = [
-            "**Current System Time & Date:**",
-            f"- **Time:** {time_str}",
-            f"- **Date:** {date_str}",
-        ]
-
-        if bid:
-            try:
-                b = self.t.get_batch(bid)
-                ts = b.get("timing_summary") or {}
-                st = b.get("step") or {}
-                v = b.get("verdict") or {}
-                tc = b.get("anomaly_tables") or {}
-                time_anom = tc.get("time") or {}
-
-                lines.append("")
-                lines.append(f"**Batch {b['batch_id']} Timing:**")
-                lines.append(f"- **Status:** {v.get('title', 'Unknown')} · Step {st.get('current', '?')} of 14 ({'Finished' if st.get('finished') else 'In progress'})")
-                if b.get("checked_at"):
-                    lines.append(f"- **Checked At:** {b['checked_at']}")
-                if ts:
-                    act = ts.get("total_actual_min")
-                    tgt = ts.get("total_target_min")
-                    var = ts.get("variance_min")
-                    act_str = f"{act:.1f} min ({act/60:.1f} hours)" if act is not None else "—"
-                    tgt_str = f"{tgt:.1f} min ({tgt/60:.1f} hours)" if tgt is not None else "—"
-                    lines.append(f"- **Working Duration:** {act_str} (Plan: {tgt_str})")
-                    if var is not None:
-                        status = "slower than plan" if var > 0 else "faster than plan"
-                        lines.append(f"- **Variance:** {abs(var):.1f} min {status}")
-                    lines.append(f"- **Phase Breakdown:** {ts.get('on_time_phases', 0)} on time, {ts.get('delayed_phases', 0)} delayed, {ts.get('fast_phases', 0)} fast")
-                lines.append(f"- **Time Anomalies:** {time_anom.get('n', 0)} (to watch: {time_anom.get('watch', 0)})")
-            except Exception:
-                pass
+    def batch_timing(self, bid) -> str:
+        b = self.t.get_batch(bid)
+        v, st = b.get("verdict") or {}, b.get("step") or {}
+        ts = b.get("timing_summary") or {}
+        tq = (b.get("anomaly_tables") or {}).get("time") or {}
+        state = "finished" if st.get("finished") else f"in progress, step {st.get('current', '?')} of 14"
+        lines = [f"**Batch {b['batch_id']} — time** ({v.get('title', 'unknown')}, {state})", ""]
+        act, tgt, var = ts.get("total_actual_min"), ts.get("total_target_min"), ts.get("variance_min")
+        if act is None:
+            lines.append("- No step times are recorded for this batch.")
         else:
-            lines.append("")
-            lines.append("_To check a batch's duration and step timing, open a batch or ask 'batch [id] time'._")
-
+            lines.append(f"- Working time: {act:.0f} min ({act / 60:.1f} h)" + (f", plan {tgt:.0f} min" if tgt is not None else ""))
+            if var is not None:
+                lines.append(f"- {abs(var):.0f} min {'slower' if var > 0 else 'faster'} than the plan" if round(var) else "- Exactly on plan")
+            lines.append(f"- Steps: {ts.get('on_time_phases', 0)} on time, {ts.get('delayed_phases', 0)} delayed, {ts.get('fast_phases', 0)} fast")
+            slow = sorted((s for s in (b.get("timing_per_step") or []) if (s.get("variance_min") or 0) > 0), key=lambda s: -s["variance_min"])[:3]
+            if slow:
+                lines.append("- Most delayed: " + ", ".join(f"step {s['phase']}" + (f" {s['short']}" if s.get("short") else "") + f" +{s['variance_min']:.0f} min" for s in slow))
+        lines.append(f"- Time anomalies: {tq.get('n', 0)} (to watch: {tq.get('watch', 0)})")
+        if b.get("checked_at"):
+            lines.append(f"- Checked: {b['checked_at']}")
         return "\n".join(lines)
 
 
@@ -474,19 +476,26 @@ def follow_up_text(text: str) -> str:
     return t
 
 
+def _now_note(question: str) -> str:
+    """Today's date for a question about days or dates. It goes at the END of the prompt: the start (rules, examples, data)
+    must stay the same text every time, or Ollama reads all of it again, which takes minutes on this computer."""
+    if not DATE_WORDS.search(question or ""):
+        return ""
+    now = datetime.now()
+    return f"\n(Today is {now:%A, %d %B %Y}; the time is {now.strftime('%I:%M %p').lstrip('0')}.)"
+
+
 def _request(question: str, context: str, prev=None, stream=True, num_predict=350, general=False):
     """prev = the last exchange {q, ctx, a}: sent as a real chat turn with ITS data, so the prompt starts exactly like the last one
     (rules, examples, data, question, answer) - Ollama has all that read already and only the new question is read."""
-    from datetime import datetime
-    now_str = datetime.now().strftime("%A, %d %B %Y, %I:%M %p")
-    system_rules = OLLAMA_RULES + f"\n\nCurrent system date and time: {now_str}."
     no_think = " /no_think" if OLLAMA_MODEL.lower().startswith("qwen3") else ""     # qwen3's own switch: answer without the reasoning text
-    msgs = [{"role": "system", "content": system_rules}] + SHOTS
+    msgs = [{"role": "system", "content": OLLAMA_RULES}] + SHOTS
+    now = _now_note(question)
     if prev:
         msgs += [{"role": "user", "content": f"DATA:\n{prev['ctx']}\n\nQUESTION: {prev['q']}{GENERAL if prev.get('general') else ''}{EN}{no_think}"}, {"role": "assistant", "content": prev["a"][:600]},
-                 {"role": "user", "content": f"QUESTION: {follow_up_text(question)}{EN}{no_think}"}]
+                 {"role": "user", "content": f"QUESTION: {follow_up_text(question)}{now}{EN}{no_think}"}]
     else:
-        msgs += [{"role": "user", "content": f"DATA:\n{context}\n\nQUESTION: {question}{GENERAL if general else ''}{EN}{no_think}"}]
+        msgs += [{"role": "user", "content": f"DATA:\n{context}\n\nQUESTION: {question}{GENERAL if general else ''}{now}{EN}{no_think}"}]
     body = json.dumps({"model": OLLAMA_MODEL, "messages": msgs, "stream": stream, "think": False, "keep_alive": "30m",
                        "options": {"temperature": 0.2, "num_ctx": 4096, "num_predict": num_predict}}).encode()
     return urllib.request.Request(OLLAMA_URL + "/api/chat", data=body, headers={"Content-Type": "application/json"})

@@ -38,6 +38,9 @@ class Engine:
         self.session_history = []                          # batches with results analysed earlier in the same upload (bulk ZIP / CLI)
         # measured results of the plant history the models were trained on (written by scripts/train.py)
         self.plant_results = _load_plant_results(self.models_dir / "plant_results.csv")
+        # the batches the models were trained on never calibrate them (in-sample residuals)
+        self.trained_ids = _load_trained_ids(self.models_dir / "training_feature_table.csv")
+        calib.set_trained(self.trained_ids)
 
     def reload_models(self):
         self.__init__(self.models_dir, self.calibration_rows)
@@ -524,6 +527,16 @@ def _build_timings(mapped: pd.DataFrame, status: dict, cur_features: dict) -> tu
     }
 
     return phase_timings, process_timings, timing_summary
+
+
+def _load_trained_ids(path) -> set:
+    """models/training_feature_table.csv (written by scripts/train.py): the ids of the batches the models were trained on."""
+    try:
+        if not pathlib.Path(path).exists():
+            return set()
+        return set(pd.read_csv(path, usecols=["batch_id"], dtype={"batch_id": str})["batch_id"].dropna().unique())
+    except Exception:   # noqa  - a damaged file must never stop the app; calibration then uses every batch
+        return set()
 
 
 def _load_plant_results(path) -> list:
