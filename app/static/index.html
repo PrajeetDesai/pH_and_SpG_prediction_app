@@ -1202,8 +1202,8 @@ body.quiet #content path.draw{animation:none!important;stroke-dashoffset:0!impor
 body.ai-hide .aib,body.ai-hide .aip{display:none} body.ai-open .aib{opacity:0;pointer-events:none}
 body:not(.ai-hide) .toasts{bottom:84px} @media(min-width:900px){body.ai-open .toasts{right:490px;bottom:18px}}
 .aip{position:fixed;top:0;right:0;bottom:0;width:min(470px,100vw);z-index:66;display:flex;flex-direction:column;background:var(--panel);color:var(--ink);border-left:1px solid var(--line);
-  box-shadow:-24px 0 60px -24px rgba(0,0,0,.6);transform:translateX(105%);transition:transform .25s cubic-bezier(.2,.8,.2,1);visibility:hidden}
-.aip.open{transform:none;visibility:visible}
+  box-shadow:-24px 0 60px -24px rgba(0,0,0,.6);transform:translateX(105%);visibility:hidden;transition:transform .3s cubic-bezier(.4,0,.2,1),visibility 0s linear .3s}
+.aip.open{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s}   /* the chat slides in, and slides out again before it hides */
 .aip .ah{display:flex;align-items:center;gap:10px;padding:14px 14px 12px 16px;border-bottom:1px solid var(--line)}
 .aip .ah .av{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent-2),var(--accent));color:#fff;flex:0 0 34px}
 .aip .ah .av svg{width:19px;height:19px}
@@ -1588,11 +1588,13 @@ function render(){
     case 'list': renderList(); break;
     case 'history': c.innerHTML = '<div class="empty">Loading past batches…</div>'; renderHistory(); break;
     case 'model': c.innerHTML = guideHtml('model') + modelHtml(); break;
-    case 'help': c.innerHTML = helpHtml(); break;
+    case 'help': c.innerHTML = helpHtml() + predictHelpHtml(); break;
     default: c.innerHTML = landingHtml(); wireLanding();
   }
-  document.body.classList.toggle('on-landing', !!$('#content #ld, #content #lg'));
-  document.body.classList.toggle('ai-hide', S.static || S.route === 'login');
+  const ldPage = !!$('#content #ld, #content #lg');
+  document.body.classList.toggle('on-landing', ldPage);
+  document.body.classList.toggle('ai-hide', S.static || S.route === 'login' || ldPage);   // no chat on the home and login pages
+  if(ldPage && S.ai && S.ai.open && $('#aiPanel')) aiClose();                              // going there closes it
   afterRender();
 }
 /* ---------- post-render interactions: count-up numbers, scroll reveal, animated bars ---------- */
@@ -2019,11 +2021,14 @@ function aiInit(){
   p.addEventListener('dragover', e => { if(Array.from(e.dataTransfer.types || []).includes('Files')) e.preventDefault(); });
   p.addEventListener('drop', e => { e.preventDefault(); depth = 0; p.classList.remove('drag'); const fs = Array.from(e.dataTransfer.files || []); if(fs.length) aiAddFiles(fs); });
   document.addEventListener('keydown', e => { if(e.key === 'Escape' && S.ai.open && !$('#upModal') && !$('#acModal')){ if(S.ai.showKey){ S.ai.showKey = false; aiDrawKey(); } else aiClose(); } });
+  // a click anywhere outside the chat closes it too (not in a window opened on top of the page, a message or the page scrollbar)
+  document.addEventListener('pointerdown', e => { if(S.ai.open && e.button === 0 && e.target instanceof Element && e.target !== document.documentElement
+    && !e.target.closest('#aiPanel, #aiBtn, .modal-wrap, .palette-wrap, .toasts, #overlay')) aiClose(); });
   aiDrawMsgs(); aiDrawGo();
 }
 async function aiOpen(){
   S.ai.open = true; $('#aiPanel').classList.add('open'); document.body.classList.add('ai-open');
-  setTimeout(() => $('#aiText') && $('#aiText').focus(), 200);
+  setTimeout(() => $('#aiText') && $('#aiText').focus({preventScroll: true}), 320);
   try{ S.ai.status = await api('/api/chat/status' + (S.batch && S.batch.batch_id ? '?batch=' + encodeURIComponent(S.batch.batch_id) : '')); }catch(e){ S.ai.status = e && (e.status === 404 || e.status === 405) ? {old: true} : {error: e.message}; }
   aiDrawKey(); aiDrawMsgs();
 }
@@ -4473,6 +4478,37 @@ function modelHtml(){
   <h3>Physics-informed constraints</h3><p class="small muted">The constrained gradient-boosting candidate may only move in the documented direction for these inputs:</p>${dirs}
   <h3>Plant calibration (adaptive)</h3><p class="small">${cal.ph&&cal.ph.n?`pH offset ${cal.ph.offset>=0?'+':''}${cal.ph.offset} from ${cal.ph.n} real batch(es) [${esc((cal.ph.batches||[]).join(', '))}]; SG ${cal.sg&&cal.sg.n?`offset ${cal.sg.offset>=0?'+':''}${cal.sg.offset} from ${cal.sg.n}`:'none yet'}.`:'No real batch with a known result yet.'} ${esc(cal.basis||'')}</p>
   ${tbl('ph')}${tbl('sg')}</div>`;
+}
+/* Help: how the prediction works, in plain words (numbers from docs/MODEL_CARD.md, model of 2026-11-19) */
+function predictHelpHtml(){
+  const ul = '<ul class="small" style="margin:8px 0 0 18px;padding:0">';
+  return `<div class="panel" id="helpPredict" style="margin-top:18px"><h2>How the system predicts pH and SG</h2>
+    <p class="small" style="max-width:90ch">The prediction uses two things: what happened in this batch's 14 steps, and the lab results of the batches made just before it. The system learned how these go together from <b>1,466 real batches</b> (June to September 2026).</p>
+    <div class="how3" style="margin-top:12px">
+      <div class="how"><span class="n">1</span><b>This batch's records</b><span class="t">From the uploaded files: how much of each material went in (kg), how long each step took, and settings such as temperature and vacuum. More is known after every step.</span></div>
+      <div class="how"><span class="n">2</span><b>Recent plant history</b><span class="t">The pH and SG the lab measured on the batches of the last 3 days. This is the strongest clue: the plant changes slowly, so the last batches say a lot about the next one.</span></div>
+      <div class="how"><span class="n">3</span><b>The production line</b><span class="t">INOCM1 or INOCM3. The batch's own lab result is never used for its prediction; otherwise the answer would be known in advance.</span></div></div>
+    <div class="grid2" style="margin-top:18px">
+      <div><h3>How the model was made</h3>${ul}
+        <li><b>A new prediction after every step.</b> After each of the 14 steps the system works out the final pH and SG again.</li>
+        <li><b>Several kinds of model were tried</b>: a plain average, a physics formula, a straight-line model ("ridge"), random forests, gradient boosting and mixes of them. The one with the smallest error on batches it had not seen was kept.</li>
+        <li><b>The simple straight-line model won.</b> A later step keeps the model of an earlier step when its own is not better; the later step records add little about pH.</li></ul></div>
+      <div><h3>Likely range and plant calibration</h3>${ul}
+        <li><b>Likely range</b>: made from the model's past errors. The lab value should fall inside it about 9 times out of 10.</li>
+        <li><b>Plant calibration</b>: each time a new batch's lab result comes in, the system notes how far off the prediction was. New predictions are corrected by the average of these differences, scaled down a little. A batch never calibrates its own prediction.</li></ul></div></div>
+    <h3 style="margin-top:20px">How accurate it is</h3>
+    <p class="small">Tested on 15 real batches that were kept out of the training:</p>
+    <div class="tablewrap" style="margin-top:8px"><table><thead><tr><th></th><th>Average error</th><th>Close to the lab</th><th>Lab value inside the likely range</th></tr></thead><tbody>
+      <tr><td><b>pH</b></td><td>0.038</td><td>10 of 15 within ±0.05</td><td>87 %</td></tr>
+      <tr><td><b>SG</b></td><td>0.0022</td><td>11 of 15 within ±0.003</td><td>87 %</td></tr></tbody></table></div>
+    <p class="small" style="margin-top:8px">On 10 batches uploaded later: pH was within ±0.05 for 7 of 10, SG within ±0.003 for 6 of 10.</p>
+    <h3 style="margin-top:20px">What it cannot know</h3>${ul}
+      <li>The plant keeps the recipe within very tight limits, so the step records explain less than 10 % of the changes in pH.</li>
+      <li>The rest most likely comes from things that are not in the files, such as raw-material lots, water and the lab's pH-probe calibration.</li>
+      <li>If no batch of the last 3 days has a lab result in the system, the prediction rests on the step records alone and is less accurate.</li>
+      <li>When figures are missing from the files, the page shows <b>"prediction degraded"</b>.</li>
+      <li>The <b>lab result always has the final word</b>; the prediction is an early warning.</li></ul>
+    <p class="small" style="margin-top:12px">For one batch, step by step: <a href="#predict">Prediction details</a>.<span class="tech"> All model figures: <a href="#model">Model details</a> and <code>docs/MODEL_CARD.md</code>.</span></p></div>`;
 }
 function helpHtml(){
   const steps=(S.kb&&S.kb.model_steps)||[];

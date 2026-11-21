@@ -175,6 +175,9 @@ website and the project, and about files that are added to the chat.
   * The local model gets the data as short sentences, not JSON. The open batch always comes first, and the model reads
     it ahead when the chat window opens (and once at server start). Ollama keeps the start of the last prompt in
     memory, so only the new question has to be read.
+  * On Windows the dashboard puts Ollama's engine (`llama-server.exe`) at below-normal priority while it works. Ollama
+    starts it above normal, and on a PC with no graphics card that froze the browser (clicks, the chat's close
+    button, the page swipe) until the answer was done. Set `OLLAMA_PRIORITY=keep` to leave the priority alone.
   * With Ollama nothing leaves this computer.
   * On this server's CPU (Xeon X3430, no AVX) the model reads about 3 words per second and writes about 1.5.
     * A question about the open batch or a general question: the first words come after about 5–20 s.

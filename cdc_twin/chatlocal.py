@@ -29,6 +29,68 @@ def _is_cloud(name: str) -> bool:      # Ollama "-cloud" models run on someone e
     return "cloud" in name.lower().split(":")[-1] or name.lower().endswith("-cloud")
 
 
+_ease = {"until": 0.0, "thread": None}
+
+
+def _lower_ai_priority():
+    """Ollama starts its engine (llama-server.exe) at "above normal" priority on Windows. On this 4-core PC with no graphics card
+    that froze the browser while the AI worked (1 frame a second: the chat's close button, the page swipe and every click waited).
+    At "below normal" the screen comes first and the AI still gets all the CPU time that is left."""
+    import ctypes
+    from ctypes import wintypes as W
+
+    class PE(ctypes.Structure):     # PROCESSENTRY32W
+        _fields_ = [("size", W.DWORD), ("usage", W.DWORD), ("pid", W.DWORD), ("heap", ctypes.c_size_t), ("module", W.DWORD),
+                    ("threads", W.DWORD), ("parent", W.DWORD), ("base", ctypes.c_long), ("flags", W.DWORD), ("exe", ctypes.c_wchar * 260)]
+    k = ctypes.WinDLL("kernel32")
+    k.CreateToolhelp32Snapshot.restype = k.OpenProcess.restype = W.HANDLE
+    k.OpenProcess.argtypes = (W.DWORD, W.BOOL, W.DWORD)
+    k.Process32FirstW.argtypes = k.Process32NextW.argtypes = (W.HANDLE, ctypes.POINTER(PE))
+    k.GetPriorityClass.argtypes = k.CloseHandle.argtypes = (W.HANDLE,)
+    k.SetPriorityClass.argtypes = (W.HANDLE, W.DWORD)
+    snap = k.CreateToolhelp32Snapshot(2, 0)                     # all processes
+    if not snap or snap == W.HANDLE(-1).value:
+        return
+    try:
+        e = PE(); e.size = ctypes.sizeof(PE); ok = k.Process32FirstW(snap, ctypes.byref(e))
+        while ok:
+            exe = e.exe.lower()
+            if exe in ("llama-server.exe", "ollama_llama_server.exe", "ollama.exe"):
+                h = k.OpenProcess(0x1000 | 0x0200, False, e.pid)     # read and set the priority
+                if h:
+                    try:
+                        c = k.GetPriorityClass(h)             # 0x8000 above normal, 0x80 high, 0x20 normal
+                        if c == 0x8000 or (exe != "ollama.exe" and c in (0x80, 0x20)):   # ollama.exe at normal = the server itself
+                            k.SetPriorityClass(h, 0x4000)     # below normal
+                    finally:
+                        k.CloseHandle(h)
+            ok = k.Process32NextW(snap, ctypes.byref(e))
+    finally:
+        k.CloseHandle(snap)
+
+
+def ease_cpu(seconds: float = 90):
+    """Keep the AI engine below normal priority while it works: checked every 3 s for the next `seconds` (a request can
+    start a new engine process). Windows only; the setting OLLAMA_PRIORITY=keep turns this off."""
+    if os.name != "nt" or os.environ.get("OLLAMA_PRIORITY", "").strip().lower() == "keep":
+        return
+    _ease["until"] = max(_ease["until"], time.time() + seconds)
+    t = _ease["thread"]
+    if t is not None and t.is_alive():
+        return
+
+    def run():
+        while time.time() < _ease["until"]:
+            try:
+                _lower_ai_priority()
+            except Exception:   # noqa - never let this disturb an answer
+                pass
+            time.sleep(3)
+    import threading
+    _ease["thread"] = threading.Thread(target=run, daemon=True, name="ai-priority")
+    _ease["thread"].start()
+
+
 _oll = {"t": 0.0}
 
 
@@ -523,6 +585,7 @@ def ollama_warm(tools=None, open_batch=None):
                         ctx = _batch_text(tools.get_batch(open_batch))
                     except Exception:   # noqa - unknown batch: warm the fixed part only
                         pass
+                ease_cpu()
                 with urllib.request.urlopen(_request("hello", ctx, stream=False, num_predict=1), timeout=900) as r:
                     r.read()
                 _warm["t"] = time.time(); _warm["batch"] = open_batch
@@ -544,6 +607,7 @@ def ollama_stream(question: str, context: str, prev=None, general=False):
     req = _request(question, context, prev, general=general)
     try:
         _warm["t"] = time.time()            # the model stays loaded 30 minutes after each answer
+        ease_cpu()                          # the browser on this PC stays usable while the AI works
         with urllib.request.urlopen(req, timeout=900) as r:
             in_think = False
             for line in r:
