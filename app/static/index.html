@@ -1292,7 +1292,6 @@ const ICONS = {
   twin:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h6v9a3 3 0 0 1-6 0zM13 8h6v9a3 3 0 0 1-6 0z"/><path d="M11 7h2"/></svg>',
   predict:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18 10 11l4 4 6-8"/><path d="M4 21h16"/></svg>',
   phases:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>',
-  golden:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16c3-6 5-6 8 0s5 6 8 0"/><path d="M4 8h16"/></svg>',
   anomalies:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4 3 20h18z"/><path d="M12 10v5m0 2v.5"/></svg>',
   history:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>',
   model:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>',
@@ -1423,7 +1422,6 @@ const GUIDE = {
   twin:['Live view of the batch','The drawing shows the factory tanks; the glowing tank is where the batch is right now. The two big numbers on the right are the final quality the system expects. Click any numbered box under the drawing to see the batch at that step.'],
   predict:['Quality prediction','Before the lab measures the finished paste, the system estimates its two key quality numbers: pH and SG (specific gravity). A green card means the number is inside the allowed range (or the estimate matched the lab result).'],
   anomalies:['Anomaly Detection','Quality anomaly detection checks ingredient amounts, temperatures, vacuum and the predicted pH / SG. Time anomaly detection checks how long each step took. Red is serious, yellow is worth a look.'],
-  golden:['Compare with an ideal batch','Each reading of this batch next to what a normal, good batch looks like. Rows at the top are the most unusual ones.'],
   validation:['File check','Shows which of your files were read, and anything missing or wrong in the data. If a prediction looks odd, look here first.'],
   phases:['The 14 production steps','A toothpaste batch is made in 14 steps, one after the other. Point at a step to zoom in. Click it to open what happens there, how this batch did in it and any problem that was found.'],
   phase:['One production step','What happens in this step, why it matters, and the readings of the current batch against the recipe limits.'],
@@ -1448,7 +1446,7 @@ async function boot(){
   $('#collapseBtn').onclick = () => { const on=document.body.classList.toggle('navmin'); try{localStorage.setItem('cdc-rail',on?'1':'0')}catch(e){}
     $('#collapseBtn').title = on ? 'Open the menu' : 'Collapse the menu';
     if(!on){ document.body.classList.add('navgrow'); clearTimeout(S.navGrowT); S.navGrowT = setTimeout(() => document.body.classList.remove('navgrow'), 320); } };
-  document.addEventListener('keydown', e => { if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='k'){ e.preventDefault(); openPalette(); return; } if(e.key==='Escape' && $('#upModal')){ closeUpload(); return; } if(e.target.matches('input,select,textarea') || e.metaKey || e.ctrlKey || e.altKey || $('#upModal')) return; if(e.key==='/'){ e.preventDefault(); openPalette(); return; } const map={'1':'home','2':'anomalies','3':'phases','4':'list','5':'help','6':'twin','7':'predict','8':'golden','9':'history'}; if(map[e.key]) go(map[e.key]); if(e.key==='u') openUpload(); });
+  document.addEventListener('keydown', e => { if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='k'){ e.preventDefault(); openPalette(); return; } if(e.key==='Escape' && $('#upModal')){ closeUpload(); return; } if(e.target.matches('input,select,textarea') || e.metaKey || e.ctrlKey || e.altKey || $('#upModal')) return; if(e.key==='/'){ e.preventDefault(); openPalette(); return; } const map={'1':'home','2':'anomalies','3':'phases','4':'list','5':'help','6':'twin','7':'predict','9':'history'}; if(map[e.key]) go(map[e.key]); if(e.key==='u') openUpload(); });
   $('#file').onchange = e => { const fs=Array.from(e.target.files||[]); if(fs.length) stageFiles(fs); e.target.value=''; };
   // files dropped anywhere on the page go to the upload window
   const hasFiles = e => !S.static && !$('#overlay').firstChild && e.dataTransfer && Array.from(e.dataTransfer.types||[]).includes('Files') && !(e.target && e.target.closest && e.target.closest('#aiPanel'));
@@ -1517,8 +1515,7 @@ function renderNav(){
       ['anomalies/time','Time anomalies',IT,tn,'Steps that ran slower than in the ideal batch','sub'],
       ['phases','The 14 steps',ICONS.phases,null,'How a batch is made, and how this batch did in every step'],
       ['twin','Live view',ICONS.twin,null,'The tanks, the 14 steps and the expected quality'],
-      ['predict','Prediction details',ICONS.predict,null,'Accuracy tables and the reasons behind the prediction'],
-      ['golden','Compare with ideal batch',ICONS.golden,null,'Each reading next to a normal good batch']]],
+      ['predict','Prediction details',ICONS.predict,null,'Accuracy tables and the reasons behind the prediction']]],
     ['All batches', [['list','Batch performance list',ICONS.list,null,'All batches side by side in one table'],
       ['history','Manage past batches',ICONS.history,null,'Every upload: open it, delete it or use it for fine-tuning']]],
     ['More', [['validation','File check',ICONS.validation,null,'Were the uploaded files read correctly?'],
@@ -1563,8 +1560,8 @@ function renderCtx(){
   const lp = $('#livePill'); if(lp) lp.onclick = () => openUpload('live');
   const bs=$('#batchSel'); if(bs) bs.onchange = e => { S.bid=e.target.value; S.batch=res.batches[S.bid]; S.phaseView=null; stopReplay(); render(); };
 }
-const CRUMBS = {login:'Log in',home:'Home',result:'Batch result',anomalies:'Anomaly Detection',phases:'The 14 production steps',list:'Batch performance list',help:'Help',twin:'Live view',predict:'Prediction details',golden:'Compare with ideal batch',validation:'File check',history:'Past batches',model:'Model details'};
-const SUBS = {home:'Colgate Anomaly Detection',result:'What the lab measured and what the system predicted',anomalies:'Quality anomaly detection and time anomaly detection for this batch',phases:'Point at a step to zoom in · click it to open the details',list:'All batches side by side: result, quality, problems and timing',help:'What the words, numbers and colours mean',twin:'Where the batch is now and the quality the system expects',predict:'Accuracy tables and the reasons behind the prediction',golden:'Each reading next to a normal, good batch',validation:'Which files were read and what was wrong in them',history:'Every upload: open it, delete it or use it for fine-tuning',model:'Accuracy of the prediction models, for data scientists'};
+const CRUMBS = {login:'Log in',home:'Home',result:'Batch result',anomalies:'Anomaly Detection',phases:'The 14 production steps',list:'Batch performance list',help:'Help',twin:'Live view',predict:'Prediction details',validation:'File check',history:'Past batches',model:'Model details'};
+const SUBS = {home:'Colgate Anomaly Detection',result:'What the lab measured and what the system predicted',anomalies:'Quality anomaly detection and time anomaly detection for this batch',phases:'Point at a step to zoom in · click it to open the details',list:'All batches side by side: result, quality, problems and timing',help:'What the words, numbers and colours mean',twin:'Where the batch is now and the quality the system expects',predict:'Accuracy tables and the reasons behind the prediction',validation:'Which files were read and what was wrong in them',history:'Every upload: open it, delete it or use it for fine-tuning',model:'Accuracy of the prediction models, for data scientists'};
 function render(){
   document.body.classList.toggle('quiet', !!S.quiet);
   renderNav(); renderCtx();
@@ -1573,7 +1570,7 @@ function render(){
   if(S.route==='anomalies'){ const t = S.filt.cat==='time'; $('#crumb').textContent = t ? 'Time anomalies' : 'Quality anomalies'; $('#crumbsub').textContent = t ? 'Steps that ran slower than in the plant’s ideal batch' : 'Amounts and settings outside the plant’s normal range'; }
   document.title = (S.route==='home' || !CRUMBS[S.route] ? '' : CRUMBS[S.route]+' · ') + 'Colgate Anomaly Detection';
   const c = $('#content');
-  const need = ['twin','predict','anomalies','golden'];
+  const need = ['twin','predict','anomalies'];
   if(need.includes(S.route) && !S.batch){ c.innerHTML = emptyHtml(); return; }
   switch(S.route){
     case 'home': c.innerHTML = landingHtml(); wireLanding(); break;
@@ -1582,7 +1579,6 @@ function render(){
     case 'twin': c.innerHTML = guideHtml('twin') + twinHtml(); wireTwin(); break;
     case 'predict': c.innerHTML = guideHtml('predict') + predictHtml(); wirePredict(); break;
     case 'anomalies': c.innerHTML = problemsHtml(); wireFilters(); break;
-    case 'golden': c.innerHTML = guideHtml('golden', COLOR_LEGEND) + `<div class="panel">${goldenHtml(entryOf())}</div>`; break;
     case 'validation': c.innerHTML = S.res ? guideHtml('validation') + `<div class="panel">${validationHtml(S.res, S.batch)}</div>` : emptyHtml(); break;
     case 'phases': c.innerHTML = guideHtml('phases') + phasesHtml(); wirePhases(); break;
     case 'list': renderList(); break;
@@ -1986,7 +1982,7 @@ function drawAccount(){
    added here. The conversation is kept on the server for a few hours; nothing here changes a result. */
 S.ai = {open: false, chatId: null, msgs: [], files: [], busy: false, abort: null, status: null};
 const AI_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>';
-const AI_TOOLS = {list_batches: 'the batch list', get_batch: 'the batch', get_anomalies: 'the anomaly table', get_step: 'the production step', compare_with_ideal: 'the ideal batch',
+const AI_TOOLS = {list_batches: 'the batch list', get_batch: 'the batch', get_anomalies: 'the anomaly table', get_step: 'the production step',
   get_overview: 'the dashboard overview', get_model_accuracy: 'the model accuracy', lookup_reading: 'what the reading means'};
 const AI_SUGGEST = () => { const b = S.batch && S.batch.batch_id; return [
   b ? `Explain the result of batch ${b} in simple words` : 'Explain the result of the latest batch',
@@ -2308,7 +2304,7 @@ async function liveFetch(bid, logId, label){
     if(r.job) watchJob(r.job, `batch ${label || bid} (live database)`); else showUploadError(r.error || 'The batch could not be read.');
   }catch(ex){ showUploadError(ex.message || 'The batch could not be read.'); }
 }
-const LIVE_PAGES = ['result', 'anomalies', 'phases', 'twin', 'predict', 'golden', 'validation'];
+const LIVE_PAGES = ['result', 'anomalies', 'phases', 'twin', 'predict', 'validation'];
 async function liveTick(){
   clearTimeout(S.liveTimer);
   const before = S.live && JSON.stringify([S.live.enabled, S.live.last_error, (S.live.watching || []).map(w => w.version)]);
@@ -3261,7 +3257,7 @@ async function submitActual(e){ e.preventDefault(); const fd=new FormData(e.targ
   const r=await api(`/api/history/${S.res.upload_id}/${encodeURIComponent(S.bid)}/actual`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
   if(r.ok){ try{ S.history = await api('/api/history'); }catch(x){} S.res=r; S.batch=r.batches[S.bid]; render(); } else toast(r.error||'Could not re-evaluate','err'); }
 
-/* ============================================================ anomalies / golden / validation ============================================================ */
+/* ============================================================ anomalies / validation ============================================================ */
 /* The engine files every finding under quality, time or process. For the reader there are two kinds:
    QUALITY — the paste itself and every reading that decides it (the engine's "quality" and "process" findings), and
    TIME — how long the steps took. Notes about the uploaded files (evidence "data quality") are kept apart.
@@ -4153,15 +4149,6 @@ function wireFilters(){
   });
 }
 
-function goldenHtml(entry, onlyPhase){
-  if(entry.golden===undefined && !onlyPhase) return `<div class="empty"><h2 style="font-size:18px">The comparison for step ${entry.phase} was not kept</h2><p class="muted">For a saved batch the readings are stored for its latest step only.</p><div class="actions"><button class="primary" data-latest>Show the latest step instead</button></div></div>`;
-  let g=(entry.golden||[]); if(onlyPhase) g=g.filter(r=>r.phase===onlyPhase); const env=S.kb&&S.kb.golden_envelope;
-  const zb = z => z==null?'': `<span class="zbar ${Math.abs(z)>=3?'bad':Math.abs(z)>=2?'un':''}" style="width:${Math.min(60,Math.abs(z)*10)}px"></span>`;
-  const sevTag = s => s==='limit breached'?'<span class="tag critical">limit broken</span>':s==='outlier'?'<span class="tag warning">very unusual</span>':s==='unusual'?'<span class="tag warning">unusual</span>':s==='normal'?'<span class="tag ok">normal</span>':`<span class="tag">${esc(s)}</span>`;
-  return `${onlyPhase?'':`<p class="small muted"><span class="simple-only">The "typical good batch" values come from ${env?env.n_batches:'?'} earlier batches that ended inside the allowed range. The longer the bar, the further this batch is from normal.</span><span class="tech">Golden envelope from ${env?env.n_batches:'?'} in-spec historical batches: median, robust SD (1.4826·MAD) and P05–P95 per variable; documented bands shown separately. Sorted by |z|.</span></p>`}
-   <div class="tablewrap"><table><thead><tr><th>Reading</th><th>Step</th><th class="num">This batch</th><th class="num">Typical good batch</th><th class="num">Normal range</th><th class="num">How unusual</th><th>Verdict</th><th>Recipe limit</th><th>Within limit?</th><th class="tech">Source</th></tr></thead><tbody>
-   ${g.map(r=>{ const d=Math.abs(r.value)>=100?1:3; return `<tr><td title="${esc(r.feature)}"><b style="font-weight:600">${esc(r.description||r.feature)}</b><div class="tech"><code>${esc(r.feature)}</code></div></td><td>${r.phase||'<span title="adds up over the whole batch">all</span>'}</td><td class="num"><b>${fmt(r.value,d)}</b> ${esc(r.unit)}</td><td class="num">${fmt(r.median,d)}</td><td class="num">${r.p05!=null?fmt(r.p05,d)+' – '+fmt(r.p95,d):'—'}</td><td class="num"><span class="z tech">${r.z!=null?(r.z>0?'+':'')+r.z.toFixed(1):'—'}</span>${zb(r.z)}</td><td>${sevTag(r.stat_severity)}</td><td>${r.documented_band?esc(r.documented_band.map(v=>v==null?'—':v).join(' – ')):'—'}</td><td>${r.band_status==='outside'?'<span class="tag critical">outside</span>':r.band_status==='inside'?'<span class="tag ok">inside</span>':'<span class="muted">no limit</span>'}</td><td class="small muted tech">${esc(r.source)}</td></tr>`; }).join('')}</tbody></table></div>`;
-}
 function validationHtml(res, b){
   const v=(res&&res.validation)||{files:[],issues:[]};
   const files = `<h3>Files in the upload</h3><div class="tablewrap"><table><thead><tr><th>File</th><th>Result</th><th>What was found</th></tr></thead><tbody>${v.files.map(f=>`<tr><td>${esc(f.name)}</td><td>${f.status==='parsed'?'<span class="tag ok">✓ read</span>':f.status==='ignored'?'<span class="tag warning">not used</span>':'<span class="tag critical">could not be read</span>'}</td><td class="small">${f.batches?'batch '+esc(f.batches.join(', '))+' · '+f.rows+' rows':esc(f.reason||'')}</td></tr>`).join('')}</tbody></table></div>`;
@@ -4253,8 +4240,7 @@ function stepDetailHtml(n){
         <div class="tech"><h3>What the recipe says</h3><p class="small">${esc(p.expected)}</p><h3>Documented constraints &amp; interlocks</h3><ul class="small" style="margin:0 0 0 18px;padding:0">${p.interlocks.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><h3>How much this step affects quality</h3><p class="small">pH: ${esc(p.ph_risk)}<br>SG: ${esc(p.sg_risk)}</p></div></div>
       <div><h3>Readings of ${b?'batch '+esc(b.batch_id):'the batch'} in this step</h3>${!b ? '<p class="muted small">Upload batch to see its readings here.</p>' : `${nShown?'':'<p class="muted small simple-only" style="margin:0">No readings were recorded for this step in the files.</p>'}<div class="tablewrap ${nShown?'':'tech'}"><table><thead><tr><th>Reading</th><th class="num">This batch</th><th>Recipe limit</th><th>OK?</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`}
         ${b?`<p class="tech" style="margin:12px 0 0"><button class="ghost small" id="viewOnTwin" data-step="${n}">See this step in the live view</button></p>`:''}</div>
-    </div>
-    ${latest&&latest.golden?`<div class="tech"><h3>Compared with an ideal batch</h3>${goldenHtml(latest, n)}</div>`:''}`;
+    </div>`;
 }
 /* put the details right under the row of the chosen tile (or remove them when n is empty) */
 function placeStep(n, animate, scroll){

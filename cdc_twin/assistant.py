@@ -90,7 +90,6 @@ Left menu, in this order:
   - The 14 steps: one page with the 14 production steps; point at a step to zoom, click it for details.
   - Live view: the tanks, the 14 steps and the expected quality.
   - Prediction details: accuracy tables and the reasons behind the prediction.
-  - Compare with ideal batch: each reading next to a normal good batch (median, normal range P05-P95, how unusual = z score).
 - ALL BATCHES: Batch performance list (all batches side by side) and Manage past batches (open, delete, use for fine-tuning).
 - MORE: File check (were the uploaded files read correctly?), Model details (accuracy of the prediction models), Help.
 Top bar: verdict pill, prediction reliability pill, LIVE pill (when the live database is on), "Upload batch", search (Ctrl+K), light/dark switch, and the person's name when the login is on.
@@ -164,11 +163,8 @@ TOOLS = [
            "kind": {"type": "string", "enum": ["quality", "time", "engine"]},
            "level": {"type": "string", "enum": ["anomaly", "watch", "all"], "description": "anomaly = score >= 100, watch = 50-99, all = every row (default anomaly+watch)"},
            "step": {"type": "integer", "description": "Only this production step (1-14)"}}, ["batch_id", "kind"]),
-    _tool("get_step", "One production step (1-14): what happens, targets and limits, risks; and, when a batch is given, how that batch did in that step (timing, anomalies, readings vs the ideal batch).",
+    _tool("get_step", "One production step (1-14): what happens, targets and limits, risks; and, when a batch is given, how that batch did in that step (timing, anomalies).",
           {"step": {"type": "integer", "description": "1 to 14"}, "batch_id": {"type": "string"}, "upload_id": {"type": "string"}}, ["step"]),
-    _tool("compare_with_ideal", "A batch's readings next to the plant's normal good batch (median, P05-P95, z score, documented band, verdict per reading). Sorted by how unusual.",
-          {"batch_id": {"type": "string"}, "upload_id": {"type": "string"}, "query": {"type": "string", "description": "Optional text to filter readings (e.g. 'vacuum', 'p8', 'duration')"},
-           "limit": {"type": "integer", "description": "Rows (default 40)"}}, ["batch_id"]),
     _tool("get_overview", "The dashboard as a whole: how many batches are stored, verdict counts, latest upload, plant calibration (offsets and how many real batches), "
           "live database status (no secrets), whether login is on, and the training data of the models.", {}),
     _tool("get_model_accuracy", "Accuracy of the prediction models (cross-validation and hold-out MAE / RMSE / R2) for pH and SG, at one step or at every step.",
@@ -325,20 +321,8 @@ class Tools:
                             "timing": next((s for s in b.get("phase_timings") or [] if s.get("phase") == step), None),
                             "quality_rows": [r for r in tt.get("quality") or [] if r.get("step") == step],
                             "time_rows": [r for r in tt.get("time") or [] if r.get("step") == step],
-                            "engine_findings": [a for a in b.get("anomalies") or [] if a.get("phase") == step],
-                            "readings_vs_ideal": [g for g in b.get("golden") or [] if g.get("phase") == step]}
+                            "engine_findings": [a for a in b.get("anomalies") or [] if a.get("phase") == step]}
         return out
-
-    def compare_with_ideal(self, batch_id, upload_id=None, query="", limit=40):
-        row, res, b, _ = self._find(batch_id, upload_id)
-        g = b.get("golden") or []
-        if query:
-            ql = query.lower()
-            g = [x for x in g if ql in json.dumps(x, default=str).lower()]
-        g = sorted(g, key=lambda x: -abs(x.get("z") or 0))
-        return {"batch_id": b.get("batch_id"), "upload_id": row["upload_id"], "rows_total": len(g),
-                "meaning": "median / p05-p95 = normal good batches of the plant; z = how unusual (robust SD units); documented_band = recipe limit",
-                "rows": g[:max(1, min(200, int(limit or 40)))]}
 
     def get_overview(self):
         h = self.ctx.hist
