@@ -212,8 +212,6 @@ class FixedAnswers:
                  f"- Step: {st['current']} of 14 ({'finished' if st['finished'] else 'in progress'})"]
         if tc:
             lines.append(f"- Quality anomalies: {tc['quality']['n']} (to watch: {tc['quality']['watch']}) · Time anomalies: {tc['time']['n']} (to watch: {tc['time']['watch']})")
-        if b.get("batch_score"):
-            s = b["batch_score"]; lines.append(f"- Batch score: {s['score']} ({'★' * s['stars'] or 'no stars'})")
         rel = b.get("prediction_reliability") or {}
         if rel.get("level"):
             lines.append(f"- Prediction reliability: {rel['level']}" + (f" — {rel.get('reason')}" if rel.get("reason") else ""))
@@ -335,10 +333,7 @@ GLOSSARY = [   # the dashboard's own words, answered by code (exact, instant); e
      "See the page *Anomaly Detection → Quality anomalies*."),
     (re.compile(r"time\s+anomal(y|ies)", re.I),
      "**Time anomaly**: a production step that ran slower than in the plant's ideal batch. Score **100 or more = anomaly**, 50–99 = *to watch*. "
-     "Time anomalies alone do **not** fail a batch, but they lower the batch score. See *Anomaly Detection → Time anomalies*."),
-    (re.compile(r"(batch\s+)?(score|stars?)", re.I),
-     "**Batch score**: starts at 100 and loses points — 30 for each of pH / SG outside the allowed range, 10 per quality anomaly (at most 40), "
-     "4 per time anomaly (at most 20) and 1 per value to watch (at most 10). Stars: ★★★ from 85, ★★ from 60, ★ from 35."),
+     "Time anomalies alone do **not** fail a batch. See *Anomaly Detection → Time anomalies*."),
     (re.compile(r"likely\s+range|confidence|(prediction\s+)?reliability", re.I),
      "**Likely range**: the system predicts the final pH and SG; the likely range is where the true value falls 9 times out of 10. "
      "**Prediction reliability** (high / medium / low) drops when readings are missing from the files and typical values had to be used instead."),
@@ -436,13 +431,11 @@ def _sections(text: str):
 
 def _batch_text(b) -> str:
     v, ph, sg, lab = b["verdict"], b["ph"], b["sg"], b.get("lab_result") or {}
-    st, sc, rel, tc, ts = b.get("step") or {}, b.get("batch_score"), b.get("prediction_reliability") or {}, b.get("anomaly_tables"), b.get("timing_summary") or {}
+    st, rel, tc, ts = b.get("step") or {}, b.get("prediction_reliability") or {}, b.get("anomaly_tables"), b.get("timing_summary") or {}
     pr = lambda p, d: f"{_f(p['predicted'], d)} (likely {_f(p['likely_range_90pct'][0], d)}-{_f(p['likely_range_90pct'][1], d)})"
     s = [f"BATCH {b['batch_id']} (file {b.get('file')}, checked {b.get('checked_at')}): verdict {v['title']} - {v['why']}.",
          f"Step {st.get('current')} of 14 ({'finished' if st.get('finished') else 'in progress'}).",
          f"Lab result: pH {_f(lab.get('ph'), 2)}, SG {_f(lab.get('sg'), 3)}. Predicted: pH {pr(ph, 2)}, SG {pr(sg, 3)}. Allowed: pH 9.00-10.30, SG 1.58-1.65."]
-    if sc:
-        s.append(f"Batch score {sc['score']} of 100, {sc['stars']} stars" + (" (points off: " + ", ".join(f"{k} {p}" for k, p in sc["points_taken_off"].items()) + ")." if sc.get("points_taken_off") else "."))
     if tc:
         s.append(f"Quality anomalies {tc['quality']['n']} (to watch {tc['quality']['watch']}, {tc['quality']['rows']} values checked); time anomalies {tc['time']['n']} (to watch {tc['time']['watch']}).")
     if rel.get("level"):

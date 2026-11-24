@@ -66,26 +66,12 @@ def verdict(b: dict) -> dict:
     return {"title": title, "why": why, "ph": q["ph"], "sg": q["sg"], "quality_anomalies": n_q, "time_anomalies": n_t}
 
 
-def batch_score(b: dict, v: dict):
-    """Same as gameScore() in the page (shown only when the quality / time anomaly tables exist)."""
-    tc = tt_counts(b)
-    if not tc or not (tc["quality"]["table_present"] or tc["time"]["table_present"]):
-        return None
-    out = sum(1 for t in ("ph", "sg") if v[t]["inside_allowed_range"] is False)
-    watch = tc["quality"]["watch"] + tc["time"]["watch"]
-    parts = [("values outside the allowed range", out * 30), ("quality anomalies", min(40, tc["quality"]["n"] * 10)),
-             ("time anomalies", min(20, tc["time"]["n"] * 4)), ("values to watch", min(10, watch))]
-    score = max(0, 100 - sum(p for _, p in parts))
-    return {"score": score, "stars": 3 if score >= 85 else 2 if score >= 60 else 1 if score >= 35 else 0,
-            "points_taken_off": {k: p for k, p in parts if p}}
-
-
 WEBSITE_GUIDE = """
 # The website (what each page shows)
 Left menu, in this order:
 - Home: the start page ("The Power of AI. The Science of Prediction. The Future of Quality."), button "Click to test" opens Batch result. Also "Log in" and "Upload batch".
 - THIS BATCH (always about the batch that is open; the open batch is shown at the top of the menu):
-  - Batch result: lab result (Actual) next to the system's prediction for pH and SG, the allowed range, the 14-step track (red step = anomaly in that step), "Batch score" ring with stars, the chart "How the prediction changed during the batch", and the anomaly summary.
+  - Batch result: lab result (Actual) next to the system's prediction for pH and SG, the allowed range, the chart "How the prediction changed during the batch", and the anomaly summary.
   - Anomaly Detection, with two sub-pages: Quality anomalies (amounts and settings outside the plant's normal range) and Time anomalies (steps that ran slower than in the plant's ideal batch).
   - The 14 steps: one page with the 14 production steps; point at a step to zoom, click it for details.
   - Live view: the tanks, the 14 steps and the expected quality.
@@ -100,7 +86,6 @@ Login: off until the first (admin) account is made on the server computer; admin
 - Allowed range (release spec): pH 9.00 to 10.30, SG (specific gravity, also called density) 1.58 to 1.65.
 - Verdict of a batch: "In progress" if not all 14 steps are done; otherwise "Fail" if pH or SG is outside the allowed range (the lab value when there is one, else the prediction) or there is at least one quality anomaly; "Not enough data" if neither pH nor SG is known; otherwise "Success". Colours: green = Success, yellow = In progress, red = Fail. Time anomalies are reported but do not make a batch fail.
 - Quality / time anomaly score: 100 or more = anomaly, 50 to 99 = to watch, below 50 = normal. Quality: how far a charged amount or setting is from the recipe target relative to the plant's capability range (reaching an edge of the range gives 100). Time: how much longer a step ran than the plant's ideal batch, relative to the limit.
-- Batch score (only when the anomaly tables exist): 100 minus 30 per value outside the allowed range, minus 10 per quality anomaly (at most 40), minus 4 per time anomaly (at most 20), minus 1 per value to watch (at most 10). Stars: 3 at 85 or more, 2 at 60 or more, 1 at 35 or more.
 - Prediction: after every step the models predict the FINAL pH and SG again; "likely between" = the 90 % interval from the plant's residual spread. Plant calibration shifts the raw model value by the average error on real batches with a lab result. "prediction degraded" = some model inputs were missing and replaced by typical values.
 - The 14 steps take 295 minutes in the plan ("total target"). Live demo batches are named D<number>; they are copies and not used for calibration.
 """.strip()
@@ -153,7 +138,7 @@ TOOLS = [
            "with_lab_result": {"type": "boolean", "description": "Only batches that have a lab (actual) pH or SG"},
            "batch_id_contains": {"type": "string", "description": "Only batch numbers containing this text"},
            "include_demo_and_samples": {"type": "boolean", "description": "Also list demo copies (D...), reference and sample batches (default false)"}}),
-    _tool("get_batch", "Everything important about one batch: verdict and why, step, prediction (value, 90 % range, raw model value, calibration), lab result, batch score, "
+    _tool("get_batch", "Everything important about one batch: verdict and why, step, prediction (value, 90 % range, raw model value, calibration), lab result, "
           "reliability, anomaly counts with the top anomalies, timing per step, file-reading issues. Use this for any question about one batch.",
           {"batch_id": {"type": "string", "description": "Batch number, e.g. 3766 (leading zeros do not matter)"},
            "upload_id": {"type": "string", "description": "Optional: one specific stored upload of that batch"}}, ["batch_id"]),
@@ -276,7 +261,7 @@ class Tools:
         return {
             "batch_id": b.get("batch_id"), "upload_id": row["upload_id"], "checked_at": row["analysed_at"], "file": row["filename"], "source": row["source"],
             "other_stored_analyses_of_this_batch": n_up - 1, "train": b.get("train"), "lot": b.get("lot"), "batch_start": b.get("batch_start"),
-            "verdict": v, "batch_score": batch_score(b, v),
+            "verdict": v,
             "step": {"current": b.get("current_phase"), "name": b.get("current_phase_name"), "finished": bool(st.get("complete")), "progress_pct": b.get("progress_pct")},
             "ph": pr("ph"), "sg": pr("sg"), "allowed_range": {"ph": SPEC["ph"], "sg": SPEC["sg"]},
             "lab_result": b.get("actual"), "evaluation_vs_lab": {t: {k: (b.get("evaluation") or {}).get(t, {}).get(k) for k in ("actual", "metrics", "resolution")} for t in ("ph", "sg")},

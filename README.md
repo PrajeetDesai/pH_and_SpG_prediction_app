@@ -140,7 +140,7 @@ website and the project, and about files that are added to the chat.
 
 * **How it answers** — it uses Claude Opus 5.5 (`claude-opus-5-5`) through the official `anthropic` SDK, with
   streaming, adaptive thinking at effort `high`, and the server-side refusal fallback (`fallbacks="default"`).
-  * The system prompt holds the rules against guessing, the website's own rules (verdict, batch score, anomaly
+  * The system prompt holds the rules against guessing, the website's own rules (verdict, anomaly
     score), START_HERE, this README and the 14 steps. It is prompt-cached.
   * Every number about a batch comes from read-only tools that run on this server over the history database, the
     same stored results the pages show: `list_batches`, `get_batch`, `get_anomalies`, `get_step`,
@@ -168,7 +168,7 @@ website and the project, and about files that are added to the chat.
   the local model with `OLLAMA_MODEL`. The default local model is `llama3.2:3b`; `-cloud` models are never used.
   * Fixed questions are always answered by code from the stored data, whichever brain is chosen: batch result,
     failed batches, pH/SG range, anomalies, step info, greetings, and the dashboard's own words (quality / time
-    anomaly, batch score, likely range, verdict, pH, SG, the 14 steps).
+    anomaly, likely range, verdict, pH, SG, the 14 steps).
   * Every other question goes to the model, in any language; the answer is always in English. Facts about the plant
     come only from the stored data ("This is not in the data." otherwise); general questions are answered from the
     model's own knowledge.

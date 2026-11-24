@@ -15,15 +15,13 @@ def _batch(complete=True, ph=9.6, sg=1.62, lab_ph=None, q=0, t=0, watch=0):
                    "has": {"quality": True, "time": True}}, "anomalies": []}
 
 
-def test_verdict_and_score_follow_the_website_rules():
+def test_verdict_follows_the_website_rules():
     assert ai.verdict(_batch())["title"] == "Success"
     assert ai.verdict(_batch(complete=False))["title"] == "In progress"
     assert ai.verdict(_batch(q=1))["title"] == "Fail"                                  # a quality anomaly fails the batch
     assert ai.verdict(_batch(t=3))["title"] == "Success"                               # time anomalies do not
     v = ai.verdict(_batch(ph=9.5, lab_ph=10.4))                                        # the lab value wins over the prediction
     assert v["title"] == "Fail" and v["ph"]["from"] == "lab" and v["ph"]["inside_allowed_range"] is False
-    s = ai.batch_score(_batch(q=2, t=6, watch=3), ai.verdict(_batch(q=2, t=6, watch=3)))
-    assert s["score"] == 100 - 20 - 20 - 3 and s["stars"] == 1                       # 57: one star (two stars from 60)
 
 
 def test_tool_inputs_are_checked():

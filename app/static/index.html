@@ -1710,51 +1710,12 @@ function qCardHtml(t, b){
     <div class="qleg"><span><i class="l-ok"></i>allowed range ${spec[0].toFixed(2)} to ${spec[1].toFixed(2)}</span><span><i class="l-a"></i>lab result</span><span><i class="l-p"></i>prediction</span>${p.lo!=null?'<span><i class="l-l"></i>likely range</span>':''}</div>
     <p class="qd">${note}</p></div>`;
 }
-/* ---------- game-style summary on Home: a display of the results already computed, nothing is re-analysed ---------- */
-function gameScore(b, v, tc){
-  if(!tc || !(tc.quality.has || tc.time.has)) return null;
-  const out = [v.ph, v.sg].filter(x => x && x.ok === false).length;
-  const parts = [[plural(out, 'value') + ' outside the allowed range', out * 30], [plural(tc.quality.n||0, 'quality anomaly', 'quality anomalies'), Math.min(40, (tc.quality.n||0) * 10)],
-    [plural(tc.time.n||0, 'time anomaly', 'time anomalies'), Math.min(20, (tc.time.n||0) * 4)], [((tc.quality.watch||0) + (tc.time.watch||0)) + ' values to watch', Math.min(10, (tc.quality.watch||0) + (tc.time.watch||0))]].filter(p => p[1] > 0);
-  const score = Math.max(0, 100 - parts.reduce((a, p) => a + p[1], 0));
-  return {score, stars: score >= 85 ? 3 : score >= 60 ? 2 : score >= 35 ? 1 : 0, parts};
-}
-function hudHtml(b, v, tc){
-  const g = gameScore(b, v, tc); if(!g) return '';
-  const C = 201, star = on => `<svg viewBox="0 0 24 24" class="${on ? 'on' : ''}"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>`;
-  const why = g.parts.length ? g.parts.map(p => `${p[0]} (−${p[1]})`).join(' · ') : 'Nothing was found — a clean run.';
-  return `<div class="hud s${g.stars}" data-score="${g.score}" data-batch="${esc(b.batch_id)}" title="Batch score = 100 minus points for what was found: 30 per quality value outside the allowed range, 10 per quality anomaly (at most 40), 4 per time anomaly (at most 20), 1 per value to watch (at most 10). It only summarises the results on this page.">
-    <div class="ring"><svg viewBox="0 0 78 78"><circle cx="39" cy="39" r="32"/><circle class="rg" cx="39" cy="39" r="32" stroke-dasharray="${C}" stroke-dashoffset="${(C * (1 - g.score / 100)).toFixed(1)}"/></svg><b>${g.score}</b></div>
-    <div><div class="lbl">Batch score</div><div class="stars">${star(g.stars > 0)}${star(g.stars > 1)}${star(g.stars > 2)}</div><div class="why">${esc(why)}</div></div></div>`;
-}
-function trackHtml(b, v, tc){
-  const t = ttOf(b) || {}, cnt = {};
-  for(const r of [...(t.quality || []), ...(t.time || [])]) if(r.level === 'anomaly' && r.step) cnt[r.step] = (cnt[r.step] || 0) + 1;
-  const cur = v.done ? 15 : (b.current_phase || 1); let h = '';
-  for(let i = 1; i <= 14; i++){ const st = i < cur ? 'done' : i === cur ? 'cur' : 'todo'; let nm = ''; try{ nm = stepName(i) || ''; }catch(e){}
-    h += `<a class="lv ${st}${cnt[i] ? ' hit' : ''}" style="--i:${i}" href="#phases/${i}" title="Step ${i}${nm ? ' · ' + esc(nm) : ''}${cnt[i] ? ' — ' + plural(cnt[i], 'anomaly', 'anomalies') : st === 'done' ? ' — no anomaly' : st === 'cur' ? ' — running now' : ' — not started'}">${i}${cnt[i] ? `<em>${cnt[i]}</em>` : ''}</a>`; }
-  const ach = [['pH in range', v.ph && v.ph.ok === true], ['SG in range', v.sg && v.sg.ok === true], ['No quality anomaly', !!(tc && tc.quality.has && !tc.quality.n)], ['No time anomaly', !!(tc && tc.time.has && !tc.time.n)], ['All 14 steps done', !!v.done]];
-  return `<div class="gamebar"><div class="gh"><span>The 14 steps</span><span class="small" style="font-weight:500;letter-spacing:0;text-transform:none">red = anomaly in that step · click a step to open it</span><span class="sp"></span>${ach.map(a => `<span class="ach${a[1] ? ' on' : ''}">${a[1] ? '✓' : '○'} ${a[0]}</span>`).join('')}</div>
-    <div class="track" style="--p:${((Math.min(14, cur) - 1) / 13).toFixed(3)}">${h}</div></div>`;
-}
 /* ---------- fixed look: green, waves behind see-through sections; small effects ---------- */
 (function(){
   const root = document.documentElement, fx = STILL ? 'off' : 'on';
   const W = 'M0,160 C240,60 480,60 720,160 C960,260 1200,260 1440,160 C1680,60 1920,60 2160,160 C2400,260 2640,260 2880,160 V320 H0 Z';
   const bgw = document.createElement('div'); bgw.id = 'bgw'; bgw.innerHTML = `<svg viewBox="0 0 2880 320" preserveAspectRatio="none"><path d="${W}"/></svg>`.repeat(3);
   document.body.prepend(bgw); root.setAttribute('data-bg', 'waves'); root.setAttribute('data-fx', fx);
-  function confetti(){ const c = document.createElement('canvas'); c.style.cssText = 'position:fixed;inset:0;z-index:95;pointer-events:none'; c.width = innerWidth; c.height = innerHeight; document.body.appendChild(c);
-    const x = c.getContext('2d'), cols = ['#19c2cf', '#34d17a', '#c084fc', '#38bdf8', '#facc15', '#ff5d73'], t0 = performance.now();
-    const ps = Array.from({length:120}, () => ({x:innerWidth / 2 + (Math.random() - .5) * 240, y:innerHeight * .32, vx:(Math.random() - .5) * 16, vy:-Math.random() * 13 - 3, s:5 + Math.random() * 5, c:cols[Math.random() * 6 | 0], r:Math.random() * 6}));
-    (function f(t){ x.clearRect(0, 0, c.width, c.height); for(const p of ps){ p.vy += .34; p.x += p.vx; p.y += p.vy; p.vx *= .99; p.r += .2; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.globalAlpha = Math.max(0, 1 - (t - t0) / 2600); x.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * .6); x.restore(); }
-      if(t - t0 < 2600) requestAnimationFrame(f); else c.remove(); })(t0); }
-  /* after each render: count the score up, and celebrate a 3-star batch once */
-  const base = afterRender;
-  afterRender = function(){ base();
-    const h = document.querySelector('.hud'); if(!h || fx !== 'on' || S.quiet) return;
-    const el = h.querySelector('.ring b'), to = +h.dataset.score, t0 = performance.now();
-    (function tick(t){ const k = Math.min(1, (t - t0) / 1000); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if(k < 1) requestAnimationFrame(tick); })(t0);
-    if(to >= 85){ const key = 'cad-conf-' + h.dataset.batch; try{ if(sessionStorage.getItem(key)) return; sessionStorage.setItem(key, '1'); }catch(e){ return; } confetti(); } };
 })();
 /* ============================================================ landing page (#home) ============================================================ */
 function ldRand(a){ return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -2410,8 +2371,7 @@ function homeHtml(){
     <div class="eyebrow">${v.done?'Finished batch':`Batch in progress · step ${b.current_phase} of 14`} · checked ${esc(fmtTime(S.res.uploaded_at||S.res.generated_at)||'')}</div>
     <h1>Batch ${esc(b.batch_id)} <span class="pill ${VERDICT_PILL[v.level]}"><i></i>${esc(v.title)}</span></h1>
     <p class="lead">${esc(v.text)}</p>
-    <p class="small muted tech" style="margin:8px 0 0">${esc(b.train?('Train '+b.train+' · '):'')}${esc(b.lot?('Lot '+b.lot+' · '):'')}${esc(S.res.filename||'')} · prediction ${esc(rel.level||'')}${rel.reason?' ('+esc(rel.reason)+')':''}</p></div>${hudHtml(b, v, tc)}<span class="shine"></span></div>
-  ${trackHtml(b, v, tc)}
+    <p class="small muted tech" style="margin:8px 0 0">${esc(b.train?('Train '+b.train+' · '):'')}${esc(b.lot?('Lot '+b.lot+' · '):'')}${esc(S.res.filename||'')} · prediction ${esc(rel.level||'')}${rel.reason?' ('+esc(rel.reason)+')':''}</p></div><span class="shine"></span></div>
   <div class="qgrid">${qCardHtml('ph', b)}${qCardHtml('sg', b)}</div>${relNote}
   <div class="grid2" style="margin-top:16px">
     <div class="panel"><h2>How the prediction changed during the batch</h2><p class="small muted">After every step the system predicts the final value again. Each dot is one step; the dashed line is the lab result.</p><div class="chart" id="homeTrend"></div></div>
