@@ -2249,6 +2249,37 @@ body:not(.quiet) .stile .tbar i{transform-origin:left center;animation:nvgrow .9
 :root[data-lite] .n-scan::after{animation:none!important;display:none}
 :root[data-lite] .n-skel i{animation:none!important}
 :root[data-lite] .ld-h .ln:nth-child(2){filter:none}
+
+/* ---------- full-width rows instead of columns of different height (Live view, Prediction details, File check) ---------- */
+.n-gauges.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:0 0 18px;flex-direction:initial}
+@media (max-width:900px){.n-gauges.kpis{grid-template-columns:1fr}}
+.n-gauges .kpi{container-type:inline-size;margin:0;padding:18px 22px 16px}
+@container (min-width:600px){
+  .kpi-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,300px);column-gap:28px;align-items:start}
+  .kpi-in > .lab{grid-column:1 / -1}
+  .kpi-in > .kgauge{grid-column:2;grid-row:2 / span 6;margin:0;max-width:none;align-self:center}
+  .kpi-in > :not(.lab):not(.kgauge){grid-column:1}
+  .kpi-in > .val{margin-top:10px}
+}
+.n-plant-grid{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(250px,1fr);gap:18px;align-items:stretch}
+.n-plant-main{min-width:0}
+.n-plant-main .legend{padding:10px 2px 0}
+.n-plant-side{display:flex;flex-direction:column;gap:10px;min-width:0}
+.n-ps-h{display:flex;align-items:center;gap:8px;font:700 11px/1.3 var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--tx-3)}
+.n-ps-h svg{width:15px;height:15px;color:var(--accent-ink)}
+.n-plant-side .vessel-detail{flex:1;margin:0;min-height:0;overflow:auto;padding:14px 16px;font-size:13px}
+@media (min-width:1101px){.n-plant-side{contain:size}}   /* the details panel is exactly as tall as the drawing next to it (long text scrolls) */
+@media (max-width:1100px){.n-plant-grid{grid-template-columns:1fr}.n-plant-side .vessel-detail{min-height:110px}}
+.n-predmid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-bottom:18px}
+.n-predmid > *{margin:0}
+.n-drv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px}
+.n-drv > div{min-width:0}
+@media (max-width:1000px){.n-drv{grid-template-columns:1fr}}
+.n-files{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
+/* light theme: the chosen chip ("Colour the tanks by", list filters) keeps its colour instead of turning white on white */
+:root[data-theme="light"] .chip.on,:root[data-theme="light"] .chip.on:hover{background:var(--grad);color:#fff;border-color:transparent}
+:root[data-theme="light"] .chip.crit.on{background:linear-gradient(135deg,#ff6b86,#e11d48)}
+:root[data-theme="light"] .chip.warn.on{background:linear-gradient(135deg,#fde047,#eab308);color:#2a1d00}
 </style>
 </head>
 <body class="simple">
@@ -2435,7 +2466,7 @@ document.addEventListener('click', e => { const t = e.target.closest('[data-ntab
 // the list of sections on the Help page scrolls to a section (no # link: the address bar holds the page)
 document.addEventListener('click', e => { const j = e.target.closest('[data-jump]'); if(!j) return; const t = document.getElementById(j.dataset.jump); if(t) t.scrollIntoView({behavior: STILL ? 'auto' : 'smooth', block: 'start'}); });
 const GUIDE = {
-  twin:['Live view of the batch','The drawing shows the factory tanks; the glowing tank is where the batch is right now. The two big numbers on the right are the final quality the system expects. Click any numbered box under the drawing to see the batch at that step.'],
+  twin:['Live view of the batch','The drawing shows the factory tanks; the glowing tank is where the batch is right now. The two gauges above it show the final pH and SG the system expects. Click any numbered box under the drawing to see the batch at that step.'],
   predict:['Quality prediction','Before the lab measures the finished paste, the system estimates its two key quality numbers: pH and SG (specific gravity). A green card means the number is inside the allowed range (or the estimate matched the lab result).'],
   anomalies:['Anomaly Detection','Quality anomaly detection checks ingredient amounts, temperatures, vacuum and the predicted pH / SG. Time anomaly detection checks how long each step took. Red is serious, yellow is worth a look.'],
   validation:['File check','Shows which of your files were read, and anything missing or wrong in the data. If a prediction looks odd, look here first.'],
@@ -2607,8 +2638,8 @@ function render(){
   afterRender();
 }
 /* ---------- post-render interactions: count-up numbers, scroll reveal, cards one after the other, animated bars ---------- */
-const ENTER_SEL = '#content > .n-ph, #content .n-kpis > .n-kpi, #content .n-res > *, #content .n-live > .n-card, #content .n-live-side > *, #content .n-grid2 > *, #content .n-srows > *, #content .sgrid > .stile, '
-  + '#content .fnds > .prow, #content .tchart > .trow, #content .n-files > .n-file, #content .n-tt > *, #content > .n-card, #content > .n-tabs, #content .n-docs > *, #content .n-welcome > *, #content .stage-strip > .ss';
+const ENTER_SEL = '#content > .n-ph, #content .n-kpis > .n-kpi, #content .n-res > *, #content .n-gauges > .kpi, #content .n-predmid > *, #content .n-grid2 > *, #content .n-srows > *, #content .sgrid > .stile, '
+  + '#content .fnds > .prow, #content .tchart > .trow, #content .n-files > .n-file, #content .n-tt > *, #content > .n-card, #content > .n-tabs, #content .n-docs > *, #content .n-welcome > *, #content .stage-strip > .ss, #content .panel, #content .stat, #content .pcard, #content .how';
 function afterRender(){
   const reduce = STILL || S.quiet || S.calm;   // a live update or a redraw of the open page comes without the entrance animations
   // count-up on big numbers
@@ -2624,7 +2655,7 @@ function afterRender(){
   if(!reduce) document.querySelectorAll('.progress .bar i, .ribbon .bar i, .proc .bar i, .n-kpi-bar i, .ldc-bar i').forEach(i => { if(i.dataset.grown) return; i.dataset.grown='1'; const w=i.style.width; i.style.transition='none'; i.style.width='0'; requestAnimationFrame(()=>requestAnimationFrame(()=>{ i.style.transition='width .7s cubic-bezier(.2,.8,.2,1)'; i.style.width=w; })); });
   // scroll reveal for panels
   const io = afterRender._io || (afterRender._io = ('IntersectionObserver' in window) ? new IntersectionObserver(es => es.forEach(x => { if(x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } }), {rootMargin:'0px 0px -8% 0px'}) : null);
-  document.querySelectorAll('#content .panel, #content .stat, #content .step, #content .pcard, #content .hero, #content .ans, #content .how').forEach((el,i) => { if(el.classList.contains('rv')) return; el.classList.add('rv'); el.style.setProperty('--d', Math.min(i,10)*35+'ms'); if(io && !reduce) io.observe(el); else el.classList.add('in'); });
+  document.querySelectorAll('#content .hero').forEach((el,i) => { if(el.classList.contains('rv')) return; el.classList.add('rv'); el.style.setProperty('--d', Math.min(i,10)*35+'ms'); if(io && !reduce) io.observe(el); else el.classList.add('in'); });
   // cards, rows and steps come in one after the other (each element once; not on a live update)
   if(!reduce) document.querySelectorAll(ENTER_SEL).forEach(el => { if(el.classList.contains('enter') || el.classList.contains('rv')) return; const p = el.parentNode; el.style.setProperty('--i', Math.min(p ? Array.prototype.indexOf.call(p.children, el) : 0, 9)); el.classList.add('enter'); });
   // chart lines draw in
@@ -3842,13 +3873,14 @@ function twinHtml(){
   const scale = S.heat==='temp'?'<span>25 °C</span><i class="scale" style="background:linear-gradient(90deg,hsl(220 78% 54%),hsl(290 78% 54%),hsl(360 78% 54%))"></i><span>70 °C</span>':S.heat==='vac'?'<span>0</span><i class="scale" style="background:linear-gradient(90deg,hsl(190 72% 70%),hsl(265 72% 38%))"></i><span>−760 mmHg</span>':'';
   const plant = card({cls:'n-plant n-scan', icon:'factory', title:'Plant view', side:chips,
     sub: S.heat&&S.heat!=='off' ? 'readings recorded at the step shown · only the gel kettle and the mixer are measured, the other tanks stay grey' : 'moving dots = material or vacuum flowing in the step shown',
-    body:`<div class="schem">${schematicSvg(b, entry)}</div>${scale?`<div class="n-heatscale">${scale}</div>`:''}<div class="vessel-detail" id="vesselDetail"></div>
-      <div class="legend"><span><b style="border-color:var(--flow)"></b>material</span><span><b style="border-color:var(--steam)"></b>steam jacket</span><span><b style="border-color:var(--chill)"></b>chilled jacket</span><span><b style="border-color:var(--vac)"></b>vacuum</span><span><b style="border-color:var(--product)"></b>finished paste</span><span class="muted">a tank fills up as its ingredients go in · click a tank to learn about its step</span></div>`});
-  const side = `<div class="n-live-side kpis">${kpiHtml('ph', entry, b)}${kpiHtml('sg', entry, b)}<section class="n-card n-trend"><div class="n-card-b"><div class="chart" id="trend"></div></div></section></div>`;
+    body:`<div class="n-plant-grid"><div class="n-plant-main"><div class="schem">${schematicSvg(b, entry)}</div>${scale?`<div class="n-heatscale">${scale}</div>`:''}
+      <div class="legend"><span><b style="border-color:var(--flow)"></b>material</span><span><b style="border-color:var(--steam)"></b>steam jacket</span><span><b style="border-color:var(--chill)"></b>chilled jacket</span><span><b style="border-color:var(--vac)"></b>vacuum</span><span><b style="border-color:var(--product)"></b>finished paste</span><span class="muted">a tank fills up as its ingredients go in · click a tank to learn about its step</span></div></div><div class="n-plant-side"><div class="n-ps-h">${ic('info')}Tank details · click a tank in the drawing</div><div class="vessel-detail" id="vesselDetail"></div></div></div>`});
+  const gauges = `<div class="n-gauges kpis">${kpiHtml('ph', entry, b)}${kpiHtml('sg', entry, b)}</div>`;
+  const trend = card({cls:'n-trend', icon:'chart-spline', title:'How the prediction changed during the batch', sub:'After every step the system predicts the final value again. Each dot is one step; the dashed line is the lab result.', body:'<div class="chart" id="trend"></div>'});
   const rail = card({cls:'n-railcard', icon:'layout-grid', title:'The 14 steps', sub:'click a box to see the batch at that step',
     side:`<div class="lgd" style="margin:0"><span><i style="background:var(--good)"></i>step is fine</span><span><i style="background:var(--crit)"></i>something to look at</span><span><i style="background:var(--accent-wash);border:2px solid var(--accent)"></i>current step</span></div>`,
     body:`<div class="rail" id="rail">${railHtml(b, view)}</div>`});
-  return `${head}${kp}<div class="n-live">${plant}${side}</div>${rail}${processTimingsHtml(b)}<div class="n-notes">${bannerHtml(false)}</div>`;
+  return `${head}${kp}${gauges}${plant}${rail}${trend}${processTimingsHtml(b)}<div class="n-notes">${bannerHtml(false)}</div>`;
 }
 function wireTwin(){
   const b=S.batch; const entry=entryOf();
@@ -3888,7 +3920,7 @@ function kpiHtml(t, entry, b){
   const calTxt = p.calibration && p.calibration.applied ? `plant calibration ${p.calibration.offset>=0?'+':''}${p.calibration.offset} (n=${p.calibration.n}; raw model ${fmt(p.raw.value,d)})` : '';
   const reso = 0.005;
   const errTxt = (act!=null && p.value!=null) ? `error ${(p.value-act)>=0?'+':''}${(p.value-act).toFixed(d)} ${Math.abs(p.value-act)<=reso?'(within measurement resolution)':(p.lo-reso<=act&&act<=p.hi+reso?'(inside 90 % interval)':'(outside 90 % interval)')}` : '';
-  return `<div class="kpi ${t}"><div class="lab"><span>Expected final ${t==='ph'?'pH':'SG'} <span class="muted">· seen at step ${entry.phase}</span></span><span class="muted">allowed ${lo}–${hi} · ideal ${nominal}</span></div>
+  return `<div class="kpi ${t}"><div class="kpi-in"><div class="lab"><span>Expected final ${t==='ph'?'pH':'SG'} <span class="muted">· seen at step ${entry.phase}</span></span><span class="muted">allowed ${lo}–${hi} · ideal ${nominal}</span></div>
     <div class="val">${p.value!=null?fmt(p.value,d):'—'}<small title="The final value should fall in this range 9 times out of 10">${p.lo!=null?`likely ${fmt(p.lo,d)} – ${fmt(p.hi,d)}`:''}</small></div>
     <div class="kgauge">${gaugeSvg({dom, spec, lo:p.lo, hi:p.hi, act, pred:p.value, d, marks:[[lo, lo], [hi, hi]], label:`Expected final ${t==='ph'?'pH':'SG'}: allowed ${lo} to ${hi}${p.value!=null?', expected '+fmt(p.value,d):''}${act!=null?', lab result '+fmt(act,d):''}`})}</div>
     ${flag}
@@ -3900,7 +3932,7 @@ function kpiHtml(t, entry, b){
     <div class="meta"><span>${physTxt}</span>${act!=null?`<span>actual <b>${fmt(act,d)}</b> ${esc(b.actual.source||'')} · ${errTxt}</span>`:'<span class="muted">actual not yet measured</span>'}</div>
     ${p.missing_inputs&&p.missing_inputs.length?`<div class="meta"><span class="muted">${p.missing_inputs.length} input${p.missing_inputs.length>1?'s':''} imputed with training medians</span></div>`:''}
     </div>
-  </div>`;
+  </div></div>`;
 }
 function renderTrend(b, view, el){
   el = el || $('#trend'); if(!el) return; const pts=b.timeline;
@@ -4225,7 +4257,7 @@ function predictHtml(){
     ${compCard('ph', 'Final pH', 9.00, 10.30, 9.65, 'pH')}
     ${compCard('sg', 'Final SG', 1.580, 1.650, 1.620, 'g/cc')}
   </div>
-  <div class="n-grid2 n-predmid">
+  <div class="n-predmid">
     <section class="n-card n-trend"><div class="n-card-b"><div class="chart" id="trend2"></div></div></section>
     <div class="panel simple-only">
       <h2>How to read these charts</h2>
@@ -4239,8 +4271,7 @@ function predictHtml(){
     <div class="panel tech">
       <h2>Why this prediction</h2>
       <p class="small muted">${esc(entry.pred_ph.drivers_note||'')} Arrows mark inputs whose direction is fixed by the recipe documents.</p>
-      <h3>pH drivers</h3>${drivers('ph')}
-      <h3 style="margin-top:10px">SG drivers</h3>${drivers('sg')}
+      <div class="n-drv"><div><h3>pH drivers</h3>${drivers('ph')}</div><div><h3>SG drivers</h3>${drivers('sg')}</div></div>
     </div>
   </div>
   ${ntabs('pred', [['acc','Accuracy','target'],['time','Steps & timing','timer'],['why','Engineering analysis','microscope'],['lab','Lab result & calibration','flask-conical']])}
@@ -5076,7 +5107,7 @@ function validationHtml(res, b){
   ${kpiRow([{icon:'file-spreadsheet', label:'Files read', value:nRead, unit:'of '+v.files.length, tone:'ok'}, {icon:'file-warning', label:'Not used', value:nIgn, unit:'files', tone:nIgn?'warn':''},
     {icon:'file-x-2', label:'Could not be read', value:nBad, unit:'files', tone:nBad?'bad':''}, {icon:'list-checks', label:'Problems in the data', value:issues.length, sub:`${nSer} serious · ${nChk} to check`, tone:nSer?'bad':nChk?'warn':'ok'}])}
   ${res&&!res.ok?`<div class="banner"><b>The upload could not be analysed.</b> ${esc(res.error||'')}</div>`:''}
-  <div class="n-grid2">${card({icon:'folder-open', title:'Files in the upload', body: files + `<div class="tech" style="margin-top:12px">${mapping}</div>`})}${card({icon:'list-checks', title:`Checks on the data${b?' of batch '+esc(b.batch_id):''}`, body: li + notes})}</div>
+  ${card({icon:'folder-open', title:'Files in the upload', body: files + `<div class="tech" style="margin-top:12px">${mapping}</div>`})}${card({icon:'list-checks', title:`Checks on the data${b?' of batch '+esc(b.batch_id):''}`, body: li + notes})}
   ${recs ? card({icon:'table-2', title:'Every record that was read', sub:'Unit, step or material, times, target and actual of each record in the files', body: recs}) : ''}`;
 }
 /* ============================================================ phases ============================================================ */
