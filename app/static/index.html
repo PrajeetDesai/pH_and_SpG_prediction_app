@@ -1780,6 +1780,116 @@ body.quiet #content .enter,body.quiet #content.pg-in{animation:none!important}
 :root[data-lite] .panel.schem::after,:root[data-lite] .progress .bar i::after,:root[data-lite] .proc .bar i::after,:root[data-lite] .aib::before{display:none}
 :root[data-lite] .ld-core .nd{filter:none}
 :root[data-lite] .ld h1 em{filter:none}
+/* ---------- Nova, second pass: status tiles in the batch header, gauges, charts and anomaly bars coloured by level (display only) ---------- */
+.bhead{display:block;padding:20px 24px 18px}
+.bhead .bh-top{display:flex;gap:18px;align-items:center;position:relative;z-index:1}
+.btiles{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.btile{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:16px;background:rgba(4,9,22,.38);border:1px solid var(--card-line);text-decoration:none;color:var(--ink);min-width:0;--tc:var(--muted);
+  transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .25s,background-color .25s,box-shadow .25s}
+.btile:hover{transform:translateY(-2px);border-color:rgba(98,150,255,.45);background:rgba(61,139,255,.09);box-shadow:0 16px 36px -24px rgba(47,107,255,.9)}
+.btile .n{font:700 30px/1 var(--display);min-width:42px;text-align:center;color:var(--tc);letter-spacing:-.03em}
+:root:not([data-theme="light"]) .btile .n{text-shadow:0 0 22px color-mix(in srgb,var(--tc) 50%,transparent)}
+.btile.bad{--tc:#ff6b86} .btile.warn{--tc:var(--warn)} .btile.ok{--tc:var(--good)}
+:root[data-theme="light"] .btile.bad{--tc:var(--crit)} :root[data-theme="light"] .btile.warn{--tc:var(--warn-text)}
+.btile .t{flex:1;min-width:0} .btile .t b{display:block;font:700 14px/1.3 var(--display);letter-spacing:-.01em}
+.btile .t span{display:block;font-size:12px;color:var(--ink-2);margin-top:2px;overflow:hidden;text-overflow:ellipsis}
+.btile .go{color:var(--muted);transition:transform .25s,color .25s} .btile:hover .go{transform:translateX(3px);color:var(--accent-ink)}
+.btile .ring{position:relative;width:46px;height:46px;flex:0 0 46px}
+.btile .ring svg{width:46px;height:46px;transform:rotate(-90deg);display:block}
+.btile .ring circle{fill:none;stroke:rgba(130,165,255,.16);stroke-width:5}
+.btile .ring circle.rg{stroke:url(#nvBar);stroke-linecap:round;stroke-dashoffset:var(--off)}
+:root:not([data-lite]) .btile .ring circle.rg{filter:drop-shadow(0 0 4px rgba(61,139,255,.7))}
+body:not(.quiet) .btile .ring circle.rg{animation:ringfill 1.2s cubic-bezier(.2,.8,.2,1) .3s backwards}
+@keyframes ringfill{from{stroke-dashoffset:132}}
+.btile .ring b{position:absolute;inset:0;display:grid;place-items:center;font:700 15px/1 var(--display);color:var(--ink)}
+.bnote{position:relative;z-index:1;margin:10px 4px 0;font-size:11.5px;color:var(--muted)}
+:root[data-theme="light"] .btile{background:rgba(255,255,255,.75)}
+:root[data-theme="light"] .btile .ring circle{stroke:#e3e9f4}
+@media (max-width:1100px){.btiles{grid-template-columns:1fr}}
+@media (max-width:860px){.bhead .bh-top{align-items:flex-start}}
+
+/* pH and SG: value boxes next to a half-circle gauge */
+.qcard .qbody{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:18px;align-items:center;margin-top:16px}
+.qcard .qbody .qv{grid-template-columns:1fr;margin-top:0;gap:12px}
+.qcard .qbody .qbox .v{font-size:40px}
+.qcard .qbody .qbox .v.none{font-size:19px;line-height:46px;letter-spacing:0}
+.qcard .qbody .qbox .k{letter-spacing:.06em}
+.qcard .qgauge{width:100%;max-width:420px;justify-self:center;min-width:0}
+@media (max-width:600px){.qcard .qbody{grid-template-columns:1fr}.qcard .qbody .qv{grid-template-columns:1fr 1fr}.qcard .qbody .qbox .v{font-size:32px}}
+.kgauge{max-width:330px;margin:8px auto 0}
+svg.gauge{width:100%;height:auto;display:block;overflow:visible}
+.gauge .gtrack{fill:none;stroke:rgba(130,165,255,.14);stroke-width:16;stroke-linecap:round}
+.gauge .gok{fill:none;stroke:color-mix(in srgb,var(--good) 82%,transparent);stroke-width:16;stroke-linecap:round}
+.gauge .glik{fill:none;stroke:var(--c-pred);stroke-opacity:.7;stroke-width:6;stroke-linecap:round}
+.gauge .gtick{stroke:var(--muted);stroke-width:1.4;opacity:.5}
+.gauge .gtk{font:600 11.5px var(--mono);fill:var(--muted)}
+.gauge .glab{stroke:var(--c-act);stroke-width:5;stroke-linecap:round}
+.gauge .gneedle{transform-box:view-box;transform-origin:160px 164px}
+.gauge .gneedle line{stroke:var(--c-pred);stroke-width:4;stroke-linecap:round}
+.gauge .gdot{fill:var(--c-pred);stroke:var(--panel);stroke-width:3}
+.gauge .ghub{fill:var(--panel-2);stroke:var(--c-pred);stroke-width:3}
+:root[data-theme="light"] .gauge .gtrack{stroke:#e3e9f4}
+:root:not([data-lite]):not([data-theme="light"]) .gauge .gok{filter:drop-shadow(0 0 7px rgba(61,220,132,.35))}
+:root:not([data-lite]):not([data-theme="light"]) .gauge .glab{filter:drop-shadow(0 0 6px var(--c-act))}
+:root:not([data-lite]):not([data-theme="light"]) .gauge .gneedle{filter:drop-shadow(0 0 6px var(--c-pred))}
+body:not(.quiet) .gauge .gok,body:not(.quiet) .gauge .glik{stroke-dasharray:1 1;animation:gdraw 1s cubic-bezier(.2,.8,.2,1) .2s backwards}
+@keyframes gdraw{from{stroke-dashoffset:1}}
+body:not(.quiet) .gauge .gneedle{animation:gsweep 1.25s cubic-bezier(.2,1.2,.35,1) .35s backwards}
+@keyframes gsweep{from{transform:rotate(var(--from))}}
+body:not(.quiet) .gauge .glabg{animation:nvfade .6s ease 1s backwards}
+
+/* the prediction charts: two side by side when there is room */
+.chart.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:6px 28px}
+.chart .tbox{min-width:0}
+.chart .tbox .title{margin:8px 0 6px;font-size:12.5px}
+svg.tsvg{width:100%;height:auto;display:block;overflow:visible}
+.tsvg .tax{font:500 11px var(--font);fill:var(--muted)}
+.tsvg .tgrid{stroke:var(--card-line);stroke-width:1;stroke-dasharray:2 5}
+.tsvg .tspec{fill:color-mix(in srgb,var(--good) 8%,transparent)}
+.tsvg .tspecl{stroke:color-mix(in srgb,var(--good) 45%,transparent);stroke-width:1;stroke-dasharray:5 5}
+.tsvg .tlab{stroke:var(--c-act);stroke-width:1.6;stroke-dasharray:6 5}
+.tsvg .tcur{stroke:var(--accent);stroke-width:1.2;opacity:.55}
+.tsvg .ttag rect{fill:var(--panel-2);stroke:var(--card-line);stroke-width:1}
+.tsvg .ttag text{font:700 11px var(--font);fill:var(--ink)}
+.tsvg .ttag.lab rect{stroke:color-mix(in srgb,var(--c-act) 50%,transparent)} .tsvg .ttag.lab text{fill:var(--c-act)}
+.tsvg.ph .ttag.end rect{stroke:color-mix(in srgb,var(--s-ph) 55%,transparent)} .tsvg.ph .ttag.end text{fill:var(--s-ph)}
+.tsvg.sg .ttag.end rect{stroke:color-mix(in srgb,var(--s-sg) 55%,transparent)} .tsvg.sg .ttag.end text{fill:var(--s-sg)}
+:root:not([data-lite]):not([data-theme="light"]) .tsvg.ph .tline{filter:drop-shadow(0 0 6px rgba(77,141,255,.65))}
+:root:not([data-lite]):not([data-theme="light"]) .tsvg.sg .tline{filter:drop-shadow(0 0 6px rgba(167,139,250,.65))}
+.tsvg .tdot{transition:r .2s}
+.tsvg .tdot.cur{stroke-width:3}
+
+/* anomaly bars coloured by the level of each row: red = anomaly, yellow = to watch, blue = normal */
+.tt-pareto-bar-group.lv-crit .tt-pareto-bar{fill:url(#nvBarCrit)}
+.tt-pareto-bar-group.lv-warn .tt-pareto-bar{fill:url(#nvBarWarn)}
+.tt-pareto-bar-group.lv-ok .tt-pareto-bar{fill:url(#nvBar)}
+.tt-pareto-bar-group .tt-pareto-bar{transition:filter .2s}
+.tt-pareto-bar-group:hover .tt-pareto-bar{filter:brightness(1.18)}
+.tt-pareto-bar-group.lv-crit .tt-pareto-val{fill:#ff8da2}
+:root[data-theme="light"] .tt-pareto-bar-group.lv-crit .tt-pareto-val{fill:var(--crit)}
+.tt-pareto-legend{flex-wrap:wrap;gap:8px 18px}
+.tt-lg{display:inline-flex;align-items:center;gap:7px}
+.tt-lg i{width:20px;height:9px;border-radius:5px;display:inline-block}
+.tt-lg i.lv-crit{background:linear-gradient(90deg,#ff8ea2,var(--crit))} .tt-lg i.lv-warn{background:linear-gradient(90deg,#fde68a,var(--warn))} .tt-lg i.lv-ok{background:var(--grad)}
+
+/* Live view: the batch bar is a glass control bar, the step slider has a glowing knob */
+.strip{background-color:var(--gbg);background-image:var(--sheen);border:1px solid var(--card-line);border-radius:22px;padding:16px 20px;margin:0 0 16px;box-shadow:var(--shadow)}
+:root:not([data-lite]) .strip{-webkit-backdrop-filter:blur(16px) saturate(1.35);backdrop-filter:blur(16px) saturate(1.35)}
+.replay input[type=range]{-webkit-appearance:none;appearance:none;height:22px;background:transparent;cursor:pointer;padding:0;border:0}
+.replay input[type=range]:focus{box-shadow:none}
+.replay input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,rgba(61,139,255,.6),rgba(20,201,192,.6))}
+.replay input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-6px;border-radius:50%;background:#fff;border:3px solid var(--accent);box-shadow:0 0 0 4px rgba(61,139,255,.22),0 0 14px rgba(61,139,255,.8)}
+
+/* sidebar: the model note as a small card; the 14 steps: how many steps have each colour */
+.side .foot .ml{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:rgba(130,165,255,.05);border:1px solid var(--card-line);color:#8798ba;line-height:1.45}
+.side .foot .ml::before{content:"AI";flex:0 0 auto;font:800 9px/16px var(--font);letter-spacing:.06em;padding:0 5px;border-radius:5px;background:var(--grad);color:#fff;margin-top:1px}
+:root[data-theme="light"] .side .foot .ml{background:#f6f9fe;color:#5d6b86}
+.lgd .lc{font:700 11.5px/18px var(--font);padding:0 7px;border-radius:999px;background:rgba(130,165,255,.13);color:var(--ink);margin-left:1px}
+:root[data-theme="light"] .lgd .lc{background:rgba(15,45,110,.07)}
+
+/* lite look: no blur behind the top bar, so it is solid (text scrolling under it must not show through) */
+:root[data-lite] .topbar{background:linear-gradient(180deg,#050a18,#060c1d)}
+:root[data-lite][data-theme="light"] .topbar{background:#ffffff}
 </style>
 </head>
 <body class="simple">
@@ -2129,11 +2239,11 @@ function render(){
 }
 /* ---------- post-render interactions: count-up numbers, scroll reveal, cards one after the other, animated bars ---------- */
 const ENTER_SEL = '#content > .guide, #content > .banner, #content > .bhead, #content > .strip, #content .qgrid > .qcard, #content .ktabs > .ktab, #content .sgrid > .stile, '
-  + '#content .fnds > .prow, #content .pstrip > a, #content .anom-grid > .anom, #content .kpis > .kpi, #content .tchart > .trow, #content .stage-strip > .ss, #content .tt-panel, #content > .tt-advisor-deck';
+  + '#content .fnds > .prow, #content .pstrip > a, #content .btiles > .btile, #content .anom-grid > .anom, #content .kpis > .kpi, #content .tchart > .trow, #content .stage-strip > .ss, #content .tt-panel, #content > .tt-advisor-deck';
 function afterRender(){
   const reduce = STILL || S.quiet || S.calm;   // a live update or a redraw of the open page comes without the entrance animations
   // count-up on big numbers
-  document.querySelectorAll('.stat .v, .kpi .val, .gz .v, .qbox .v, .ktab .n, .pstrip .n').forEach(el => {
+  document.querySelectorAll('.stat .v, .kpi .val, .gz .v, .qbox .v, .ktab .n, .pstrip .n, .btile .n').forEach(el => {
     if(el.dataset.counted || reduce) return; el.dataset.counted='1';
     const node = el.firstChild; if(!node || node.nodeType!==3) return;
     const txt = node.textContent.trim(); const m = txt.match(/^-?\d+(\.\d+)?$/); if(!m) return;
@@ -2225,6 +2335,24 @@ function isPhaseCorrect(e, b, p) {
    Display only — every number is read from the stored result, nothing is recalculated here. */
 const Q_TOL = {ph:0.15, sg:0.02};   // "close match" limits, the same ones the prediction-details page uses
 const Q_TITLE = {ph:['pH','how acidic or alkaline the paste is'], sg:['Specific gravity (SG)','how heavy the paste is for its size · also called density']};
+/* a half-circle gauge: the allowed range in green, the likely range in violet just outside it, the prediction as a needle with a dot,
+   the lab result as a cyan mark across the arc. Display only: it places the stored numbers on a scale, nothing is calculated. */
+function gaugeSvg(o){
+  const cx = 160, cy = 164, R = 128, dom = o.dom;
+  const ang = v => 180 - Math.max(0, Math.min(1, (v - dom[0]) / (dom[1] - dom[0]))) * 180;
+  const pt = (a, r) => [cx + r * Math.cos(a * Math.PI / 180), cy - r * Math.sin(a * Math.PI / 180)];
+  const P = ([x, y]) => x.toFixed(1) + ' ' + y.toFixed(1);
+  const arc = (a1, a2, r) => `M${P(pt(a1, r))} A${r} ${r} 0 0 1 ${P(pt(a2, r))}`;
+  const seg = (a, r1, r2, cls) => { const [x1, y1] = pt(a, r1), [x2, y2] = pt(a, r2); return `<line class="${cls}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`; };
+  let g = `<path class="gtrack" d="${arc(180, 0, R)}"/><path class="gok" pathLength="1" d="${arc(ang(o.spec[0]), ang(o.spec[1]), R)}"/>`;
+  if(o.lo != null && o.hi != null) g += `<path class="glik" pathLength="1" d="${arc(ang(o.lo), Math.min(ang(o.lo) - .8, ang(o.hi)), R + 17)}"/>`;
+  for(let k = 0; k <= 20; k++) g += seg(180 - k * 9, R - 15, R - (k % 5 ? 19 : 24), 'gtick');
+  for(const [v, t] of o.marks){ const [x, y] = pt(ang(v), R - 42); g += `<text class="gtk" x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="middle">${t}</text>`; }
+  if(o.act != null) g += `<g class="glabg">${seg(ang(o.act), R - 12, R + 12, 'glab')}<title>Lab result ${fmt(o.act, o.d)}</title></g>`;
+  if(o.pred != null){ const a = ang(o.pred), [x, y] = pt(a, R - 26), [dx, dy] = pt(a, R);
+    g += `<g class="gneedle" style="--from:${(a - 180).toFixed(1)}deg"><line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/><circle class="gdot" cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="7.5"/><title>Prediction ${fmt(o.pred, o.d)}</title></g><circle class="ghub" cx="${cx}" cy="${cy}" r="9"/>`; }
+  return `<svg class="gauge" viewBox="0 0 320 184" role="img" aria-label="${esc(o.label)}">${g}</svg>`;
+}
 function qCardHtml(t, b){
   const p=(b.prediction&&b.prediction[t])||{}; const act=b.actual?b.actual[t]:null; const pred=p.value; const spec=specOf(t); const d=t==='ph'?2:3;
   const dom = t==='ph' ? [8.6,10.7] : [1.56,1.67]; const X = v => Math.max(1.5,Math.min(98.5,(v-dom[0])/(dom[1]-dom[0])*100));
@@ -2238,13 +2366,8 @@ function qCardHtml(t, b){
     return `<div class="qbox ${cls}"><span class="k">${label}</span>${val!=null?`<span class="v ${out?'out':''}">${fmt(val,d)}</span>`:`<span class="v none">${cls==='act'?'Not measured yet':'No prediction'}</span>`}<span class="s ${out?'out':''}">${out?'outside the allowed range':sub}</span></div>`; };
   return `<div class="qcard" data-q="${t}" style="--c:${t==='ph'?'var(--s-ph)':'var(--s-sg)'}">
     <div class="qh"><div><h2>${Q_TITLE[t][0]}</h2><span class="qs">${Q_TITLE[t][1]}</span></div>${ok==null?'<span class="badge na">No value yet</span>':ok?'<span class="badge ok">✓ Inside the allowed range</span>':'<span class="badge bad">✕ Outside the allowed range</span>'}</div>
-    <div class="qv">${box('act','Actual · lab result',act,'measured by the lab')}${box('pred','Predicted by the system',pred,p.lo!=null?`likely between ${fmt(p.lo,d)} and ${fmt(p.hi,d)}`:(pred!=null?'estimated from the batch records':'&nbsp;'))}</div>
-    <div class="qbar" role="img" aria-label="${Q_TITLE[t][0]}: allowed range ${spec[0]} to ${spec[1]}${act!=null?', lab result '+fmt(act,d):''}${pred!=null?', prediction '+fmt(pred,d):''}">
-      <div class="trk"></div><div class="okz" style="left:${X(spec[0])}%;width:${X(spec[1])-X(spec[0])}%"></div>
-      ${p.lo!=null?`<div class="lik" style="left:${X(p.lo)}%;width:${Math.max(1,X(p.hi)-X(p.lo))}%"></div>`:''}
-      ${pred!=null?`<div class="pm" style="left:${X(pred)}%" title="Prediction ${fmt(pred,d)}"></div>`:''}
-      ${act!=null?`<div class="am" style="left:${X(act)}%" title="Lab result ${fmt(act,d)}"></div>`:''}
-      <span class="tk" style="left:${X(spec[0])}%">${spec[0].toFixed(2)}</span><span class="tk" style="left:${X(spec[1])}%">${spec[1].toFixed(2)}</span></div>
+    <div class="qbody"><div class="qv">${box('act','Actual · lab result',act,'measured by the lab')}${box('pred','Predicted by the system',pred,p.lo!=null?`likely between ${fmt(p.lo,d)} and ${fmt(p.hi,d)}`:(pred!=null?'estimated from the batch records':'&nbsp;'))}</div>
+    <div class="qgauge">${gaugeSvg({dom, spec, lo:p.lo, hi:p.hi, act, pred, d, marks:[[spec[0], spec[0].toFixed(2)], [spec[1], spec[1].toFixed(2)]], label:`${Q_TITLE[t][0]}: allowed range ${spec[0]} to ${spec[1]}${act!=null?', lab result '+fmt(act,d):''}${pred!=null?', prediction '+fmt(pred,d):''}`})}</div></div>
     <div class="qleg"><span><i class="l-ok"></i>allowed range ${spec[0].toFixed(2)} to ${spec[1].toFixed(2)}</span><span><i class="l-a"></i>lab result</span><span><i class="l-p"></i>prediction</span>${p.lo!=null?'<span><i class="l-l"></i>likely range</span>':''}</div>
     <p class="qd">${note}</p></div>`;
 }
@@ -2258,7 +2381,7 @@ function qCardHtml(t, b){
     + `<svg class="bg-flow" viewBox="0 0 2880 320" preserveAspectRatio="none"><defs><linearGradient id="nvFlow" x1="0" x2="1"><stop offset="0" ${st('--accent')}/><stop offset=".25" ${st('--accent-2')}/><stop offset=".5" ${st('--accent')}/><stop offset=".75" ${st('--accent-2')}/><stop offset="1" ${st('--accent')}/></linearGradient></defs>`
     + [[118, 70], [168, 96], [214, 60], [262, 84]].map(([y, a], i) => `<path class="f${i}" d="${wave(y, a)}"/>`).join('') + '</svg>'
     // colour fills the charts use: bars in electric blue to teal
-    + `<svg class="bg-defs" width="0" height="0" focusable="false"><defs><linearGradient id="nvBar" x1="0" x2="1"><stop offset="0" ${st('--btn-a')}/><stop offset="1" ${st('--btn-b')}/></linearGradient><linearGradient id="nvBarHi" x1="0" x2="1"><stop offset="0" ${st('--accent-ink')}/><stop offset="1" ${st('--accent-2')}/></linearGradient></defs></svg>`;
+    + `<svg class="bg-defs" width="0" height="0" focusable="false"><defs><linearGradient id="nvBar" x1="0" x2="1"><stop offset="0" ${st('--btn-a')}/><stop offset="1" ${st('--btn-b')}/></linearGradient><linearGradient id="nvBarHi" x1="0" x2="1"><stop offset="0" ${st('--accent-ink')}/><stop offset="1" ${st('--accent-2')}/></linearGradient><linearGradient id="nvBarCrit" x1="0" x2="1"><stop offset="0" style="stop-color:#ff8ea2"/><stop offset="1" ${st('--crit')}/></linearGradient><linearGradient id="nvBarWarn" x1="0" x2="1"><stop offset="0" style="stop-color:#fde68a"/><stop offset="1" ${st('--warn')}/></linearGradient></defs></svg>`;
   document.body.prepend(bgw); root.setAttribute('data-bg', 'waves'); root.setAttribute('data-fx', fx);
 })();
 /* ============================================================ landing page (#home) ============================================================ */
@@ -2900,25 +3023,25 @@ function homeHtml(){
   <div class="sec-h"><h2>How it works</h2></div>${how}`;
   }
   const kc = kindCounts(b.anomalies || []);
-  const strip = (k, title, c, none) => `<a class="${c.crit?'bad':c.warn?'warn':'ok'}" href="#anomalies/${k}" data-kind="${k}"><span class="n">${c.n}</span><span class="t"><b>${title}</b><span>${c.n ? [c.crit?`${c.crit} serious`:'', c.warn?`${c.warn} to check`:'', c.info?plural(c.info,'note'):''].filter(Boolean).join(' · ') : none}</span></span><span class="go">→</span></a>`;
+  const strip = (k, title, c, none) => `<a class="btile ${c.crit?'bad':c.warn?'warn':'ok'}" href="#anomalies/${k}" data-kind="${k}"><span class="n">${c.n}</span><span class="t"><b>${title}</b><span>${c.n ? [c.crit?`${c.crit} serious`:'', c.warn?`${c.warn} to check`:'', c.info?plural(c.info,'note'):''].filter(Boolean).join(' · ') : none}</span></span><span class="go">→</span></a>`;
   const tc = ttCounts(b);
-  const stripT = (k, title, c) => `<a class="${ttLevelOf(c)==='na'?'':ttLevelOf(c)}" href="#anomalies/${k}" data-kind="${k}"><span class="n">${c.has?c.n:'–'}</span><span class="t"><b>${title}</b><span>${ttCountText(c,k)}</span></span><span class="go">→</span></a>`;
+  const stripT = (k, title, c) => `<a class="btile ${ttLevelOf(c)==='na'?'':ttLevelOf(c)}" href="#anomalies/${k}" data-kind="${k}" title="Compared with the plant’s ideal batch · score 100 or more counts as an anomaly"><span class="n">${c.has?c.n:'–'}</span><span class="t"><b>${title}</b><span>${ttCountText(c,k)}</span></span><span class="go">→</span></a>`;
   const rel = b.reliability || {}; const hasLab = b.actual && (b.actual.ph!=null || b.actual.sg!=null);
   const relNote = rel.level && rel.level!=='ok' ? `<p class="small muted" style="margin:10px 4px 0">Confidence in the prediction: <b style="color:var(--ink-2)">${esc((REL_LABEL[rel.level]||rel.level).replace(' confidence','').toLowerCase())}</b>${rel.reason?` — ${esc(rel.reason.replace('model inputs missing (imputed with training medians)','readings were missing in the files, so typical values were used instead'))}`:''}.</p>` : '';
+  // the steps tile: a ring that fills with the planned work done (the same progress the Live view shows)
+  const pc = Math.max(0, Math.min(100, +b.progress_pct || 0)), RING = 2 * Math.PI * 21;
+  const stepsTile = `<a class="btile steps" href="#phases" title="Open the 14 production steps"><span class="ring"><svg viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="21"/><circle class="rg" cx="25" cy="25" r="21" style="stroke-dasharray:${RING.toFixed(1)};--off:${(RING * (1 - pc / 100)).toFixed(1)}"/></svg><b>${b.current_phase}</b></span>`
+    + `<span class="t"><b>Production steps</b><span>${v.done ? 'all 14 steps are done' : `step ${b.current_phase} of 14 · still running`}</span></span><span class="go">→</span></a>`;
   return `${fileWarning}
-  <div class="bhead ${v.level}"><div class="ico">${ORB_ICON[v.level]}</div><div style="min-width:0">
+  <div class="bhead ${v.level}"><div class="bh-top"><div class="ico">${ORB_ICON[v.level]}</div><div style="min-width:0">
     <div class="eyebrow">${v.done?'Finished batch':`Batch in progress · step ${b.current_phase} of 14`} · checked ${esc(fmtTime(S.res.uploaded_at||S.res.generated_at)||'')}</div>
     <h1>Batch ${esc(b.batch_id)} <span class="pill ${VERDICT_PILL[v.level]}"><i></i>${esc(v.title)}</span></h1>
     <p class="lead">${esc(v.text)}</p>
-    <p class="small muted tech" style="margin:8px 0 0">${esc(b.train?('Train '+b.train+' · '):'')}${esc(b.lot?('Lot '+b.lot+' · '):'')}${esc(S.res.filename||'')} · prediction ${esc(rel.level||'')}${rel.reason?' ('+esc(rel.reason)+')':''}</p></div><span class="shine"></span></div>
+    <p class="small muted tech" style="margin:8px 0 0">${esc(b.train?('Train '+b.train+' · '):'')}${esc(b.lot?('Lot '+b.lot+' · '):'')}${esc(S.res.filename||'')} · prediction ${esc(rel.level||'')}${rel.reason?' ('+esc(rel.reason)+')':''}</p></div></div>
+    <div class="btiles">${stepsTile}${tc ? stripT('quality','Quality anomalies',tc.quality)+stripT('time','Time anomalies',tc.time) : strip('quality','Quality Detection',kc.quality,'nothing found')+strip('time','Time Detection',kc.time,'every step ran in its normal time')}</div>
+    ${tc?'<p class="bnote">Compared with the plant’s ideal batch · score 100 or more counts as an anomaly.</p>':''}<span class="shine"></span></div>
   <div class="qgrid">${qCardHtml('ph', b)}${qCardHtml('sg', b)}</div>${relNote}
-  <div class="grid2" style="margin-top:16px">
-    <div class="panel"><h2>How the prediction changed during the batch</h2><p class="small muted">After every step the system predicts the final value again. Each dot is one step; the dashed line is the lab result.</p><div class="chart" id="homeTrend"></div></div>
-    <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
-      <div class="panel"><h2>${tc?'Anomaly Detection':'Anomaly Detection'}</h2><div class="pstrip">${tc ? stripT('quality','Quality anomalies',tc.quality)+stripT('time','Time anomalies',tc.time) : strip('quality','Quality Detection',kc.quality,'nothing found')+strip('time','Time Detection',kc.time,'every step ran in its normal time')}</div>${tc?'<p class="small muted" style="margin:10px 2px 0">Compared with the plant’s ideal batch · score 100 or more counts as an anomaly.</p>':''}</div>
-
-    </div>
-  </div>
+  <div class="panel tpanel" style="margin-top:16px"><h2>How the prediction changed during the batch</h2><p class="small muted">After every step the system predicts the final value again. Each dot is one step; the dashed line is the lab result.</p><div class="chart" id="homeTrend"></div></div>
   <div style="margin-top:16px">${bannerHtml()}</div>`;
 }
 function wireHome(){
@@ -2929,7 +3052,7 @@ function wireHome(){
       c.onmousemove=ev=>{ const e=b.timeline.find(x=>x.phase==c.dataset.k); if(!e) return; const p=e['pred_'+c.dataset.t]; const d=c.dataset.t==='ph'?2:3;
         tip(ev,`<b>After step ${e.phase}</b> · ${esc(e.short||'')}<br>predicted final ${c.dataset.t==='ph'?'pH':'SG'} <b>${fmt(p.value,d)}</b>${p.lo!=null?`<br><span style="opacity:.8">likely ${fmt(p.lo,d)} to ${fmt(p.hi,d)}</span>`:''}`); }; }); }
   const f=$('#actualForm'); if(f) f.onsubmit=submitActual;
-  document.querySelectorAll('.pstrip a[data-kind]').forEach(a=>a.onclick=()=>{ S.filt.cat=a.dataset.kind; });
+  document.querySelectorAll('.pstrip a[data-kind], .btile[data-kind]').forEach(a=>a.onclick=()=>{ S.filt.cat=a.dataset.kind; });
 }
 function heroTrainSvg(){
   return `<svg viewBox="0 0 440 290" role="img" aria-label="Process train">
@@ -3380,15 +3503,11 @@ function kpiHtml(t, entry, b){
   const calTxt = p.calibration && p.calibration.applied ? `plant calibration ${p.calibration.offset>=0?'+':''}${p.calibration.offset} (n=${p.calibration.n}; raw model ${fmt(p.raw.value,d)})` : '';
   const reso = 0.005;
   const errTxt = (act!=null && p.value!=null) ? `error ${(p.value-act)>=0?'+':''}${(p.value-act).toFixed(d)} ${Math.abs(p.value-act)<=reso?'(within measurement resolution)':(p.lo-reso<=act&&act<=p.hi+reso?'(inside 90 % interval)':'(outside 90 % interval)')}` : '';
-  return `<div class="kpi ${t}"><div class="lab"><span>Expected final ${t==='ph'?'pH':'SG'} <span class="muted">· seen at step ${entry.phase}</span></span><span class="muted">allowed ${lo}–${hi}</span></div>
+  return `<div class="kpi ${t}"><div class="lab"><span>Expected final ${t==='ph'?'pH':'SG'} <span class="muted">· seen at step ${entry.phase}</span></span><span class="muted">allowed ${lo}–${hi} · ideal ${nominal}</span></div>
     <div class="val">${p.value!=null?fmt(p.value,d):'—'}<small title="The final value should fall in this range 9 times out of 10">${p.lo!=null?`likely ${fmt(p.lo,d)} – ${fmt(p.hi,d)}`:''}</small></div>
-    <div class="spec"><div class="track"></div><div class="ok" style="left:${X(lo)}%;width:${X(hi)-X(lo)}%"></div>
-      ${p.lo!=null?`<div class="iv" style="left:${X(p.lo)}%;width:${Math.max(1,X(p.hi)-X(p.lo))}%"></div>`:''}
-      ${p.value!=null?`<div class="pt" style="left:${X(p.value)}%" title="predicted"></div>`:''}
-      ${act!=null?`<div class="act" style="left:${X(act)}%"></div>`:''}
-      <span class="tick" style="left:${X(lo)}%">${lo}</span><span class="tick" style="left:${X(nominal)}%">${nominal}</span><span class="tick" style="left:${X(hi)}%">${hi}</span></div>
+    <div class="kgauge">${gaugeSvg({dom, spec, lo:p.lo, hi:p.hi, act, pred:p.value, d, marks:[[lo, lo], [hi, hi]], label:`Expected final ${t==='ph'?'pH':'SG'}: allowed ${lo} to ${hi}${p.value!=null?', expected '+fmt(p.value,d):''}${act!=null?', lab result '+fmt(act,d):''}`})}</div>
     ${flag}
-    <div class="meta simple-only">${act!=null?`<span>Lab result: <b>${fmt(act,d)}</b> (black line)${p.value!=null?` · the estimate is ${Math.abs(p.value-act)<=(t==='ph'?0.05:0.005)?'spot on':((p.value-act)>0?fmt(p.value-act,d)+' higher':fmt(act-p.value,d)+' lower')}`:''}</span>`:'<span class="muted">The lab has not measured this batch yet.</span>'}</div>
+    <div class="meta simple-only">${act!=null?`<span>Lab result: <b>${fmt(act,d)}</b> (cyan mark)${p.value!=null?` · the estimate is ${Math.abs(p.value-act)<=(t==='ph'?0.05:0.005)?'spot on':((p.value-act)>0?fmt(p.value-act,d)+' higher':fmt(act-p.value,d)+' lower')}`:''}</span>`:'<span class="muted">The lab has not measured this batch yet.</span>'}</div>
     <div class="tech">
     <div class="meta"><span>${modelTxt}</span></div>
     ${calTxt?`<div class="meta"><span>${calTxt}</span></div>`:''}
@@ -3401,24 +3520,32 @@ function kpiHtml(t, entry, b){
 function renderTrend(b, view, el){
   el = el || $('#trend'); if(!el) return; const pts=b.timeline;
   const mk=(t,spec,title,d) => {
-    const W=360,H=118,m={l:38,r:40,t:8,b:20}; const xs=k=>m.l+(k-1)/13*(W-m.l-m.r);
+    const W=520,H=196,m={l:46,r:60,t:14,b:30}; const xs=k=>m.l+(k-1)/13*(W-m.l-m.r);
     const vals=pts.flatMap(e=>[e['pred_'+t].value,e['pred_'+t].lo,e['pred_'+t].hi]).filter(v=>v!=null);
     const act=b.actual&&b.actual[t]; if(act!=null) vals.push(act);
     let lo=Math.min(...vals,spec[0]), hi=Math.max(...vals,spec[1]); const pad=(hi-lo)*0.08||0.01; lo-=pad; hi+=pad;
     const ys=v=>m.t+(hi-v)/(hi-lo)*(H-m.t-m.b);
-    const color = t==='ph'?'var(--s-ph)':'var(--s-sg)', wash = t==='ph'?'var(--s-ph-wash)':'var(--s-sg-wash)';
+    const color = t==='ph'?'var(--s-ph)':'var(--s-sg)', gid = 'tg-'+t+'-'+(el.id||'chart');
     const have=pts.filter(e=>e['pred_'+t].value!=null); const band=have.filter(e=>e['pred_'+t].lo!=null);
-    const area = band.length? `<path d="${band.map((e,i)=>(i?'L':'M')+xs(e.phase)+','+ys(e['pred_'+t].hi)).join(' ')} ${band.slice().reverse().map(e=>'L'+xs(e.phase)+','+ys(e['pred_'+t].lo)).join(' ')} Z" fill="${wash}"/>`:'';
-    const line = `<path class="draw" d="${have.map((e,i)=>(i?'L':'M')+xs(e.phase)+','+ys(e['pred_'+t].value)).join(' ')}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
-    const dots = have.map(e=>`<circle cx="${xs(e.phase)}" cy="${ys(e['pred_'+t].value)}" r="${e.phase===view?5:3.5}" fill="${color}" stroke="var(--panel)" stroke-width="2" data-k="${e.phase}" data-t="${t}" style="cursor:pointer"/>`).join('');
-    const ticks=[lo+pad,(lo+hi)/2,hi-pad].map(v=>`<text x="${m.l-6}" y="${ys(v)+4}" text-anchor="end" font-size="10" fill="var(--muted)">${v.toFixed(d)}</text>`).join('');
-    const specBand = `<rect x="${m.l}" y="${ys(spec[1])}" width="${W-m.l-m.r}" height="${ys(spec[0])-ys(spec[1])}" fill="rgba(12,163,12,.08)"/><line x1="${m.l}" x2="${W-m.r}" y1="${ys(spec[0])}" y2="${ys(spec[0])}" stroke="var(--line-2)"/><line x1="${m.l}" x2="${W-m.r}" y1="${ys(spec[1])}" y2="${ys(spec[1])}" stroke="var(--line-2)"/>`;
-    const actLine = act!=null? `<line x1="${m.l}" x2="${W-m.r}" y1="${ys(act)}" y2="${ys(act)}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 3"/><text x="${m.l+4}" y="${ys(act)+11}" font-size="10" fill="var(--ink-2)">lab result ${fmt(act,d)}</text>`:'';
-    const cur =`<line x1="${xs(view)}" x2="${xs(view)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--accent)" stroke-width="1"/>`;
-    const xt = [4,7,10,14].map(k=>`<text x="${xs(k)}" y="${H-5}" text-anchor="middle" font-size="10" fill="var(--muted)">${k}</text>`).join('');
-    const last=have[have.length-1]; const endLabel = last? `<text x="${xs(last.phase)+7}" y="${ys(last['pred_'+t].value)+4}" font-size="11" fill="var(--ink-2)">${fmt(last['pred_'+t].value,d)}</text>`:'';
-    return `<div class="title">${title} <span class="muted">— how the estimate changed step by step · green = allowed range · shaded = likely range</span></div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${title} estimate by step">${specBand}${area}${cur}${actLine}${line}${dots}${endLabel}${ticks}${xt}<text x="${m.l}" y="${H-5}" font-size="10" fill="var(--muted)">step →</text></svg>`;
+    const area = band.length? `<path class="tband" d="${band.map((e,i)=>(i?'L':'M')+xs(e.phase)+','+ys(e['pred_'+t].hi)).join(' ')} ${band.slice().reverse().map(e=>'L'+xs(e.phase)+','+ys(e['pred_'+t].lo)).join(' ')} Z" fill="url(#${gid})"/>`:'';
+    const line = `<path class="draw tline" d="${have.map((e,i)=>(i?'L':'M')+xs(e.phase)+','+ys(e['pred_'+t].value)).join(' ')}" fill="none" stroke="${color}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>`;
+    const dots = have.map(e=>`<circle class="tdot${e.phase===view?' cur':''}" cx="${xs(e.phase)}" cy="${ys(e['pred_'+t].value)}" r="${e.phase===view?5.5:3.8}" fill="${e.phase===view?color:'var(--panel)'}" stroke="${color}" stroke-width="2.2" data-k="${e.phase}" data-t="${t}" style="cursor:pointer"/>`).join('');
+    const yv=[lo+pad,(lo+hi)/2,hi-pad];
+    const grid=yv.map(v=>`<line class="tgrid" x1="${m.l}" x2="${W-m.r}" y1="${ys(v)}" y2="${ys(v)}"/>`).join('');
+    const ticks=yv.map(v=>`<text class="tax" x="${m.l-8}" y="${ys(v)+4}" text-anchor="end">${v.toFixed(d)}</text>`).join('');
+    const specBand = `<rect class="tspec" x="${m.l}" y="${ys(spec[1])}" width="${W-m.l-m.r}" height="${ys(spec[0])-ys(spec[1])}"/><line class="tspecl" x1="${m.l}" x2="${W-m.r}" y1="${ys(spec[0])}" y2="${ys(spec[0])}"/><line class="tspecl" x1="${m.l}" x2="${W-m.r}" y1="${ys(spec[1])}" y2="${ys(spec[1])}"/>`;
+    const tag = (x, y, txt, cls, end) => { const w = txt.length*6.4+16, x0 = end ? x-w : x; return `<g class="ttag ${cls}"><rect x="${x0.toFixed(1)}" y="${(y-10).toFixed(1)}" width="${w.toFixed(1)}" height="20" rx="10"/><text x="${(x0+w/2).toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="middle">${txt}</text></g>`; };
+    const last=have[have.length-1];
+    let actLine = '';
+    if(act!=null){ const ay=ys(act), above = !last || ys(last['pred_'+t].value) > ay;   // the lab tag goes on the side away from the end of the prediction line
+      const ty = above ? (ay-16 < m.t+10 ? ay+16 : ay-16) : (ay+16 > H-m.b-10 ? ay-16 : ay+16);
+      actLine = `<line class="tlab" x1="${m.l}" x2="${W-m.r}" y1="${ay}" y2="${ay}"/>${tag(W-m.r-8, ty, 'lab result '+fmt(act,d), 'lab', true)}`; }
+    const cur =`<line class="tcur" x1="${xs(view)}" x2="${xs(view)}" y1="${m.t}" y2="${H-m.b}"/>`;
+    const xt = [4,7,10,14].map(k=>`<text class="tax" x="${xs(k)}" y="${H-9}" text-anchor="middle">${k}</text>`).join('');
+    const endLabel = last? tag(xs(last.phase)+10, ys(last['pred_'+t].value), fmt(last['pred_'+t].value,d), 'end', false):'';
+    return `<div class="tbox"><div class="title">${title} <span class="muted">— how the estimate changed step by step · green = allowed range · shaded = likely range</span></div><svg class="tsvg ${t}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${title} estimate by step"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:${color};stop-opacity:.36"/><stop offset="1" style="stop-color:${color};stop-opacity:.07"/></linearGradient></defs>${grid}${specBand}${area}${cur}${actLine}${line}${dots}${endLabel}${ticks}${xt}<text class="tax" x="${m.l}" y="${H-9}">step →</text></svg></div>`;
   };
+  el.classList.add('duo');
   el.innerHTML = mk('ph',PH_SPEC,'Predicted final pH',2) + mk('sg',SG_SPEC,'Predicted final SG',3);
   el.querySelectorAll('circle').forEach(c=>{ c.onmousemove=ev=>{ const e=pts.find(x=>x.phase==c.dataset.k); const p=e['pred_'+c.dataset.t]; const d=c.dataset.t==='ph'?2:3; tip(ev,`phase ${e.phase} — ${esc(e.short)}<br>${c.dataset.t==='ph'?'pH':'SG'} ${fmt(p.value,d)} (90 % ${fmt(p.lo,d)}–${fmt(p.hi,d)})<br>${p.model||''} · ${e.compute_ms||''} ms`); }; c.onmouseleave=hideTip; c.onclick=()=>{S.phaseView=+c.dataset.k; render();}; });
 }
@@ -3886,9 +4013,9 @@ function ttParetoSvgHtml(b, kind, rows){
     const fullTip = `${parts.join(' / ')}${prop}\nDifference from Ideal: ${v.toFixed(1)}${isTime ? ' min' : ''}`;
 
     barsHtml += `
-      <g class="tt-pareto-bar-group" data-idx="${i}" style="--i:${i}">
+      <g class="tt-pareto-bar-group lv-${Math.round(r.score||0)>=100?'crit':Math.round(r.score||0)>=50?'warn':'ok'}" data-idx="${i}" style="--i:${i}">
         <text class="tt-pareto-ylabel" x="${x0 - 14}" y="${y + 22}" text-anchor="end" font-size="12" font-weight="500" fill="var(--ink-2)">${esc(label)}</text>
-        <rect class="tt-pareto-bar" x="${x0}" y="${y}" width="${barW}" height="${barH}" rx="2" fill="var(--accent)">
+        <rect class="tt-pareto-bar" x="${x0}" y="${y}" width="${barW}" height="${barH}" rx="7" fill="var(--accent)">
           <title>${esc(fullTip)}</title>
         </rect>
         <text class="tt-pareto-val" x="${x0 + barW + 8}" y="${y + 22}" font-size="12" font-family="var(--mono)" font-weight="600" fill="var(--ink)">${isTime ? v.toFixed(1) + ' min' : Math.round(v)}</text>
@@ -3911,8 +4038,7 @@ function ttParetoSvgHtml(b, kind, rows){
       </svg>
     </div>
     <div class="tt-pareto-legend">
-      <span class="tt-dot-blue"></span>
-      <span>Difference from Ideal</span>
+      <span>Difference from Ideal:</span><span class="tt-lg"><i class="lv-crit"></i>anomaly · score 100 or more</span><span class="tt-lg"><i class="lv-warn"></i>to watch · 50 to 99</span><span class="tt-lg"><i class="lv-ok"></i>normal</span>
     </div>
   `;
 }
@@ -4704,13 +4830,14 @@ function phasesHtml(){
   const kb=S.kb; if(!kb || !kb.explanations) return '<div class="panel empty nv-load">Loading…</div>';
   const b=S.batch;
   const cut = s => { s=String(s||''); return s.length>150 ? s.slice(0,147).replace(/\s+\S*$/,'')+'…' : s; };
-  const tiles = kb.explanations.map(e => { const s=stepState(b, e.n);
+  const cnt = {ok:0, warn:0, bad:0, pending:0};   // how many steps have each colour (counted from the tiles below)
+  const tiles = kb.explanations.map(e => { const s=stepState(b, e.n); const k = s.cls==='run' ? 'ok' : s.cls; if(k in cnt) cnt[k]++;
     return `<button class="stile ${s.cls}" data-step="${e.n}" aria-expanded="false" aria-label="Step ${e.n}: ${esc(e.short)}${s.word?' — '+esc(s.word):''}">
       <span class="top"><span class="sn">${e.n}</span>${illus(e.n,60,false)}</span>
       <b>${esc(e.short)}</b>${s.word?`<span class="st"><i></i>${esc(s.word)}</span>`:''}<span class="sd">${esc(s.dur || (e.dur_target+' min planned'))}</span>
       <span class="more">${esc(cut(e.what))}<em>Click to open the details</em></span></button>`; }).join('');
   return `<div class="sgrid" id="sgrid">${tiles}</div>
-  <div class="lgd" style="margin-top:14px">${b?`<span><i style="background:var(--good)"></i>fine</span><span><i style="background:var(--warn)"></i>something to ${ttOf(b)?'watch':'check'}</span><span><i style="background:var(--crit)"></i>${ttOf(b)?'anomaly':'serious problem'}</span><span><i style="background:var(--line-2)"></i>not reached yet</span>`:''}<span class="muted">Point at a step to zoom in · click it to open the details${b?` · the colours are for batch ${esc(b.batch_id)}`:''}</span></div>`;
+  <div class="lgd" style="margin-top:14px">${b?`<span><i style="background:var(--good)"></i>fine <b class="lc">${cnt.ok}</b></span><span><i style="background:var(--warn)"></i>something to ${ttOf(b)?'watch':'check'} <b class="lc">${cnt.warn}</b></span><span><i style="background:var(--crit)"></i>${ttOf(b)?'anomaly':'serious problem'} <b class="lc">${cnt.bad}</b></span><span><i style="background:var(--line-2)"></i>not reached yet <b class="lc">${cnt.pending}</b></span>`:''}<span class="muted">Point at a step to zoom in · click it to open the details${b?` · the colours are for batch ${esc(b.batch_id)}`:''}</span></div>`;
 }
 function stepDetailHtml(n){
   const kb=S.kb; const ex=kb.explanations.find(e=>e.n===n); const p=kb.phases.find(x=>x.n===n); const b=S.batch;
