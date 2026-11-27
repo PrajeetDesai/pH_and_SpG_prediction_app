@@ -258,6 +258,8 @@ cdc_twin/            python package
   synth.py           synthetic demonstration generator (clearly labelled)
 app/server.py        Flask API (job-based analysis with progress polling, history, calibration) + dashboard
 app/static/index.html  the dashboard: routed single-page app, vanilla JS, inline SVG, no CDN dependency
+app/static/fonts       Inter, Space Grotesk and JetBrains Mono, served locally (SIL Open Font Licence, licence files next to them)
+app/static/vendor      licence of the Lucide icons (ISC) whose drawings are copied into index.html
 run.bat · run.sh · START_HERE.md   one-click start
 scripts/             build_reference.py · generate_demo_data.py · train.py · predict_zip.py · write_model_card.py · screenshot_dashboard.py
 data/raw             the four source workbooks;  data/reference  real batches & capability bands extracted to csv

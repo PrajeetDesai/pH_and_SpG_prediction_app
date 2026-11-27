@@ -6,8 +6,6 @@
 <title>Colgate Anomaly Detection</title>
 <meta name="description" content="Colgate Anomaly Detection — checks a toothpaste batch step by step, predicts its final pH and SG and explains every problem in plain words.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233d7bff'/%3E%3Cstop offset='1' stop-color='%2314c9c0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='48' height='48' rx='14' fill='url(%23g)'/%3E%3Cpath d='M7 27h8.5l4-11 5.5 18 4-11.5h3.5' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='38.5' cy='22.5' r='3.3' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <script>try{var t=localStorage.getItem('cad-theme3');if(t!=='light'&&t!=='dark')t='dark';document.documentElement.setAttribute('data-theme',t);document.documentElement.setAttribute('data-bg','waves')}catch(e){}try{var lt=localStorage.getItem('cdc-lite'),soft=false;if(lt!=='on'&&lt!=='off'){var cv=document.createElement('canvas'),gl=cv.getContext('webgl')||cv.getContext('experimental-webgl');if(!gl)soft=true;else{var di=gl.getExtension('WEBGL_debug_renderer_info'),rn=String(gl.getParameter(di?di.UNMASKED_RENDERER_WEBGL:gl.RENDERER));soft=/swiftshader|basic render|llvmpipe|software/i.test(rn);var lc=gl.getExtension('WEBGL_lose_context');if(lc)lc.loseContext();}}if(lt==='on'||(lt!=='off'&&soft))document.documentElement.setAttribute('data-lite','1')}catch(e){}</script>
 <style>
 /* ====================================================================================================
@@ -1890,6 +1888,367 @@ svg.tsvg{width:100%;height:auto;display:block;overflow:visible}
 /* lite look: no blur behind the top bar, so it is solid (text scrolling under it must not show through) */
 :root[data-lite] .topbar{background:linear-gradient(180deg,#050a18,#060c1d)}
 :root[data-lite][data-theme="light"] .topbar{background:#ffffff}
+/* ====================================================================================================
+   Design system v3: one application. A floating glass shell, a header on every page (title, explanation, actions),
+   rows of key figures, cards, tabs and data tables, all in the same light and dark theme. Display only.
+   Fonts: Inter, Space Grotesk, JetBrains Mono (SIL Open Font Licence, files in /static/fonts). Icons: Lucide (ISC licence).
+   ==================================================================================================== */
+@font-face{font-family:"Inter";font-style:normal;font-display:swap;font-weight:100 900;src:url("/static/fonts/inter-var.woff2") format("woff2"),url("https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5.1.0/files/inter-latin-wght-normal.woff2") format("woff2")}
+@font-face{font-family:"Space Grotesk";font-style:normal;font-display:swap;font-weight:300 700;src:url("/static/fonts/space-grotesk-var.woff2") format("woff2"),url("https://cdn.jsdelivr.net/npm/@fontsource-variable/space-grotesk@5.1.0/files/space-grotesk-latin-wght-normal.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-display:swap;font-weight:100 800;src:url("/static/fonts/jetbrains-mono-var.woff2") format("woff2"),url("https://cdn.jsdelivr.net/npm/@fontsource-variable/jetbrains-mono@5.1.0/files/jetbrains-mono-latin-wght-normal.woff2") format("woff2")}
+:root{--srf:rgba(13,24,52,.62);--srf-solid:#0c1631;--srf-2:rgba(130,165,255,.05);--srf-3:rgba(130,165,255,.10);--bd:rgba(130,165,255,.13);--bd-2:rgba(130,165,255,.24);
+  --tx:var(--ink);--tx-2:var(--ink-2);--tx-3:var(--muted);--hl:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,0) 40%);
+  --sh-card:inset 0 1px 0 rgba(255,255,255,.05),0 1px 2px rgba(0,0,0,.3),0 24px 48px -32px rgba(0,0,0,.95);--sh-hover:0 0 0 1px rgba(61,139,255,.14),0 26px 60px -30px rgba(47,107,255,.65)}
+:root[data-theme="light"]{--srf:rgba(255,255,255,.8);--srf-solid:#ffffff;--srf-2:rgba(15,45,110,.035);--srf-3:rgba(37,99,235,.07);--bd:rgba(15,40,90,.10);--bd-2:rgba(15,40,90,.18);
+  --hl:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,0) 45%);--sh-card:0 1px 2px rgba(15,30,70,.06),0 16px 40px -26px rgba(15,30,70,.32);--sh-hover:0 0 0 1px rgba(37,99,235,.16),0 22px 50px -28px rgba(37,99,235,.45)}
+:root[data-lite]{--srf:rgba(11,21,46,.92)} :root[data-lite][data-theme="light"]{--srf:#ffffff}
+svg.lu{width:16px;height:16px;flex:0 0 auto}
+.nav a{padding:5px 10px;margin:1px 0}
+.nav a .ic{width:28px;height:28px;flex-basis:28px;padding:5px}
+.nav .grp{padding:14px 12px 6px}
+.brand{padding-bottom:10px}
+
+/* ---------- shell: a floating glass menu and a floating command bar ---------- */
+.side{top:12px;margin:12px 0 12px 12px;height:calc(100vh - 24px);border-radius:24px;border:1px solid var(--bd);overflow:hidden auto}
+.side::before{left:-30px;top:-70px}
+.brand{padding:18px 18px 12px}
+.batchcard{flex-wrap:wrap}
+.batchcard .bt small{display:block;font:700 9px/1.2 var(--font);letter-spacing:.16em;text-transform:uppercase;color:var(--side-muted);margin-bottom:2px}
+.batchcard .bp{display:block;height:4px;border-radius:3px;background:rgba(130,165,255,.15);margin-top:7px;overflow:hidden;width:100%}
+.batchcard .bp i{display:block;height:100%;border-radius:3px;background:var(--grad)}
+.batchcard .bt{flex:1}
+.side .collapse{margin:8px 12px 14px;gap:8px}
+.side .collapse svg{width:16px;height:16px}
+.side .foot{padding:0 14px 4px}
+.main{padding:0 12px 0 14px}
+body.on-landing .main{padding:0}
+.topbar{top:12px;margin:12px 0 0;border-radius:18px;border:1px solid var(--bd);min-height:60px;padding:8px 10px 8px 16px;gap:10px;z-index:20;box-shadow:0 18px 40px -30px rgba(0,0,0,.9)}
+.topbar::after{left:24px;right:24px}
+.topbar::before{content:"";position:absolute;left:-16px;right:-14px;bottom:100%;height:14px;background:linear-gradient(180deg,var(--bg),color-mix(in srgb,var(--bg) 75%,transparent));pointer-events:none}
+.topbar .crumbwrap{flex:0 1 auto;min-width:0}
+.topbar .crumb{display:flex;align-items:center;gap:6px;font:600 14px/1.2 var(--font);letter-spacing:0;white-space:nowrap}
+.topbar .crumb .bc-g{color:var(--tx-3);font-weight:500} .topbar .crumb .bc-s{width:14px;height:14px;color:var(--tx-3)} .topbar .crumb .bc-c{color:var(--tx);font-weight:650;overflow:hidden;text-overflow:ellipsis}
+.topbar .crumbsub{display:none}
+.topbar .palbtn{flex:1 1 260px;max-width:440px;margin:0 auto;justify-content:flex-start;gap:10px;padding:9px 12px;border-radius:12px;color:var(--tx-3);font-weight:500;background:var(--field);border:1px solid var(--line-2)}
+.topbar .palbtn svg{width:16px;height:16px}
+.topbar .palbtn span:not(.kbd){flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topbar .palbtn:hover{color:var(--tx);border-color:rgba(98,150,255,.5)}
+.topbar .ctx{flex:0 0 auto;gap:8px}
+.topbar .ctx svg{width:16px;height:16px}
+.content{padding:22px 4px 64px;max-width:1720px;margin:0 auto}
+.topbar .palbtn span{display:inline}
+@media (max-width:1320px){.topbar .palbtn span:not(.kbd){display:none}.topbar .palbtn{flex:0 0 auto;margin:0}}
+@media (max-width:860px){.side{top:8px;left:calc(-1 * var(--side-w) - 30px);height:calc(100vh - 16px);margin:0}.side.open{left:8px}.main{padding:0 8px}.topbar{top:8px;margin-top:8px;padding:6px 8px}.content{padding:16px 0 48px}.topbar .crumb .bc-g,.topbar .crumb .bc-s{display:none}}
+
+/* ---------- page header, buttons, key figures ---------- */
+.n-ph{display:flex;align-items:flex-end;justify-content:space-between;gap:18px 28px;flex-wrap:wrap;margin:4px 2px 20px}
+.n-ph-main{min-width:0;flex:1 1 560px}
+.n-eyebrow{display:inline-flex;align-items:center;gap:8px;font:700 11px/1.2 var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:10px;flex-wrap:wrap}
+.n-eyebrow svg{width:15px;height:15px}
+.n-title{font:700 clamp(26px,2.3vw,36px)/1.12 var(--display);letter-spacing:-.03em;margin:0;display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--tx)}
+.n-title em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.n-sub{margin:10px 0 0;max-width:112ch;color:var(--tx-2);font-size:14px;line-height:1.6}
+.n-meta{margin-top:8px;font-size:12px;color:var(--tx-3)}
+.n-ph-side{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.n-btn{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;border:1px solid var(--bd-2);background:var(--srf);color:var(--tx);text-decoration:none!important;font:600 13px var(--font);transition:transform .2s cubic-bezier(.2,.8,.2,1),border-color .2s,background-color .2s,box-shadow .2s}
+.n-btn svg{width:16px;height:16px;color:var(--accent-ink)}
+.n-btn:hover{border-color:rgba(98,150,255,.55);background-color:rgba(61,139,255,.10);transform:translateY(-1px);box-shadow:0 12px 28px -18px rgba(47,107,255,.9)}
+.n-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:0 0 18px}
+.n-kpi{position:relative;display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:18px;background:var(--srf);background-image:var(--hl);border:1px solid var(--bd);box-shadow:var(--sh-card);text-decoration:none!important;color:var(--tx);overflow:hidden;min-width:0;--t:var(--accent);
+  transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .25s}
+.n-kpi::after{content:"";position:absolute;left:18px;right:18px;top:0;height:2px;border-radius:0 0 3px 3px;background:var(--t);opacity:.85;box-shadow:0 0 14px var(--t)}
+.n-kpi.ok{--t:var(--good)} .n-kpi.warn{--t:var(--warn)} .n-kpi.bad{--t:var(--crit)}
+a.n-kpi:hover,button.n-kpi:hover{transform:translateY(-2px);border-color:rgba(98,150,255,.4);box-shadow:var(--sh-card),var(--sh-hover)}
+button.n-kpi{text-align:left;font:inherit;cursor:pointer;width:100%;padding:16px 18px;border-radius:18px;background:var(--srf);background-image:var(--hl)}
+button.n-kpi:hover{background-color:var(--srf)}
+.n-kpi.on{border-color:var(--accent);box-shadow:var(--accent-ring),var(--sh-card)}
+.n-kpi-i{flex:0 0 38px;height:38px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--t) 16%,transparent);color:var(--t);border:1px solid color-mix(in srgb,var(--t) 24%,transparent)}
+.n-kpi-i svg{width:19px;height:19px}
+.n-kpi-b{min-width:0;display:flex;flex-direction:column;gap:3px;flex:1}
+.n-kpi-l{font:700 11px/1.3 var(--font);letter-spacing:.07em;text-transform:uppercase;color:var(--tx-3)}
+.n-kpi-v{display:flex;align-items:baseline;gap:6px;font:700 28px/1.08 var(--display);letter-spacing:-.03em;color:var(--tx);flex-wrap:wrap}
+.n-kpi-v small{font:600 12.5px var(--font);color:var(--tx-3);letter-spacing:0}
+.n-kpi.txt .n-kpi-v{font-size:17px;line-height:1.3;letter-spacing:-.01em}
+.n-kpi-s{font-size:12px;color:var(--tx-2);line-height:1.45;overflow-wrap:anywhere}
+.n-kpi-bar{display:block;height:5px;border-radius:4px;background:var(--srf-3);margin-top:6px;overflow:hidden}
+.n-kpi-bar i{display:block;height:100%;border-radius:4px;background:var(--grad);box-shadow:0 0 10px -2px rgba(61,139,255,.8)}
+:root[data-theme="light"] .n-kpi::after{box-shadow:none}
+
+/* ---------- cards, grids, tabs ---------- */
+.n-card{position:relative;border-radius:22px;background:var(--srf);background-image:var(--hl);border:1px solid var(--bd);box-shadow:var(--sh-card);margin:0 0 18px;min-width:0}
+:root:not([data-lite]) .n-card,:root:not([data-lite]) .n-kpi,:root:not([data-lite]) .n-tabs,:root:not([data-lite]) .n-seg,:root:not([data-lite]) .n-replay,:root:not([data-lite]) .n-toc{-webkit-backdrop-filter:blur(16px) saturate(1.35);backdrop-filter:blur(16px) saturate(1.35)}
+.n-card-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;padding:18px 20px 0}
+.n-card-t{display:flex;gap:12px;align-items:flex-start;min-width:0;flex:1 1 320px}
+.n-card-i{flex:0 0 34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(61,139,255,.22),rgba(20,201,192,.14));color:var(--accent-ink);border:1px solid rgba(98,150,255,.25)}
+.n-card-i svg{width:17px;height:17px}
+:root[data-theme="light"] .n-card-i{background:linear-gradient(135deg,rgba(37,99,235,.12),rgba(13,158,154,.08));border-color:rgba(37,99,235,.18)}
+.n-card-tt{min-width:0}
+.n-card-tt h2{font:700 16.5px/1.25 var(--display);letter-spacing:-.015em;margin:0;color:var(--tx)}
+.n-card-tt p{margin:3px 0 0;font-size:12.5px;color:var(--tx-2);max-width:96ch;line-height:1.5}
+.n-card-a{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.n-card-b{padding:16px 20px 20px;min-width:0}
+.n-plain{padding:22px 24px;margin:0 0 18px}
+.n-plain > h2:first-child{font:700 17px/1.3 var(--display);letter-spacing:-.015em;margin:0 0 6px}
+.n-plain h3{margin:18px 0 8px}
+.n-plain-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.n-plain-h h2{font:700 17px/1.3 var(--display);margin:0 0 4px}
+.n-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:18px}
+.n-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.n-grid2 > *,.n-grid3 > *{margin:0!important;min-width:0}
+@media (max-width:1100px){.n-grid2,.n-grid3{grid-template-columns:1fr}}
+.n-tabs{display:flex;gap:4px;padding:5px;border-radius:16px;background:var(--srf);border:1px solid var(--bd);margin:2px 0 16px;overflow-x:auto;width:max-content;max-width:100%;box-shadow:var(--sh-card)}
+.n-card-a .n-tabs{margin:0;box-shadow:none}
+.n-tab,.n-seg a{display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:9px 16px;border-radius:12px;color:var(--tx-2);font:600 13.5px var(--font);white-space:nowrap;text-decoration:none!important;box-shadow:none;cursor:pointer;transition:background-color .2s,color .2s}
+.n-tab svg,.n-seg a svg{width:16px;height:16px}
+.n-tab:hover,.n-seg a:hover{background:var(--srf-3);color:var(--tx);border:0}
+.n-tab.on,.n-tab.on:hover,.n-seg a.on{background:var(--grad);color:#fff;box-shadow:0 8px 20px -10px rgba(47,107,255,.9)}
+.n-pane{display:none} .n-pane.on{display:block}
+.n-pane.n-in{animation:nvrise .45s cubic-bezier(.2,.8,.2,1)}
+.n-seg{display:inline-flex;gap:4px;padding:5px;border-radius:16px;background:var(--srf);border:1px solid var(--bd)}
+.n-seg a b{font:700 11px/18px var(--font);padding:0 7px;border-radius:999px;background:var(--srf-3);color:inherit}
+.n-seg a.on b{background:rgba(255,255,255,.22)}
+.n-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 2px 14px;font-size:13px;color:var(--tx-2)}
+.n-notes .banner{margin:0 0 12px}
+.n-search{display:inline-flex;align-items:center;gap:8px;padding:0 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--field);min-width:260px;transition:border-color .2s,box-shadow .2s}
+.n-search:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px rgba(61,139,255,.16)}
+.n-search svg{width:16px;height:16px;color:var(--tx-3)}
+.n-plain-h .n-search{min-width:330px}
+.n-search input{border:0!important;background:none!important;box-shadow:none!important;padding:9px 0!important;width:100%!important;outline:none;border-radius:0!important}
+.n-loading{display:flex;flex-direction:column;align-items:center;gap:14px;padding:44px 20px;border-radius:22px;background:var(--srf);border:1px solid var(--bd);color:var(--tx-2)}
+.n-spin{width:36px;height:36px;border-radius:50%;border:3px solid rgba(130,165,255,.16);border-top-color:var(--accent);border-right-color:var(--accent-2);animation:spin .85s linear infinite}
+.n-skel{display:grid;gap:10px;width:min(720px,100%);margin-top:6px}
+.n-skel i{display:block;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--srf-2),var(--srf-3),var(--srf-2));background-size:200% 100%;animation:nvskel 1.4s ease-in-out infinite}
+.n-skel i:nth-child(2){width:86%} .n-skel i:nth-child(3){width:64%}
+@keyframes nvskel{to{background-position:-200% 0}}
+
+/* tables inside the new cards */
+.n-card .tablewrap,.n-plain .tablewrap{background:rgba(4,9,22,.25)}
+:root[data-theme="light"] .n-card .tablewrap,:root[data-theme="light"] .n-plain .tablewrap{background:#fff}
+.n-card table td,.n-plain table td{padding:10px 12px} .n-card table th,.n-plain table th{padding:10px 12px}
+.n-card .tt-pareto-wrap{background:none;border:0;padding:4px 0 0;margin:0}
+.n-card .tt-pareto-legend{margin:10px 0 0}
+.n-card .tt-table-wrap{border-radius:14px}
+
+/* ---------- Batch result: quality card next to the status panel ---------- */
+.n-res{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,390px);gap:18px;margin-bottom:18px;align-items:stretch}
+.n-res > .n-card{margin:0}
+@media (max-width:1240px){.n-res{grid-template-columns:1fr}}
+.n-qgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:760px){.n-qgrid{grid-template-columns:1fr}}
+.n-q{position:relative;padding:16px 16px 14px;border-radius:18px;background:var(--srf-2);border:1px solid var(--bd);--c:var(--accent);overflow:hidden}
+.n-q::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 20%,transparent));box-shadow:0 0 18px var(--c)}
+.n-q-h{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.n-q-h h3{font:700 19px/1.2 var(--display);letter-spacing:-.02em;text-transform:none;color:var(--tx);margin:0}
+.n-q-h > div > span{display:block;font-size:12px;color:var(--tx-3);margin-top:2px}
+.n-q-g{max-width:320px;margin:10px auto 0}
+.n-q-v{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.n-val{min-width:0;padding:12px 14px;border-radius:14px;background:var(--srf-2);border:1px solid var(--bd);border-top:2px solid var(--vc);--vc:var(--line-2);background-image:linear-gradient(180deg,color-mix(in srgb,var(--vc) 12%,transparent),transparent 70%)}
+.n-val.act{--vc:var(--c-act)} .n-val.pred{--vc:var(--c-pred)}
+.n-val .k{display:block;font:700 10px/1.3 var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--vc)}
+.n-val .v{display:block;font:700 34px/1.1 var(--display);letter-spacing:-.035em;margin-top:6px;color:var(--vc);font-variant-numeric:tabular-nums}
+:root:not([data-theme="light"]) .n-val .v{text-shadow:0 0 26px color-mix(in srgb,var(--vc) 45%,transparent)}
+.n-val .v.none{font-size:16px;line-height:38px;color:var(--tx-3);letter-spacing:0;text-shadow:none}
+.n-val .v.out{color:var(--crit)}
+.n-val .s{display:block;font-size:12px;color:var(--tx-2);margin-top:3px} .n-val .s.out{color:var(--crit);font-weight:600}
+.n-q-note{margin:12px 2px 0;font-size:13px;color:var(--tx-2);line-height:1.5} .n-q-note b{color:var(--tx)}
+.n-quality .qleg{margin-top:14px;padding-top:12px;border-top:1px solid var(--bd)}
+.n-status{display:flex;flex-direction:column;gap:14px;padding:18px;--v:var(--good)}
+.n-status.warn{--v:var(--warn)} .n-status.bad{--v:var(--crit)} .n-status.none{--v:var(--muted)}
+.n-verdict{display:flex;align-items:center;gap:14px;padding:14px;border-radius:16px;background:linear-gradient(110deg,color-mix(in srgb,var(--v) 20%,transparent),transparent 78%);border:1px solid color-mix(in srgb,var(--v) 30%,transparent)}
+.n-orb{width:52px;height:52px;flex:0 0 52px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 34% 28%,color-mix(in srgb,var(--v) 55%,#fff),var(--v) 70%);color:#05140c;box-shadow:0 0 0 6px color-mix(in srgb,var(--v) 15%,transparent),0 0 30px -4px color-mix(in srgb,var(--v) 70%,transparent)}
+.n-orb svg{width:26px;height:26px}
+.n-status.bad .n-orb,.n-status.none .n-orb{color:#fff}
+.n-verdict .n-k{display:block;font:700 10.5px var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--tx-3)}
+.n-verdict b{display:block;font:700 22px/1.2 var(--display);letter-spacing:-.02em;color:var(--tx)}
+.n-srows{display:flex;flex-direction:column;gap:8px}
+.n-srow{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:var(--srf-2);border:1px solid var(--bd);text-decoration:none!important;color:var(--tx);--tc:var(--tx-3);transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .25s,background-color .25s}
+a.n-srow:hover{transform:translateX(3px);border-color:rgba(98,150,255,.42);background:rgba(61,139,255,.08)}
+.n-srow.bad{--tc:#ff6b86} .n-srow.warn{--tc:var(--warn)} .n-srow.ok{--tc:var(--good)}
+:root[data-theme="light"] .n-srow.bad{--tc:var(--crit)} :root[data-theme="light"] .n-srow.warn{--tc:var(--warn-text)}
+.n-srow .t{flex:1;min-width:0} .n-srow .t b{display:block;font:700 13.5px/1.3 var(--display);color:var(--tx)} .n-srow .t span{display:block;font-size:12px;color:var(--tx-2);margin-top:1px}
+.n-num{min-width:46px;text-align:center;font:700 26px/1 var(--display);color:var(--tc);letter-spacing:-.03em}
+:root:not([data-theme="light"]) .n-num{text-shadow:0 0 20px color-mix(in srgb,var(--tc) 50%,transparent)}
+.n-srow .go{width:16px;height:16px;color:var(--tx-3);transition:transform .25s} a.n-srow:hover .go{transform:translateX(3px);color:var(--accent-ink)}
+.n-ico{width:46px;flex:0 0 46px;display:grid;place-items:center;color:var(--tc)} .n-ico svg{width:22px;height:22px}
+.n-ring{position:relative;width:46px;height:46px;flex:0 0 46px}
+.n-ring svg{width:46px;height:46px;transform:rotate(-90deg);display:block}
+.n-ring circle{fill:none;stroke:rgba(130,165,255,.16);stroke-width:5}
+.n-ring circle.rg{stroke:url(#nvBar);stroke-linecap:round;stroke-dashoffset:var(--off)}
+body:not(.quiet) .n-ring circle.rg{animation:ringfill 1.2s cubic-bezier(.2,.8,.2,1) .3s backwards}
+.n-ring b{position:absolute;inset:0;display:grid;place-items:center;font:700 15px/1 var(--display);color:var(--tx)}
+:root[data-theme="light"] .n-ring circle{stroke:#e3e9f4}
+.n-foot{margin:auto 2px 0;font-size:11.5px;color:var(--tx-3)}
+.n-welcome{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.n-welcome .how{margin:0}
+@media (max-width:1000px){.n-welcome{grid-template-columns:1fr}}
+.n-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 2px 18px;font-size:13px}
+
+/* ---------- Live view: control-room layout ---------- */
+.n-replay{display:flex;align-items:center;gap:10px;padding:7px 12px 7px 7px;border-radius:16px;background:var(--srf);border:1px solid var(--bd);box-shadow:var(--sh-card)}
+.n-replay button{display:inline-flex;align-items:center;gap:7px}
+.n-replay button svg{width:15px;height:15px}
+.n-replay button.on{background:var(--crit-wash);border-color:color-mix(in srgb,var(--crit) 45%,transparent);color:var(--tx)}
+.n-replay input[type=range]{width:180px}
+.n-rv{font-size:12.5px;color:var(--tx-2);white-space:nowrap} .n-rv b{color:var(--tx)}
+.n-live{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(330px,.8fr);gap:18px;margin-bottom:18px;align-items:start}
+.n-live > .n-card{margin:0}
+@media (max-width:1240px){.n-live{grid-template-columns:1fr}}
+.n-live-side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.n-live-side .n-card{margin:0}
+.n-live-side .kpi{border-radius:20px}
+.n-plant .n-card-b{padding-top:10px}
+.n-plant .heatbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px;color:var(--tx-2)}
+.n-heatscale{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--tx-2);margin:6px 2px 0}
+.n-heatscale .scale{display:inline-block;width:140px;height:8px;border-radius:5px}
+.n-scan{overflow:hidden}
+.n-scan::after{content:"";position:absolute;left:0;right:0;top:0;height:120px;background:linear-gradient(180deg,transparent,rgba(61,139,255,.05) 70%,rgba(20,201,192,.11) 98%,transparent);transform:translateY(-130px);animation:nvscan 7s cubic-bezier(.45,.05,.55,.95) 1.5s infinite;pointer-events:none;border-radius:22px}
+.n-railcard .rail{grid-template-columns:repeat(14,minmax(0,1fr));margin:0}
+@media (max-width:1700px){.n-railcard .rail{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media (max-width:760px){.n-railcard .rail{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.n-trend .n-card-b{padding:14px 18px 16px}
+.n-timing .n-minis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:2px 0 16px}
+@media (max-width:1100px){.n-timing .n-minis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.n-mini{padding:14px 16px;border-radius:16px;background:var(--srf-2);border:1px solid var(--bd)}
+.n-mini .l{font:700 10.5px/1.3 var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--tx-3)}
+.n-mini .v{font-family:var(--display)!important;font-weight:700;letter-spacing:-.02em;margin-top:6px}
+.n-mini .d{font-size:12px;color:var(--tx-2);margin-top:4px}
+.n-timing h3{margin:6px 0 10px}
+
+/* ---------- Prediction details ---------- */
+.n-cmp{padding:20px 22px;--c:var(--accent)}
+.n-cmp::before{content:"";position:absolute;left:22px;right:22px;top:0;height:3px;border-radius:0 0 3px 3px;background:var(--c);box-shadow:0 0 16px var(--c)}
+.n-cmp.compare{border:1px solid var(--bd)}
+.n-cmp.compare.ok{border-color:color-mix(in srgb,var(--good) 40%,var(--bd))} .n-cmp.compare.bad{border-color:color-mix(in srgb,var(--crit) 40%,var(--bd))}
+.n-cmp .card-head h2{font:700 17px/1.3 var(--display)!important}
+.n-cmp .vbox{border-radius:16px;background:var(--srf-2);border:1px solid var(--bd)}
+.n-cmp .vbox .v{font:700 32px/1.15 var(--display)}
+.n-cmp .diff{border-radius:14px;background:var(--srf-2);border:1px solid var(--bd)}
+.n-predmid > *{margin:0}
+.n-pane > .n-card,.n-pane > .n-plain{margin-bottom:18px}
+.n-labgrid{margin-bottom:18px}
+.n-pane .panel{border-radius:20px}
+.n-block{margin-bottom:18px}
+
+/* ---------- Anomaly Detection ---------- */
+.n-tt{margin:0}
+.n-tt .tt-advisor-deck{margin-top:0;border-radius:22px}
+.n-tt .tt-showall-wrap{padding:7px 12px;border-radius:14px;background:var(--srf);border:1px solid var(--bd)}
+.n-ctx{min-width:0}
+
+/* ---------- the 14 steps ---------- */
+.stile .top{align-items:center}
+.stile .stg{margin-right:auto;margin-left:10px;font:700 9.5px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--tx-3);padding:4px 7px;border-radius:6px;background:var(--srf-3)}
+.stile .tbar{position:relative;display:block;width:100%;height:5px;border-radius:4px;background:var(--srf-3);margin:8px 0 3px}
+.stile .tbar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--grad);max-width:100%}
+.stile .tbar em{position:absolute;top:-3px;width:2px;height:11px;border-radius:1px;background:var(--tx-2);margin-left:-1px}
+.stile .tbar.idle{opacity:.5}
+body:not(.quiet) .stile .tbar i{transform-origin:left center;animation:nvgrow .9s cubic-bezier(.2,.8,.2,1) .35s backwards}
+.n-stepsleg{margin:4px 2px 0}
+
+/* ---------- lists, past batches, file check, model, help ---------- */
+.n-filters button.n-kpi{margin:0}
+.n-listcard .ltools{gap:8px}
+.n-listcard .lwrap{max-height:calc(100vh - 360px)}
+.n-stats .n-stat{flex-direction:column;gap:4px}
+.n-stat .v{font:700 32px/1.05 var(--display);letter-spacing:-.03em;color:var(--tx)}
+.n-stat .l{font:600 13px var(--font);color:var(--tx)} .n-stat .d{font-size:12px;color:var(--tx-2)}
+.n-files{display:grid;gap:10px}
+.n-file{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--srf-2);border:1px solid var(--bd);--fc:var(--good);min-width:0}
+.n-file.warn{--fc:var(--warn)} .n-file.bad{--fc:var(--crit)}
+.n-file-i{flex:0 0 38px;height:38px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--fc) 16%,transparent);color:var(--fc)}
+.n-file-i svg{width:19px;height:19px}
+.n-file-b{flex:1;min-width:0} .n-file-b b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .n-file-b span{display:block;font-size:12px;color:var(--tx-2)}
+.n-docs{display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px;align-items:start}
+.n-toc{position:sticky;top:96px;display:flex;flex-direction:column;gap:4px;padding:10px;border-radius:18px;background:var(--srf);border:1px solid var(--bd);box-shadow:var(--sh-card)}
+.n-toc b{font:700 10.5px var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--tx-3);padding:8px 12px 4px}
+.n-toc button{justify-content:flex-start;border:0;background:none;padding:9px 12px;border-radius:11px;color:var(--tx-2);font:600 13px var(--font);box-shadow:none;width:100%}
+.n-toc button svg{width:16px;height:16px;color:var(--accent-ink)}
+.n-toc button:hover{background:var(--srf-3);color:var(--tx)}
+.n-docs-b{min-width:0}
+.n-doc h2,.n-doc h3{scroll-margin-top:96px}
+@media (max-width:1000px){.n-docs{grid-template-columns:1fr}.n-toc{position:static;flex-direction:row;flex-wrap:wrap}.n-toc b{width:100%}.n-toc button{width:auto}}
+.n-empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:56px 24px;border-radius:24px;background:var(--srf);background-image:var(--hl);border:1px solid var(--bd);box-shadow:var(--sh-card)}
+.n-empty .n-empty-i{width:68px;height:68px;border-radius:22px;display:grid;place-items:center;background:var(--grad);color:#fff;box-shadow:0 16px 36px -14px rgba(47,107,255,.9);margin-bottom:16px}
+.n-empty .n-empty-i svg{width:30px;height:30px}
+.n-empty h2{font:700 24px/1.2 var(--display);margin:0 0 8px}
+.n-empty p{max-width:60ch;color:var(--tx-2)}
+.n-empty .actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+
+/* ---------- Home (landing): split hero with the taglines and a live console of the latest batch ---------- */
+.ld{min-height:100vh}
+.ld-aurora{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.ld-aurora i{position:absolute;border-radius:50%}
+.ld-aurora .a1{left:-12vw;top:-18vh;width:62vw;height:62vw;background:radial-gradient(circle,rgba(47,107,255,.26),transparent 62%);animation:nvdrift1 30s ease-in-out infinite alternate}
+.ld-aurora .a2{right:-16vw;bottom:-28vh;width:66vw;height:66vw;background:radial-gradient(circle,rgba(20,201,192,.2),transparent 62%);animation:nvdrift2 36s ease-in-out infinite alternate}
+.ld-aurora .a3{left:38vw;top:12vh;width:40vw;height:40vw;background:radial-gradient(circle,rgba(167,139,250,.12),transparent 64%);animation:nvdrift1 44s ease-in-out infinite alternate-reverse}
+:root[data-theme="light"] .ld-aurora .a1{background:radial-gradient(circle,rgba(37,99,235,.14),transparent 62%)} :root[data-theme="light"] .ld-aurora .a2{background:radial-gradient(circle,rgba(13,158,154,.12),transparent 62%)} :root[data-theme="light"] .ld-aurora .a3{background:radial-gradient(circle,rgba(124,58,237,.07),transparent 64%)}
+.ld .ld-core{left:73%;top:54%;width:min(780px,62vw);z-index:1}
+.lg .ld-core{left:30%;top:50%;width:min(820px,80vw)}
+.ld-top{z-index:12}
+.ld-top nav .ld-theme{width:38px;height:38px;padding:0;justify-content:center;display:inline-flex;align-items:center}
+.ld-top nav .ld-theme svg,.ld-top nav .primary svg{width:16px;height:16px}
+.ld-hero{position:relative;z-index:8;min-height:100vh;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:center;gap:3vw;padding:112px 6vw 96px;pointer-events:none}
+.ld-hero > *{pointer-events:auto}
+.ld-copy{max-width:760px;min-width:0}
+.ld-copy .ld-eye{margin-bottom:26px}
+.ld-h{display:flex;flex-direction:column;gap:2px;font:700 clamp(34px,3.7vw,74px)/1.04 var(--display)!important;letter-spacing:-.045em!important;margin:0;text-align:left;color:var(--tx)}
+.ld-h .ln{display:block;white-space:nowrap;animation:ldline 1s cubic-bezier(.2,.8,.2,1) both}
+.ld-h .ln:nth-child(1){animation-delay:.1s} .ld-h .ln:nth-child(2){animation-delay:.22s} .ld-h .ln:nth-child(3){animation-delay:.34s}
+.ld-h .ln:nth-child(2){background:linear-gradient(100deg,var(--tx) 0%,#9ec2ff 55%,#6ee7d8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-theme="light"] .ld-h .ln:nth-child(2){background:linear-gradient(100deg,var(--tx) 0%,#1d4ed8 60%,#0d9e9a 100%);-webkit-background-clip:text;background-clip:text}
+@keyframes ldline{from{opacity:0;transform:translateY(34px)}}
+.ld-copy .ld-sub{text-align:left;margin:26px 0 0;max-width:600px;font-size:17px}
+.ld-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px;align-items:center;animation:ldup 1s .45s cubic-bezier(.2,.8,.2,1) both}
+.ld-ctas .ld-cta{margin-top:0;animation:none}
+.ld-sec{display:inline-flex;align-items:center;gap:9px;padding:14px 20px;border-radius:16px;font:700 15px var(--font);color:var(--tx);background:var(--srf);border:1px solid var(--bd-2);text-decoration:none!important;transition:transform .2s,border-color .2s,background-color .2s}
+.ld-sec svg{width:17px;height:17px;color:var(--accent-ink)}
+.ld-sec:hover{transform:translateY(-2px);border-color:rgba(98,150,255,.55);background-color:rgba(61,139,255,.10)}
+.ld-facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:30px;color:var(--tx-2);font-size:13px;animation:ldup 1s .6s cubic-bezier(.2,.8,.2,1) both}
+.ld-facts span{display:inline-flex;align-items:center;gap:8px}
+.ld-facts svg{width:16px;height:16px;color:var(--accent-ink)}
+.ld-facts b{color:var(--tx)}
+.ld-stage{position:relative;min-height:min(560px,64vh);display:grid;place-items:center;min-width:0}
+.ld-console{position:relative;z-index:6;width:min(480px,100%);border-radius:26px;overflow:hidden;color:var(--tx);
+  background:linear-gradient(180deg,rgba(18,31,64,.82),rgba(9,18,40,.88));border:1px solid rgba(98,150,255,.3);
+  box-shadow:0 40px 90px -40px rgba(0,0,0,.95),0 0 60px -26px rgba(61,139,255,.7),inset 0 1px 0 rgba(255,255,255,.08);animation:ldconsole 1.2s .3s cubic-bezier(.2,.8,.2,1) both}
+:root:not([data-lite]) .ld-console{background:linear-gradient(180deg,rgba(18,31,64,.6),rgba(9,18,40,.7));-webkit-backdrop-filter:blur(18px) saturate(1.35);backdrop-filter:blur(18px) saturate(1.35)}
+:root[data-theme="light"] .ld-console{background:rgba(255,255,255,.9);border-color:rgba(37,99,235,.18);box-shadow:0 40px 80px -40px rgba(15,30,70,.5)}
+@keyframes ldconsole{from{opacity:0;transform:translateY(30px) scale(.96)}}
+.ldc-h{display:flex;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid var(--bd);background:rgba(130,165,255,.05);font-size:14px}
+.ldc-dots{display:inline-flex;gap:5px;margin-right:4px} .ldc-dots i{width:9px;height:9px;border-radius:50%;background:#ff6b86} .ldc-dots i:nth-child(2){background:#facc15} .ldc-dots i:nth-child(3){background:#3ddc84}
+.ldc-h b{font:700 15px var(--display);letter-spacing:-.01em}
+.ldc-v{margin-left:auto;display:inline-flex;align-items:center;gap:7px;padding:4px 11px;border-radius:999px;font:700 12px var(--font);background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}
+.ldc-v i{width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+.ldc-b{padding:16px}
+.ldc-b p{color:var(--tx-2);margin:0 0 14px}
+.ldc-gs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ldc-g{padding:10px 10px 12px;border-radius:18px;background:var(--srf-2);border:1px solid var(--bd);text-align:center;min-width:0}
+.ldc-g .gauge .gtk{font-size:13px}
+.ldc-gv span{display:block;font:700 10.5px var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--tx-3);margin-top:2px}
+.ldc-gv b{display:block;font:700 26px/1.1 var(--display);letter-spacing:-.03em;color:var(--c)}
+.ldc-gv small{display:block;font-size:11.5px;color:var(--tx-2)}
+.ldc-row{display:flex;flex-direction:column;gap:7px;margin-top:14px;font-size:12.5px;color:var(--tx-2)}
+.ldc-row > span:first-child{display:inline-flex;align-items:center;gap:7px} .ldc-row svg{width:15px;height:15px;color:var(--accent-ink)} .ldc-row b{color:var(--tx)}
+.ldc-bar{display:block;height:6px;border-radius:4px;background:var(--srf-3);overflow:hidden}
+.ldc-bar i{display:block;height:100%;border-radius:4px;background:var(--grad);box-shadow:0 0 10px -2px rgba(61,139,255,.8)}
+.ldc-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ldc-chips span{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;background:var(--srf-3);font-size:12px;font-weight:600;color:var(--tx-2)}
+.ldc-chips span i{width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.ldc-chips b{color:var(--tx)}
+.ld-console .ld-live{margin-top:12px;animation:none}
+.ld-chipf{width:auto!important;margin:0!important;translate:-50% -50%}
+.ld-chipf .ld-dc{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:14px;font-size:12.5px;white-space:nowrap;color:var(--tx-2)}
+.ld-chipf .ld-dc svg{width:15px;height:15px;color:var(--accent-ink)}
+.ld-chipf .ld-dc b{color:var(--tx)}
+@media (max-width:1100px){.ld-hero{grid-template-columns:1fr;padding:100px 6vw 80px;gap:40px}.ld .ld-core{left:50%;top:72%;width:min(640px,96vw)}.ld-chipf{display:none}.ld-stage{min-height:0}}
+@media (max-width:1100px){.ld-h .ln{white-space:normal}}
+@media (max-width:760px){.ld-h{font-size:clamp(30px,9vw,46px)!important}.ld-copy .ld-sub{font-size:15px}.ld-top nav .ld-link:not(button):not(.ld-theme){display:none}.ld-facts{gap:8px 14px}}
+:root[data-lite] .ld-aurora i{animation:none!important}
+
+/* ---------- motion and lite look for the new parts ---------- */
+:root[data-lite] .n-scan::after{animation:none!important;display:none}
+:root[data-lite] .n-skel i{animation:none!important}
+:root[data-lite] .ld-h .ln:nth-child(2){filter:none}
 </style>
 </head>
 <body class="simple">
@@ -1898,15 +2257,15 @@ svg.tsvg{width:100%;height:auto;display:block;overflow:visible}
     <svg class="logo" viewBox="0 0 48 48" role="img" aria-label="Colgate Anomaly Detection logo"><defs><linearGradient id="lg-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d7bff"/><stop offset=".55" stop-color="#22a6f2"/><stop offset="1" stop-color="#14c9c0"/></linearGradient><radialGradient id="lg-shine" cx="0.22" cy="0.12" r="0.9"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="48" height="48" rx="14" fill="url(#lg-bg)"/><rect width="48" height="48" rx="14" fill="url(#lg-shine)"/><path d="M7 27h8.5l4-11 5.5 18 4-11.5h3.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38.5" cy="22.5" r="6.4" fill="#fff" fill-opacity=".24"/><circle cx="38.5" cy="22.5" r="3.3" fill="#fff"/></svg>
     <div class="txt"><h1>Colgate</h1><div class="sub">Anomaly Detection</div></div></a>
   <nav class="nav" id="nav"></nav>
-  <button class="collapse" id="collapseBtn" title="Collapse sidebar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg><span>Collapse</span></button>
   <div class="foot" id="sidefoot"></div>
+  <button class="collapse" id="collapseBtn" title="Collapse the menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M9 3v18" /><path d="m16 15-3-3 3-3" /></svg><span>Collapse</span></button>
 </aside>
 <div class="main">
   <div class="topbar"><button class="menu-btn ghost iconbtn" id="menuBtn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <div class="crumbwrap"><span class="crumb" id="crumb">Home</span><span class="crumbsub" id="crumbsub"></span></div>
+    <button class="palbtn tech" id="palBtn" title="Search pages, steps, batches (Ctrl+K)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg><span>Search pages, steps and batches…</span><span class="kbd tech">Ctrl K</span></button>
     <div class="ctx" id="ctx"></div>
-    <button class="ghost palbtn tech" id="palBtn" title="Search pages, steps, batches (Ctrl+K)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><span class="kbd tech">Ctrl K</span></button>
-    <button class="ghost iconbtn" id="themeBtn" title="Switch light / dark"><svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></button></div>
+    <button class="ghost iconbtn" id="themeBtn" title="Switch light / dark"><svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></button></div>
   <div class="content" id="content"></div>
 </div>
 <input type="file" id="file" multiple accept=".zip,.xlsx,.xlsm,.xls,.csv" class="sr" aria-label="Upload batch files">
@@ -1926,23 +2285,15 @@ const esc = s => String(s??'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;',
 const PH_SPEC=[9.0,10.3], SG_SPEC=[1.58,1.65];
 const VESSEL_PHASES = {'T-131':[1],'T-135':[2],'BD-110':[3],'T-133':[4,5,6,7],'T-134':[7],'T-153':[8,9,10,11,12,13,14],'T-343':[9],'T-342':[9,12],'T-347':[10],'T-148':[11],'T-150':[13],'T-345':[13],'T-141':[14]};
 const VESSEL_NAMES = {'T-131':'Sorbitol weigh tank','T-135':'DI hot-water tank','BD-110':'Bag dump hopper','T-133':'Gel kettle (3,000 L)','T-134':'Na-silicate tank','T-153':'Liyuan vacuum mixer','T-343':'Silica tank','T-342':'PCC / RNCC tank','T-347':'TiO₂ hopper','T-148':'Liquid SLS tank','T-150':'Benzyl alcohol tank','T-345':'Flavor tank','T-141':'Drop tank'};
-const ICONS = {
-  list:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></svg>',
-  home:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
-  upload:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>',
-  twin:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h6v9a3 3 0 0 1-6 0zM13 8h6v9a3 3 0 0 1-6 0z"/><path d="M11 7h2"/></svg>',
-  predict:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18 10 11l4 4 6-8"/><path d="M4 21h16"/></svg>',
-  phases:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>',
-  anomalies:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4 3 20h18z"/><path d="M12 10v5m0 2v.5"/></svg>',
-  history:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>',
-  model:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>',
-  validation:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h10l4 4v12H5z"/><path d="m8 14 2.5 2.5L16 11"/></svg>',
-  help:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7m0 2.5v.3"/></svg>',
-};
+/* Icons: Lucide (ISC licence, https://lucide.dev; licence text in static/vendor/LICENSE-lucide.txt). The drawings are copied into the page so it works offline. */
+const LU = {"house":"<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />","gauge":"<path d=\"m12 14 4-4\" /><path d=\"M3.34 19a10 10 0 1 1 17.32 0\" />","triangle-alert":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /><path d=\"M12 9v4\" /><path d=\"M12 17h.01\" />","flask-conical":"<path d=\"M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2\" /><path d=\"M8.5 2h7\" /><path d=\"M7 16h10\" />","timer":"<line x1=\"10\" x2=\"14\" y1=\"2\" y2=\"2\" /><line x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\" /><circle cx=\"12\" cy=\"14\" r=\"8\" />","layout-grid":"<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\" /><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\" /><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\" /><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\" />","monitor-dot":"<circle cx=\"19\" cy=\"6\" r=\"3\" /><path d=\"M22 12v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9\" /><path d=\"M12 17v4\" /><path d=\"M8 21h8\" />","chart-spline":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /><path d=\"M7 16c.5-2 1.5-7 4-7 2 0 2 3 4 3 2.5 0 4.5-5 5-7\" />","table-2":"<path d=\"M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18\" />","history":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" /><path d=\"M3 3v5h5\" /><path d=\"M12 7v5l4 2\" />","file-check-2":"<path d=\"M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4\" /><path d=\"M14 2v4a2 2 0 0 0 2 2h4\" /><path d=\"m3 15 2 2 4-4\" />","brain-circuit":"<path d=\"M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z\" /><path d=\"M9 13a4.5 4.5 0 0 0 3-4\" /><path d=\"M6.003 5.125A3 3 0 0 0 6.401 6.5\" /><path d=\"M3.477 10.896a4 4 0 0 1 .585-.396\" /><path d=\"M6 18a4 4 0 0 1-1.967-.516\" /><path d=\"M12 13h4\" /><path d=\"M12 18h6a2 2 0 0 1 2 2v1\" /><path d=\"M12 8h8\" /><path d=\"M16 8V5a2 2 0 0 1 2-2\" /><circle cx=\"16\" cy=\"13\" r=\".5\" /><circle cx=\"18\" cy=\"3\" r=\".5\" /><circle cx=\"20\" cy=\"21\" r=\".5\" /><circle cx=\"20\" cy=\"8\" r=\".5\" />","circle-help":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\" /><path d=\"M12 17h.01\" />","upload":"<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /><polyline points=\"17 8 12 3 7 8\" /><line x1=\"12\" x2=\"12\" y1=\"3\" y2=\"15\" />","search":"<circle cx=\"11\" cy=\"11\" r=\"8\" /><path d=\"m21 21-4.3-4.3\" />","sun":"<circle cx=\"12\" cy=\"12\" r=\"4\" /><path d=\"M12 2v2\" /><path d=\"M12 20v2\" /><path d=\"m4.93 4.93 1.41 1.41\" /><path d=\"m17.66 17.66 1.41 1.41\" /><path d=\"M2 12h2\" /><path d=\"M20 12h2\" /><path d=\"m6.34 17.66-1.41 1.41\" /><path d=\"m19.07 4.93-1.41 1.41\" />","moon":"<path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\" />","sparkles":"<path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\" /><path d=\"M20 3v4\" /><path d=\"M22 5h-4\" /><path d=\"M4 17v2\" /><path d=\"M5 18H3\" />","chevron-down":"<path d=\"m6 9 6 6 6-6\" />","chevron-right":"<path d=\"m9 18 6-6-6-6\" />","chevron-left":"<path d=\"m15 18-6-6 6-6\" />","arrow-right":"<path d=\"M5 12h14\" /><path d=\"m12 5 7 7-7 7\" />","arrow-up-right":"<path d=\"M7 7h10v10\" /><path d=\"M7 17 17 7\" />","x":"<path d=\"M18 6 6 18\" /><path d=\"m6 6 12 12\" />","check":"<path d=\"M20 6 9 17l-5-5\" />","circle-check":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"m9 12 2 2 4-4\" />","circle-alert":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\" /><line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\" />","info":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"M12 16v-4\" /><path d=\"M12 8h.01\" />","play":"<polygon points=\"6 3 20 12 6 21 6 3\" />","square":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" />","download":"<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /><polyline points=\"7 10 12 15 17 10\" /><line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\" />","refresh-cw":"<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\" /><path d=\"M21 3v5h-5\" /><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\" /><path d=\"M8 16H3v5\" />","database":"<ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\" /><path d=\"M3 5V19A9 3 0 0 0 21 19V5\" /><path d=\"M3 12A9 3 0 0 0 21 12\" />","clock":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><polyline points=\"12 6 12 12 16 14\" />","droplet":"<path d=\"M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z\" />","scale":"<path d=\"m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z\" /><path d=\"m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z\" /><path d=\"M7 21h10\" /><path d=\"M12 3v18\" /><path d=\"M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2\" />","layers":"<path d=\"m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z\" /><path d=\"m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65\" /><path d=\"m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65\" />","cpu":"<rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\" /><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\" /><path d=\"M15 2v2\" /><path d=\"M15 20v2\" /><path d=\"M2 15h2\" /><path d=\"M2 9h2\" /><path d=\"M20 15h2\" /><path d=\"M20 9h2\" /><path d=\"M9 2v2\" /><path d=\"M9 20v2\" />","zap":"<path d=\"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z\" />","shield-check":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /><path d=\"m9 12 2 2 4-4\" />","beaker":"<path d=\"M4.5 3h15\" /><path d=\"M6 3v16a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V3\" /><path d=\"M6 14h12\" />","thermometer":"<path d=\"M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z\" />","wind":"<path d=\"M12.8 19.6A2 2 0 1 0 14 16H2\" /><path d=\"M17.5 8a2.5 2.5 0 1 1 2 4H2\" /><path d=\"M9.8 4.4A2 2 0 1 1 11 8H2\" />","list-checks":"<path d=\"m3 17 2 2 4-4\" /><path d=\"m3 7 2 2 4-4\" /><path d=\"M13 6h8\" /><path d=\"M13 12h8\" /><path d=\"M13 18h8\" />","file-spreadsheet":"<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\" /><path d=\"M14 2v4a2 2 0 0 0 2 2h4\" /><path d=\"M8 13h2\" /><path d=\"M14 13h2\" /><path d=\"M8 17h2\" /><path d=\"M14 17h2\" />","folder-open":"<path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\" />","trash-2":"<path d=\"M3 6h18\" /><path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\" /><path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\" /><line x1=\"10\" x2=\"10\" y1=\"11\" y2=\"17\" /><line x1=\"14\" x2=\"14\" y1=\"11\" y2=\"17\" />","filter":"<polygon points=\"22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3\" />","bot":"<path d=\"M12 8V4H8\" /><rect width=\"16\" height=\"12\" x=\"4\" y=\"8\" rx=\"2\" /><path d=\"M2 14h2\" /><path d=\"M20 14h2\" /><path d=\"M15 13v2\" /><path d=\"M9 13v2\" />","lock":"<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /><path d=\"M7 11V7a5 5 0 0 1 10 0v4\" />","log-out":"<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\" /><polyline points=\"16 17 21 12 16 7\" /><line x1=\"21\" x2=\"9\" y1=\"12\" y2=\"12\" />","user":"<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\" /><circle cx=\"12\" cy=\"7\" r=\"4\" />","panel-left-close":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /><path d=\"M9 3v18\" /><path d=\"m16 15-3-3 3-3\" />","panel-left-open":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /><path d=\"M9 3v18\" /><path d=\"m14 9 3 3-3 3\" />","target":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><circle cx=\"12\" cy=\"12\" r=\"6\" /><circle cx=\"12\" cy=\"12\" r=\"2\" />","trending-up":"<polyline points=\"22 7 13.5 15.5 8.5 10.5 2 17\" /><polyline points=\"16 7 22 7 22 13\" />","trending-down":"<polyline points=\"22 17 13.5 8.5 8.5 13.5 2 7\" /><polyline points=\"16 17 22 17 22 11\" />","activity":"<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\" />","chart-column":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /><path d=\"M18 17V9\" /><path d=\"M13 17V5\" /><path d=\"M8 17v-3\" />","waves":"<path d=\"M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\" /><path d=\"M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\" /><path d=\"M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\" />","factory":"<path d=\"M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z\" /><path d=\"M17 18h1\" /><path d=\"M12 18h1\" /><path d=\"M7 18h1\" />","workflow":"<rect width=\"8\" height=\"8\" x=\"3\" y=\"3\" rx=\"2\" /><path d=\"M7 11v4a2 2 0 0 0 2 2h4\" /><rect width=\"8\" height=\"8\" x=\"13\" y=\"13\" rx=\"2\" />","file-text":"<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\" /><path d=\"M14 2v4a2 2 0 0 0 2 2h4\" /><path d=\"M10 9H8\" /><path d=\"M16 13H8\" /><path d=\"M16 17H8\" />","book-open":"<path d=\"M12 7v14\" /><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\" />","command":"<path d=\"M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3\" />","circle-dot":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><circle cx=\"12\" cy=\"12\" r=\"1\" />","radar":"<path d=\"M19.07 4.93A10 10 0 0 0 6.99 3.34\" /><path d=\"M4 6h.01\" /><path d=\"M2.29 9.62A10 10 0 1 0 21.31 8.35\" /><path d=\"M16.24 7.76A6 6 0 1 0 8.23 16.67\" /><path d=\"M12 18h.01\" /><path d=\"M17.99 11.66A6 6 0 0 1 15.77 16.67\" /><circle cx=\"12\" cy=\"12\" r=\"2\" /><path d=\"m13.41 10.59 5.66-5.66\" />","scan-line":"<path d=\"M3 7V5a2 2 0 0 1 2-2h2\" /><path d=\"M17 3h2a2 2 0 0 1 2 2v2\" /><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\" /><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\" /><path d=\"M7 12h10\" />","badge-check":"<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z\" /><path d=\"m9 12 2 2 4-4\" />","octagon-alert":"<path d=\"M12 16h.01\" /><path d=\"M12 8v4\" /><path d=\"M15.312 2a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586l-4.688-4.688A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2z\" />","hourglass":"<path d=\"M5 22h14\" /><path d=\"M5 2h14\" /><path d=\"M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22\" /><path d=\"M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2\" />","flag":"<path d=\"M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z\" /><line x1=\"4\" x2=\"4\" y1=\"22\" y2=\"15\" />","calendar-clock":"<path d=\"M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5\" /><path d=\"M16 2v4\" /><path d=\"M8 2v4\" /><path d=\"M3 10h5\" /><path d=\"M17.5 17.5 16 16.3V14\" /><circle cx=\"16\" cy=\"16\" r=\"6\" />","package":"<path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\" /><path d=\"M12 22V12\" /><path d=\"m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7\" /><path d=\"m7.5 4.27 9 5.15\" />","boxes":"<path d=\"M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z\" /><path d=\"m7 16.5-4.74-2.85\" /><path d=\"m7 16.5 5-3\" /><path d=\"M7 16.5v5.17\" /><path d=\"M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z\" /><path d=\"m17 16.5-5-3\" /><path d=\"m17 16.5 4.74-2.85\" /><path d=\"M17 16.5v5.17\" /><path d=\"M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z\" /><path d=\"M12 8 7.26 5.15\" /><path d=\"m12 8 4.74-2.85\" /><path d=\"M12 13.5V8\" />","file-x-2":"<path d=\"M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4\" /><path d=\"M14 2v4a2 2 0 0 0 2 2h4\" /><path d=\"m8 12.5-5 5\" /><path d=\"m3 12.5 5 5\" />","file-warning":"<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\" /><path d=\"M12 9v4\" /><path d=\"M12 17h.01\" />","sliders-horizontal":"<line x1=\"21\" x2=\"14\" y1=\"4\" y2=\"4\" /><line x1=\"10\" x2=\"3\" y1=\"4\" y2=\"4\" /><line x1=\"21\" x2=\"12\" y1=\"12\" y2=\"12\" /><line x1=\"8\" x2=\"3\" y1=\"12\" y2=\"12\" /><line x1=\"21\" x2=\"16\" y1=\"20\" y2=\"20\" /><line x1=\"12\" x2=\"3\" y1=\"20\" y2=\"20\" /><line x1=\"14\" x2=\"14\" y1=\"2\" y2=\"6\" /><line x1=\"8\" x2=\"8\" y1=\"10\" y2=\"14\" /><line x1=\"16\" x2=\"16\" y1=\"18\" y2=\"22\" />","list-tree":"<path d=\"M21 12h-8\" /><path d=\"M21 6H8\" /><path d=\"M21 18h-8\" /><path d=\"M3 6v4c0 1.1.9 2 2 2h3\" /><path d=\"M3 10v6c0 1.1.9 2 2 2h3\" />","network":"<rect x=\"16\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\" /><rect x=\"2\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\" /><rect x=\"9\" y=\"2\" width=\"6\" height=\"6\" rx=\"1\" /><path d=\"M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3\" /><path d=\"M12 12V8\" />","orbit":"<circle cx=\"12\" cy=\"12\" r=\"3\" /><circle cx=\"19\" cy=\"5\" r=\"2\" /><circle cx=\"5\" cy=\"19\" r=\"2\" /><path d=\"M10.4 21.9a10 10 0 0 0 9.941-15.416\" /><path d=\"M13.5 2.1a10 10 0 0 0-9.841 15.416\" />","atom":"<circle cx=\"12\" cy=\"12\" r=\"1\" /><path d=\"M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z\" /><path d=\"M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z\" />","microscope":"<path d=\"M6 18h8\" /><path d=\"M3 22h18\" /><path d=\"M14 22a7 7 0 1 0 0-14h-1\" /><path d=\"M9 14h2\" /><path d=\"M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z\" /><path d=\"M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3\" />"};
+const ic = (n, cls = '') => `<svg class="lu ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${LU[n] || ''}</svg>`;
+const ICONS = Object.fromEntries(Object.entries({list:'table-2', home:'house', upload:'upload', twin:'monitor-dot', predict:'chart-spline', phases:'layout-grid', anomalies:'triangle-alert', history:'history', model:'brain-circuit', validation:'file-check-2', help:'circle-help'})
+  .map(([k, n]) => [k, `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${LU[n]}</svg>`]));
 function tip(ev,html){ const t=$('#tip'); t.innerHTML=html; t.style.display='block'; t.style.left=(ev.clientX+12)+'px'; t.style.top=(ev.clientY+12)+'px'; }
 function hideTip(){ $('#tip').style.display='none'; }
 function toast(msg, kind='ok', ms=3800){ const box=$('#toasts'); if(!box){ alert(msg); return; } const el=document.createElement('div'); el.className='toast '+(kind==='err'?'err':''); el.innerHTML=`<i></i><span>${esc(msg)}</span>`; box.appendChild(el); setTimeout(()=>{ el.style.opacity='0'; el.style.transition='opacity .3s'; setTimeout(()=>el.remove(),320); }, ms); }
-const THEME_ICONS = { sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/>', moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>' };
+const THEME_ICONS = { sun: LU.sun, moon: LU.moon };
 function syncThemeIcon(){ const dark = document.documentElement.getAttribute('data-theme')==='dark' || (!document.documentElement.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches); const i=$('#themeIcon'); if(i) i.innerHTML = dark? THEME_ICONS.sun : THEME_ICONS.moon; }
 const fmtTime = s => s? String(s).replace('T',' ').slice(0,16) : '';
 const pct = k => { const kb=S.kb; if(!kb) return 0; let done=0; for(const p of kb.phases) if(p.n<=k) done+=p.dur_target; return 100*done/kb.total_target_min; };
@@ -2059,6 +2410,30 @@ function plainAnomaly(a){
 }
 
 /* A one-line "what am I looking at?" strip at the top of every page. */
+/* ============================================================ design system v3: page building blocks ============================================================
+   One look for every page: a page header (title, explanation, actions), a row of key figures, cards and tabs. Display only. */
+const CRUMB_GROUP = {result:'This batch', anomalies:'Anomaly Detection', phases:'This batch', twin:'This batch', predict:'This batch', list:'All batches', history:'All batches', validation:'More', model:'More', help:'More'};
+function pageHead(o){
+  return `<header class="n-ph"><div class="n-ph-main">${o.eyebrow ? `<div class="n-eyebrow">${o.eyebrow}</div>` : ''}<h1 class="n-title">${o.title}</h1>${o.text ? `<p class="n-sub">${o.text}</p>` : ''}${o.meta ? `<div class="n-meta">${o.meta}</div>` : ''}</div>${o.side ? `<div class="n-ph-side">${o.side}</div>` : ''}</header>`;
+}
+function kpiRow(items, cls){
+  return `<div class="n-kpis ${cls || ''}">${items.filter(Boolean).map(k => { const tag = k.href ? 'a' : k.btn ? 'button' : 'div';
+    return `<${tag} class="n-kpi ${k.tone || ''} ${k.on ? 'on' : ''}"${k.href ? ` href="${k.href}"` : ''}${k.attrs ? ' ' + k.attrs : ''}${k.title ? ` title="${esc(k.title)}"` : ''}><span class="n-kpi-i">${ic(k.icon)}</span><span class="n-kpi-b"><span class="n-kpi-l">${k.label}</span><span class="n-kpi-v"><span class="v">${k.value}</span>${k.unit ? `<small>${k.unit}</small>` : ''}</span>${k.sub ? `<span class="n-kpi-s">${k.sub}</span>` : ''}</span></${tag}>`; }).join('')}</div>`;
+}
+function card(o){
+  const head = o.title ? `<div class="n-card-h"><div class="n-card-t">${o.icon ? `<span class="n-card-i">${ic(o.icon)}</span>` : ''}<div class="n-card-tt"><h2>${o.title}</h2>${o.sub ? `<p>${o.sub}</p>` : ''}</div></div>${o.side ? `<div class="n-card-a">${o.side}</div>` : ''}</div>` : '';
+  return `<section class="n-card ${o.cls || ''}"${o.id ? ` id="${o.id}"` : ''}>${head}<div class="n-card-b">${o.body || ''}</div></section>`;
+}
+function ntabs(g, items){ const cur = (S.tabs && S.tabs[g]) || items[0][0];
+  return `<div class="n-tabs" role="tablist">${items.map(([k, label, icon]) => `<button type="button" class="n-tab ${k === cur ? 'on' : ''}" data-ntab="${g}" data-k="${k}" role="tab">${icon ? ic(icon) : ''}<span>${label}</span></button>`).join('')}</div>`; }
+const npane = (g, k, first) => `class="n-pane ${(((S.tabs && S.tabs[g]) || first) === k) ? 'on' : ''}" data-npane="${g}" data-k="${k}"`;
+const loadingHtml = t => `<div class="n-loading"><span class="n-spin"></span><span>${esc(t)}</span><div class="n-skel"><i></i><i></i><i></i></div></div>`;
+// tabs switch without redrawing the page; the chosen tab is remembered while the page is open
+document.addEventListener('click', e => { const t = e.target.closest('[data-ntab]'); if(!t) return; const g = t.dataset.ntab, k = t.dataset.k; (S.tabs = S.tabs || {})[g] = k;
+  document.querySelectorAll(`[data-ntab="${g}"]`).forEach(x => x.classList.toggle('on', x.dataset.k === k));
+  document.querySelectorAll(`[data-npane="${g}"]`).forEach(p => { const on = p.dataset.k === k; p.classList.toggle('on', on); if(on && !STILL){ p.classList.remove('n-in'); void p.offsetWidth; p.classList.add('n-in'); } }); });
+// the list of sections on the Help page scrolls to a section (no # link: the address bar holds the page)
+document.addEventListener('click', e => { const j = e.target.closest('[data-jump]'); if(!j) return; const t = document.getElementById(j.dataset.jump); if(t) t.scrollIntoView({behavior: STILL ? 'auto' : 'smooth', block: 'start'}); });
 const GUIDE = {
   twin:['Live view of the batch','The drawing shows the factory tanks; the glowing tank is where the batch is right now. The two big numbers on the right are the final quality the system expects. Click any numbered box under the drawing to see the batch at that step.'],
   predict:['Quality prediction','Before the lab measures the finished paste, the system estimates its two key quality numbers: pH and SG (specific gravity). A green card means the number is inside the allowed range (or the estimate matched the lab result).'],
@@ -2144,30 +2519,28 @@ function renderNav(){
   const b = S.batch; const tcn = ttCounts(b); const cnt = !b ? null : tcn ? tcn.quality.n + tcn.time.n : b.anomaly_summary.n;
   const hot = !!b && (tcn ? cnt>0 : !!(b.anomaly_summary.by_severity && b.anomaly_summary.by_severity.critical>0));
   const kc0 = b && !tcn ? kindCounts(b.anomalies||[]) : null, qn = tcn ? tcn.quality.n : kc0 ? kc0.quality.n : null, tn = tcn ? tcn.time.n : kc0 ? kc0.time.n : null;
-  const IR = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 18 4-5"/><circle cx="12" cy="18" r="1.2"/></svg>';
-  const IQ = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3M7.5 15h9"/></svg>';
-  const IT = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>';
+  const I = n => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${LU[n]||''}</svg>`;
   // [group, [[id, label, icon, count, hint, class]]] — most used first; Anomaly Detection has two sub pages
   const items = [
-    ['', [['home','Home',ICONS.home,null,'The start page']]],
-    ['This batch', [['result','Batch result',IR,null,'What the lab measured and what the system predicted'],
-      ['anomalies','Anomaly Detection',ICONS.anomalies,cnt,'Quality and time anomaly detection for this batch','par'],
-      ['anomalies/quality','Quality anomalies',IQ,qn,'Amounts and settings outside the plant’s normal range','sub'],
-      ['anomalies/time','Time anomalies',IT,tn,'Steps that ran slower than in the ideal batch','sub'],
-      ['phases','The 14 steps',ICONS.phases,null,'How a batch is made, and how this batch did in every step'],
-      ['twin','Live view',ICONS.twin,null,'The tanks, the 14 steps and the expected quality'],
-      ['predict','Prediction details',ICONS.predict,null,'Accuracy tables and the reasons behind the prediction']]],
-    ['All batches', [['list','Batch performance list',ICONS.list,null,'All batches side by side in one table'],
-      ['history','Manage past batches',ICONS.history,null,'Every upload: open it, delete it or use it for fine-tuning']]],
-    ['More', [['validation','File check',ICONS.validation,null,'Were the uploaded files read correctly?'],
-      ['model','Model details',ICONS.model,null,'Accuracy of the prediction models'],
-      ['help','Help',ICONS.help,null,'What the words and colours mean']]],
+    ['', [['home','Home',I('house'),null,'The start page']]],
+    ['This batch', [['result','Batch result',I('gauge'),null,'What the lab measured and what the system predicted'],
+      ['anomalies','Anomaly Detection',I('triangle-alert'),cnt,'Quality and time anomaly detection for this batch','par'],
+      ['anomalies/quality','Quality anomalies',I('flask-conical'),qn,'Amounts and settings outside the plant’s normal range','sub'],
+      ['anomalies/time','Time anomalies',I('timer'),tn,'Steps that ran slower than in the ideal batch','sub'],
+      ['phases','The 14 steps',I('layout-grid'),null,'How a batch is made, and how this batch did in every step'],
+      ['twin','Live view',I('monitor-dot'),null,'The tanks, the 14 steps and the expected quality'],
+      ['predict','Prediction details',I('chart-spline'),null,'Accuracy tables and the reasons behind the prediction']]],
+    ['All batches', [['list','Batch performance list',I('table-2'),null,'All batches side by side in one table'],
+      ['history','Manage past batches',I('history'),null,'Every upload: open it, delete it or use it for fine-tuning']]],
+    ['More', [['validation','File check',I('file-check-2'),null,'Were the uploaded files read correctly?'],
+      ['model','Model details',I('brain-circuit'),null,'Accuracy of the prediction models'],
+      ['help','Help',I('circle-help'),null,'What the words and colours mean']]],
   ];
   const bv = verdictOf(b);
-  let html = b ? `<a class="batchcard ${bv.level}" href="#result" title="${esc(bv.text)}"><span class="av">${ORB_ICON[bv.level]}</span><span class="bt"><b>Batch ${esc(b.batch_id)}</b><span>Step ${b.current_phase} of 14 · ${esc(bv.title)}</span></span></a>`
-               : `<a class="batchcard" href="#analyze" title="Add the files of a batch"><span class="av">${ICONS.upload.replace('class="ic"','')}</span><span class="bt"><b>No batch yet</b><span>Add one to start</span></span></a>`;
+  let html = b ? `<a class="batchcard ${bv.level}" href="#result" title="${esc(bv.text)}"><span class="av">${ORB_ICON[bv.level]}</span><span class="bt"><small>Current batch</small><b>Batch ${esc(b.batch_id)}</b><span>Step ${b.current_phase} of 14 · ${esc(bv.title)}</span><span class="bp"><i style="width:${Math.max(2,Math.min(100,+b.progress_pct||0))}%"></i></span></span></a>`
+               : `<a class="batchcard" href="#analyze" title="Add the files of a batch"><span class="av">${I('upload').replace('class="ic"','')}</span><span class="bt"><small>Current batch</small><b>No batch yet</b><span>Add one to start</span></span></a>`;
   const isOn = id => id==='anomalies' ? false : id.startsWith('anomalies/') ? (S.route==='anomalies' && S.filt.cat===id.slice(10)) : S.route===id;
-  const CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>';
+  const CHEV = `<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${LU['chevron-down']}</svg>`;
   const link = ([id,label,ic,n,hint,cls]) => `<a href="#${id==='anomalies'?'anomalies/quality':id}" class="${isOn(id)?'on':''} ${cls||''}" title="${esc(hint||label)}">${ic}<span class="lbl">${label}</span>${n!=null?`<span class="cnt ${(id==='anomalies'?hot:n>0&&cls==='sub')?'hot':''}">${n}</span>`:''}${cls==='par'?CHEV:''}</a>`;
   for(const [grp, its] of items){
     if(grp) html += `<div class="grp">${esc(grp)}</div>`;
@@ -2186,14 +2559,8 @@ function renderNav(){
 function renderCtx(){
   const b=S.batch; const res=S.res; const v=verdictOf(b);
   const sel = res && res.batch_ids && res.batch_ids.length>1 ? `<select id="batchSel" aria-label="Batch" title="This upload contains several batches — choose one">${res.batch_ids.map(i=>`<option ${i===S.bid?'selected':''}>${esc(i)}</option>`).join('')}</select>` : '';
-  const ph=b&&b.prediction.ph, sg=b&&b.prediction.sg;
-  const ribbon = b? `<a class="ribbon tech" href="#twin" title="Open the live view of this batch" style="text-decoration:none">
-      <div><span class="k">Batch</span><span class="v">${esc(b.batch_id)}</span></div>
-      <div><span class="k">Step ${b.current_phase} of 14</span><span class="bar"><i style="width:${b.progress_pct??0}%"></i></span></div>
-      <div><span class="k">pH</span><span class="v ph">${fmt(ph&&ph.value,2)}</span></div>
-      <div><span class="k">Density</span><span class="v sg">${fmt(sg&&sg.value,3)}</span></div></a>` : '';
   $('#ctx').innerHTML = (b? `${sel}<a href="#result" class="pill ${VERDICT_PILL[v.level]}" title="${esc(v.text)}"><i></i>${esc(v.title)}</a><span class="pill ${b.reliability.level} tech" title="${esc(b.reliability.reason)}"><i></i>prediction ${esc(b.reliability.level)}</span>`:'') +
-    livePillHtml() + `<button class="primary" id="ctxUpload" title="Upload the files of a batch (shortcut: U)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>Upload batch</button>`;
+    livePillHtml() + `<button class="primary" id="ctxUpload" title="Upload the files of a batch (shortcut: U)">${ic('upload')}Upload batch</button>`;
   const A = S.auth && S.auth.user;
   if(A){ const ub = document.createElement('button'); ub.className = 'userbtn'; ub.id = 'userBtn'; ub.title = 'Your account · log out';
     ub.innerHTML = `<i>${esc(initialsOf(A.display || A.name))}</i><span>${esc(A.display || A.name)}</span>`; ub.onclick = openAccount; $('#ctx').appendChild(ub); }
@@ -2208,9 +2575,11 @@ function render(){
   S.calm = !!S.quiet || pageKey === S.pageKey;   // a redraw of the page that is open (play back, step slider, step boxes, live update): no entrance effects
   document.body.classList.toggle('quiet', S.calm);
   renderNav(); renderCtx();
-  $('#crumb').textContent = CRUMBS[S.route]||'Home';
-  $('#crumbsub').textContent = SUBS[S.route]||'';
-  if(S.route==='anomalies'){ const t = S.filt.cat==='time'; $('#crumb').textContent = t ? 'Time anomalies' : 'Quality anomalies'; $('#crumbsub').textContent = t ? 'Steps that ran slower than in the plant’s ideal batch' : 'Amounts and settings outside the plant’s normal range'; }
+  let title = CRUMBS[S.route]||'Home', sub = SUBS[S.route]||'';
+  if(S.route==='anomalies'){ const t = S.filt.cat==='time'; title = t ? 'Time anomalies' : 'Quality anomalies'; sub = t ? 'Steps that ran slower than in the plant’s ideal batch' : 'Amounts and settings outside the plant’s normal range'; }
+  const grp = CRUMB_GROUP[S.route];
+  $('#crumb').innerHTML = (grp ? `<span class="bc-g">${esc(grp)}</span>${ic('chevron-right','bc-s')}` : '') + `<span class="bc-c">${esc(title)}</span>`;
+  $('#crumb').title = sub; $('#crumbsub').textContent = sub;
   document.title = (S.route==='home' || !CRUMBS[S.route] ? '' : CRUMBS[S.route]+' · ') + 'Colgate Anomaly Detection';
   const c = $('#content');
   const need = ['twin','predict','anomalies'];
@@ -2219,15 +2588,15 @@ function render(){
     case 'home': c.innerHTML = landingHtml(); wireLanding(); break;
     case 'login': c.innerHTML = loginHtml(); wireLogin(); break;
     case 'result': c.innerHTML = homeHtml(); wireHome(); break;
-    case 'twin': c.innerHTML = guideHtml('twin') + twinHtml(); wireTwin(); break;
-    case 'predict': c.innerHTML = guideHtml('predict') + predictHtml(); wirePredict(); break;
+    case 'twin': c.innerHTML = twinHtml(); wireTwin(); break;
+    case 'predict': c.innerHTML = predictHtml(); wirePredict(); break;
     case 'anomalies': c.innerHTML = problemsHtml(); wireFilters(); break;
-    case 'validation': c.innerHTML = S.res ? guideHtml('validation') + `<div class="panel">${validationHtml(S.res, S.batch)}</div>` : emptyHtml(); break;
-    case 'phases': c.innerHTML = guideHtml('phases') + phasesHtml(); wirePhases(); break;
+    case 'validation': c.innerHTML = S.res ? validationHtml(S.res, S.batch) : emptyHtml(); break;
+    case 'phases': c.innerHTML = phasesHtml(); wirePhases(); break;
     case 'list': renderList(); break;
-    case 'history': c.innerHTML = '<div class="empty nv-load">Loading past batches…</div>'; renderHistory(); break;
-    case 'model': c.innerHTML = guideHtml('model') + modelHtml(); break;
-    case 'help': c.innerHTML = helpHtml() + predictHelpHtml(); break;
+    case 'history': c.innerHTML = pageHead({eyebrow:ic('history')+'All batches', title:'Past batches', text:esc(GUIDE.history[1])}) + loadingHtml('Loading past batches…'); renderHistory(); break;
+    case 'model': c.innerHTML = modelHtml(); break;
+    case 'help': c.innerHTML = helpPage(); break;
     default: c.innerHTML = landingHtml(); wireLanding();
   }
   const ldPage = !!$('#content #ld, #content #lg');
@@ -2238,12 +2607,12 @@ function render(){
   afterRender();
 }
 /* ---------- post-render interactions: count-up numbers, scroll reveal, cards one after the other, animated bars ---------- */
-const ENTER_SEL = '#content > .guide, #content > .banner, #content > .bhead, #content > .strip, #content .qgrid > .qcard, #content .ktabs > .ktab, #content .sgrid > .stile, '
-  + '#content .fnds > .prow, #content .pstrip > a, #content .btiles > .btile, #content .anom-grid > .anom, #content .kpis > .kpi, #content .tchart > .trow, #content .stage-strip > .ss, #content .tt-panel, #content > .tt-advisor-deck';
+const ENTER_SEL = '#content > .n-ph, #content .n-kpis > .n-kpi, #content .n-res > *, #content .n-live > .n-card, #content .n-live-side > *, #content .n-grid2 > *, #content .n-srows > *, #content .sgrid > .stile, '
+  + '#content .fnds > .prow, #content .tchart > .trow, #content .n-files > .n-file, #content .n-tt > *, #content > .n-card, #content > .n-tabs, #content .n-docs > *, #content .n-welcome > *, #content .stage-strip > .ss';
 function afterRender(){
   const reduce = STILL || S.quiet || S.calm;   // a live update or a redraw of the open page comes without the entrance animations
   // count-up on big numbers
-  document.querySelectorAll('.stat .v, .kpi .val, .gz .v, .qbox .v, .ktab .n, .pstrip .n, .btile .n').forEach(el => {
+  document.querySelectorAll('.stat .v, .kpi .val, .gz .v, .qbox .v, .ktab .n, .pstrip .n, .btile .n, .n-kpi-v .v, .n-val .v, .n-num, .n-stat .v, .ldc-gv b').forEach(el => {
     if(el.dataset.counted || reduce) return; el.dataset.counted='1';
     const node = el.firstChild; if(!node || node.nodeType!==3) return;
     const txt = node.textContent.trim(); const m = txt.match(/^-?\d+(\.\d+)?$/); if(!m) return;
@@ -2252,7 +2621,7 @@ function afterRender(){
     requestAnimationFrame(tick);
   });
   // bars grow from zero
-  if(!reduce) document.querySelectorAll('.progress .bar i, .ribbon .bar i, .proc .bar i').forEach(i => { if(i.dataset.grown) return; i.dataset.grown='1'; const w=i.style.width; i.style.transition='none'; i.style.width='0'; requestAnimationFrame(()=>requestAnimationFrame(()=>{ i.style.transition='width .7s cubic-bezier(.2,.8,.2,1)'; i.style.width=w; })); });
+  if(!reduce) document.querySelectorAll('.progress .bar i, .ribbon .bar i, .proc .bar i, .n-kpi-bar i, .ldc-bar i').forEach(i => { if(i.dataset.grown) return; i.dataset.grown='1'; const w=i.style.width; i.style.transition='none'; i.style.width='0'; requestAnimationFrame(()=>requestAnimationFrame(()=>{ i.style.transition='width .7s cubic-bezier(.2,.8,.2,1)'; i.style.width=w; })); });
   // scroll reveal for panels
   const io = afterRender._io || (afterRender._io = ('IntersectionObserver' in window) ? new IntersectionObserver(es => es.forEach(x => { if(x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } }), {rootMargin:'0px 0px -8% 0px'}) : null);
   document.querySelectorAll('#content .panel, #content .stat, #content .step, #content .pcard, #content .hero, #content .ans, #content .how').forEach((el,i) => { if(el.classList.contains('rv')) return; el.classList.add('rv'); el.style.setProperty('--d', Math.min(i,10)*35+'ms'); if(io && !reduce) io.observe(el); else el.classList.add('in'); });
@@ -2298,8 +2667,8 @@ function bannerHtml(note=true){
    ${cal && cal.ph && cal.ph.n ? `Plant calibration active: pH ${cal.ph.offset>=0?'+':''}${cal.ph.offset} from ${cal.ph.n} real batch${cal.ph.n>1?'es':''}${cal.sg&&cal.sg.n?`, SG ${cal.sg.offset>=0?'+':''}${cal.sg.offset} from ${cal.sg.n}`:''} (the batch being analysed is never used to calibrate itself).`:'No plant calibration yet — enter actual results under Quality prediction to start it.'}
    ${synthetic?' Accuracy figures describe recovery of a synthetic relationship, not plant performance — retrain on the real export (<code>scripts/train.py</code>).':''}</div>`;
 }
-function emptyHtml(){ return `<div class="panel empty"><div class="dropic" style="width:60px;height:60px;border-radius:20px;background:var(--accent-wash);color:var(--accent-ink);display:inline-flex;align-items:center;justify-content:center;margin-bottom:12px">${ICONS.upload.replace('class="ic"','width="28" height="28"')}</div><h2>No batch has been checked yet</h2><p>Add the files of a batch, or try one of the examples, and this page fills in by itself.</p>
-  <div class="actions"><button class="primary" onclick="openUpload()">Upload batch</button>${S.static?'':`<button onclick="runSample('sample_real_batch_04267.zip')">Try a real finished batch</button><button class="ghost" onclick="runSample('sample_in_progress_phase6.zip')">Try a batch that is half-way</button>`}</div></div>`; }
+function emptyHtml(){ return `<div class="n-empty"><span class="n-empty-i">${ic('upload')}</span><h2>No batch has been checked yet</h2><p>Add the files of a batch, or try one of the examples, and this page fills in by itself.</p>
+  <div class="actions"><button class="primary" onclick="openUpload()">${ic('upload')}Upload batch</button>${S.static?'':`<button onclick="runSample('sample_real_batch_04267.zip')">Try a real finished batch</button><button class="ghost" onclick="runSample('sample_in_progress_phase6.zip')">Try a batch that is half-way</button>`}</div></div>`; }
 function isPhaseCorrect(e, b, p) {
   if (!e) return false;
   if (b.evaluation) {
@@ -2399,48 +2768,47 @@ function ldScene(seed){
       <linearGradient id="ldRg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--accent)"/><stop offset="1" style="stop-color:var(--accent-2)"/></linearGradient></defs><circle class="halo" cx="400" cy="400" r="400"/>${ticks}${ring('thin', 196)}</svg>
     <svg class="c1" viewBox="0 0 800 800">${ring('dash', 300)}${nodes}</svg><svg class="c2" viewBox="0 0 800 800">${ring('arc', 246)}</svg><svg class="c3" viewBox="0 0 800 800">${ring('arc2', 150)}</svg></div>`;
 }
-/* four small cards around the headline with the latest batch's own numbers (the same values the Batch result page shows) */
-function ldCardsHtml(b){
-  if(!b) return '';
-  const I = {
-    ph:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c3.4 4.1 5.5 7.3 5.5 10a5.5 5.5 0 0 1-11 0c0-2.7 2.1-5.9 5.5-10z"/></svg>',
-    sg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20h14M7 20l1.6-9h6.8L17 20M9.5 11V7.5a2.5 2.5 0 0 1 5 0V11"/></svg>',
-    st:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>',
-    an:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 3 20h18z"/><path d="M12 10v4.5m0 2.5v.3"/></svg>' };
-  const at = [[12, 38, .55, 7], [88, 38, .5, 8], [12.5, 80, .75, 6.5], [87.5, 80, .7, 7.5]];
-  const card = (i, dc, html) => { const [x, y, z, t] = at[i]; return `<div class="ld-o ld-c" style="left:${x}%;top:${y}%;--w:232px;--z:${z};--t:${t}s;--dl:-${(i * 1.7).toFixed(1)}s;--in:${650 + i * 130}ms;--zi:9"><div class="ld-dc" style="--dc:${dc}">${html}</div></div>`; };
-  const q = (t, i) => {
-    const p = (b.prediction && b.prediction[t]) || {}, act = b.actual ? b.actual[t] : null, d = t === 'ph' ? 2 : 3, spec = specOf(t), v = p.value;
-    const dom = t === 'ph' ? [8.6, 10.7] : [1.56, 1.67], X = x => Math.max(2, Math.min(98, (x - dom[0]) / (dom[1] - dom[0]) * 100));
-    const st = v == null ? '<span class="st na">No value</span>' : inSpec(t, v) ? '<span class="st">In range</span>' : '<span class="st bad">Out of range</span>';
-    return card(i, t === 'ph' ? 'var(--s-ph)' : 'var(--s-sg)', `<div class="h">${I[t]}Predicted ${Q_NAME[t]}${st}</div><span class="v">${v != null ? fmt(v, d) : '—'}</span>`
-      + `<span class="s">${act != null ? `lab result ${fmt(act, d)}<br>` : ''}allowed ${spec[0].toFixed(2)} to ${spec[1].toFixed(2)}</span>`
-      + `<div class="mb"><i style="left:${X(spec[0]).toFixed(1)}%;width:${(X(spec[1]) - X(spec[0])).toFixed(1)}%"></i>${v != null ? `<b style="left:${X(v).toFixed(1)}%"></b>` : ''}</div>`);
-  };
-  const done = !!(b.status && b.status.complete), pc = Math.max(2, Math.min(100, +b.progress_pct || 0));
+/* the console on the landing page: a small live view of the latest batch, built from its own numbers (display only) */
+function ldConsoleHtml(b, v, col, liveLine){
+  if(!b) return `<div class="ld-console"><div class="ldc-h"><span class="ldc-dots"><i></i><i></i><i></i></span><b>No batch yet</b></div><div class="ldc-b"><p>Upload the export files of one batch: the system checks all 14 steps and predicts the final pH and SG.</p><button class="primary" onclick="openUpload()">${ic('upload')}Upload batch</button>${liveLine}</div></div>`;
   const tc = ttCounts(b), kc = tc ? null : kindCounts(b.anomalies || []);
   const lv = k => tc ? ttLevelOf(tc[k]) : (kc[k].crit ? 'bad' : kc[k].warn ? 'warn' : 'ok');
-  const nq = tc ? tc.quality.n : kc.quality.n, nt = tc ? tc.time.n : kc.time.n, lq = lv('quality'), lt = lv('time');
-  const total = tc ? nq + nt : (b.anomaly_summary ? b.anomaly_summary.n : nq + nt);
-  const C = {bad: 'var(--crit)', warn: 'var(--warn)', ok: 'var(--good)', na: 'var(--muted)'};
-  const worst = [lq, lt].includes('bad') ? 'bad' : [lq, lt].includes('warn') ? 'warn' : 'ok';
-  return q('ph', 0) + q('sg', 1)
-    + card(2, 'var(--accent)', `<div class="h">${I.st}Production steps<span class="st ${done ? '' : 'warn'}">${done ? 'Finished' : 'Running'}</span></div><span class="v">${b.current_phase}<small>/ 14</small></span><span class="s">${esc(stepName(b.current_phase))}</span><div class="mb"><i class="pg" style="width:${pc}%"></i></div>`)
-    + card(3, C[worst], `<div class="h">${I.an}Anomalies<span class="st ${worst === 'ok' ? '' : worst}">${worst === 'bad' ? 'To review' : worst === 'warn' ? 'To watch' : 'None'}</span></div><span class="v">${total}</span><div class="ch"><span style="--c:${C[lq]}"><i></i>Quality ${nq}</span><span style="--c:${C[lt]}"><i></i>Time ${nt}</span></div>`);
+  const C = {bad:'var(--crit)', warn:'var(--warn)', ok:'var(--good)', na:'var(--muted)'};
+  const nq = tc ? tc.quality.n : kc.quality.n, nt = tc ? tc.time.n : kc.time.n;
+  const g = t => { const p = (b.prediction && b.prediction[t]) || {}, act = b.actual ? b.actual[t] : null, d = t === 'ph' ? 2 : 3, spec = specOf(t);
+    return `<div class="ldc-g" style="--c:${t === 'ph' ? 'var(--s-ph)' : 'var(--s-sg)'}">${gaugeSvg({dom: t === 'ph' ? [8.6,10.7] : [1.56,1.67], spec, lo:p.lo, hi:p.hi, act, pred:p.value, d, marks:[[spec[0], spec[0].toFixed(2)], [spec[1], spec[1].toFixed(2)]], label:`${Q_NAME[t]}: predicted ${fmt(p.value, d)}`})}<div class="ldc-gv"><span>Predicted ${Q_NAME[t]}</span><b>${p.value != null ? fmt(p.value, d) : '—'}</b><small>${act != null ? `lab result ${fmt(act, d)}` : 'not measured by the lab yet'}</small></div></div>`; };
+  const pc = Math.max(2, Math.min(100, +b.progress_pct || 0));
+  return `<div class="ld-console"><div class="ldc-h"><span class="ldc-dots"><i></i><i></i><i></i></span><b>Latest batch ${esc(b.batch_id)}</b><span class="ldc-v" style="--c:${col}"><i></i>${esc(v.title)}</span></div>
+    <div class="ldc-b"><div class="ldc-gs">${g('ph')}${g('sg')}</div>
+      <div class="ldc-row"><span>${ic('workflow')}Step <b>${b.current_phase}</b> of 14 · ${esc(stepName(b.current_phase))}</span><span class="ldc-bar"><i style="width:${pc}%"></i></span></div>
+      <div class="ldc-chips"><span style="--c:${C[lv('quality')]}"><i></i>Quality anomalies <b>${nq}</b></span><span style="--c:${C[lv('time')]}"><i></i>Time anomalies <b>${nt}</b></span></div>${liveLine}</div></div>`;
+}
+/* two small cards floating next to the console: how close the pH estimate was to the lab, and the confidence (real values only) */
+function ldChipsHtml(b){
+  if(!b) return '';
+  const chips = []; const p = b.prediction && b.prediction.ph, act = b.actual && b.actual.ph, rel = b.reliability || {};
+  if(p && p.value != null && act != null){ const dd = p.value - act; chips.push([ic('target'), `pH estimate vs lab <b>${dd >= 0 ? '+' : ''}${dd.toFixed(2)}</b>`]); }
+  if(rel.level) chips.push([ic('shield-check'), `<b>${esc(REL_LABEL[rel.level] || rel.level)}</b> in the prediction`]);
+  if(b.train) chips.push([ic('factory'), `Production line <b>${esc(b.train)}</b>`]);
+  const at = [[16, 8, .5, 7], [82, 95, .6, 8], [14, 93, .7, 6.5]];
+  return chips.slice(0, 3).map(([i, t], k) => `<div class="ld-o ld-chipf" style="left:${at[k][0]}%;top:${at[k][1]}%;--w:200px;--z:${at[k][2]};--t:${at[k][3]}s;--dl:-${(k * 1.7).toFixed(1)}s;--in:${900 + k * 150}ms;--zi:12"><div class="ld-dc">${i}<span>${t}</span></div></div>`).join('');
 }
 function landingHtml(){
   const b = S.batch, v = b ? verdictOf(b) : null, col = v ? ({ok:'var(--good)', warn:'var(--warn)', bad:'var(--crit)'}[v.level] || 'var(--muted)') : 'var(--muted)';
-  const up = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>';
+  const ms = (S.res && S.res.model_summary) || (S.kb && S.kb.metrics && S.kb.metrics.summary) || null;
   const logo = document.querySelector('.brand .logo') ? document.querySelector('.brand .logo').outerHTML.replace(/id="lg-/g, 'id="ldlg-').replace(/url\(#lg-/g, 'url(#ldlg-') : '';
   const upArrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>';
   const L = S.live, liveLine = L && L.enabled ? `<div class="ld-live"><span class="lvdot ${L.last_error ? 'err' : 'on'}"></span>Live database: ${L.last_error ? 'the last check failed' : (L.watching || []).length ? 'watching ' + plural(L.watching.length, 'batch', 'batches') : 'connected'}</div>` : '';
-  const cta = `<button class="ld-cta" id="ldGo" title="Open the result of the latest batch">Click to test<span class="ar">${upArrow}</span></button>`
-    + (b ? `<div class="ld-chip" style="--c:${col}"><i></i>Latest batch ${esc(b.batch_id)} · ${esc(v.title)}</div>` : '') + liveLine;
-  return `<section class="ld" id="ld">${ldScene(5)}${ldCardsHtml(b)}
-    <header class="ld-top"><a class="ld-brand" href="#home">${logo}<b>Colgate</b><span>Anomaly Detection</span></a>
-      <nav><a class="ld-link" href="#result">Batch result</a><a class="ld-link" href="#list">Batch list</a>${S.auth && S.auth.user ? `<button class="ld-link" onclick="openAccount()" title="Your account">${esc(S.auth.user.display || S.auth.user.name)}</button>` : `<a class="ld-link" href="#login">Log in</a>`}<button class="primary" onclick="openUpload()">${up}Upload batch</button></nav></header>
-    <div class="ld-center"><span class="ld-eye"><i></i>AI quality platform for toothpaste batches</span><h1>The Power of <em>AI</em>.<br>The Science of Prediction.<br>The Future of Quality.</h1>
-      <p class="ld-sub">Predicts the final pH and SG of every batch while it is still being made, and points out quality and time anomalies step by step.</p>${cta}</div>
+  const dark = document.documentElement.getAttribute('data-theme') !== 'light';
+  const nav = `<header class="ld-top"><a class="ld-brand" href="#home">${logo}<b>Colgate</b><span>Anomaly Detection</span></a>
+    <nav><a class="ld-link" href="#result">Batch result</a><a class="ld-link" href="#list">Batch list</a><a class="ld-link" href="#help">Help</a>${S.auth && S.auth.user ? `<button class="ld-link" onclick="openAccount()" title="Your account">${esc(S.auth.user.display || S.auth.user.name)}</button>` : `<a class="ld-link" href="#login">Log in</a>`}<button class="ld-link ld-theme" onclick="document.getElementById('themeBtn').click()" title="Switch light / dark" aria-label="Switch light / dark">${ic(dark ? 'sun' : 'moon')}</button><button class="primary" onclick="openUpload()">${ic('upload')}Upload batch</button></nav></header>`;
+  const facts = [ms && ms.n_batches ? `<span>${ic('database')}<b>${Number(ms.n_batches).toLocaleString('en-US')}</b> batches behind the models</span>` : '', `<span>${ic('workflow')}<b>14</b> production steps checked</span>`, `<span>${ic('target')}<b>pH</b> and <b>SG</b> predicted</span>`].join('');
+  const copy = `<div class="ld-copy"><span class="ld-eye"><i></i>AI quality platform for toothpaste batches</span>
+    <h1 class="ld-h"><span class="ln">The Power of <em>AI</em>.</span><span class="ln">The Science of Prediction.</span><span class="ln">The Future of Quality.</span></h1>
+    <p class="ld-sub">Predicts the final pH and SG of every batch while it is still being made, and points out quality and time anomalies step by step.</p>
+    <div class="ld-ctas"><button class="ld-cta" id="ldGo" title="Open the result of the latest batch">Click to test<span class="ar">${upArrow}</span></button><a class="ld-sec" href="#help">${ic('book-open')}How it works</a></div>
+    <div class="ld-facts">${facts}</div></div>`;
+  return `<section class="ld" id="ld">${ldScene(5)}${nav}<div class="ld-hero">${copy}<div class="ld-stage">${ldConsoleHtml(b, v, col, liveLine)}${ldChipsHtml(b)}</div></div>
     <button class="ld-hint" id="ldHint" aria-label="Go to the batch result"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg>or scroll</button></section>`;
 }
 function wireLanding(){
@@ -3003,46 +3371,57 @@ function homeHtml(){
   const isLocalFile = window.location.protocol === 'file:';
   const fileWarning = isLocalFile ? `<div class="banner"><b>Opened as a local file.</b> The page is talking to the backend at <code>http://127.0.0.1:8050</code>. <a href="http://127.0.0.1:8050" target="_blank">Open it over HTTP</a> for the full experience.</div>` : '';
   if(!b){
-    const how = `<div class="how3">
-      <div class="how"><span class="n">1</span><b>Add the batch files</b><span class="t">Press “Upload batch” and drop the export files of one batch — CSV, Excel or a ZIP.</span></div>
-      <div class="how"><span class="n">2</span><b>The system checks every step</b><span class="t">It follows the batch through its 14 production steps and predicts the final pH and specific gravity.</span></div>
-      <div class="how"><span class="n">3</span><b>You get a clear answer</b><span class="t">The lab result next to the prediction, and any quality or timing problem that was found.</span></div></div>`;
-    const quick = S.static ? '' : `<div class="quick"><span>No file at hand? Try an example:</span>
+    const quick = S.static ? '' : `<div class="n-actions"><span class="muted">No file at hand? Try an example:</span>
       <button onclick="runSample('sample_real_batch_04267.zip')">Real finished batch</button>
       <button onclick="runSample('sample_in_progress_phase6.zip')">Batch that is half-way</button></div>`;
-    return `${fileWarning}
-  <div class="hero verdict none">
-    <div class="vmain"><div class="orb">${ORB_ICON.none}</div><div>
-      <div class="eyebrow">Welcome</div>
-      <h1>Find out if a toothpaste batch is <em>OK</em> — before the lab does.</h1>
-      <p class="lead">Add the files of a batch. The system predicts the final pH and specific gravity and tells you in plain words if anything went wrong.</p>
-      <div class="actions"><button class="primary big" onclick="openUpload()">Upload batch</button><a href="#help"><button class="ghost">How does it work?</button></a></div>
-      ${quick}</div></div>
-    <div class="art">${heroTrainSvg()}</div>
-  </div>
-  <div class="sec-h"><h2>How it works</h2></div>${how}`;
+    return `${fileWarning}${pageHead({eyebrow:ic('sparkles')+'Welcome', title:'Find out if a toothpaste batch is <em>OK</em> — before the lab does.', text:'Add the files of a batch. The system predicts the final pH and specific gravity and tells you in plain words if anything went wrong.',
+      side:`<button class="primary big" onclick="openUpload()">${ic('upload')}Upload batch</button><a class="n-btn" href="#help">${ic('circle-help')}How does it work?</a>`})}${quick}
+      ${card({icon:'workflow', title:'How it works', body:`<div class="n-welcome">
+      <div class="how"><span class="n">1</span><b>Add the batch files</b><span class="t">Press “Upload batch” and drop the export files of one batch — CSV, Excel or a ZIP.</span></div>
+      <div class="how"><span class="n">2</span><b>The system checks every step</b><span class="t">It follows the batch through its 14 production steps and predicts the final pH and specific gravity.</span></div>
+      <div class="how"><span class="n">3</span><b>You get a clear answer</b><span class="t">The lab result next to the prediction, and any quality or timing problem that was found.</span></div></div>`})}`;
   }
   const kc = kindCounts(b.anomalies || []);
-  const strip = (k, title, c, none) => `<a class="btile ${c.crit?'bad':c.warn?'warn':'ok'}" href="#anomalies/${k}" data-kind="${k}"><span class="n">${c.n}</span><span class="t"><b>${title}</b><span>${c.n ? [c.crit?`${c.crit} serious`:'', c.warn?`${c.warn} to check`:'', c.info?plural(c.info,'note'):''].filter(Boolean).join(' · ') : none}</span></span><span class="go">→</span></a>`;
-  const tc = ttCounts(b);
-  const stripT = (k, title, c) => `<a class="btile ${ttLevelOf(c)==='na'?'':ttLevelOf(c)}" href="#anomalies/${k}" data-kind="${k}" title="Compared with the plant’s ideal batch · score 100 or more counts as an anomaly"><span class="n">${c.has?c.n:'–'}</span><span class="t"><b>${title}</b><span>${ttCountText(c,k)}</span></span><span class="go">→</span></a>`;
-  const rel = b.reliability || {}; const hasLab = b.actual && (b.actual.ph!=null || b.actual.sg!=null);
-  const relNote = rel.level && rel.level!=='ok' ? `<p class="small muted" style="margin:10px 4px 0">Confidence in the prediction: <b style="color:var(--ink-2)">${esc((REL_LABEL[rel.level]||rel.level).replace(' confidence','').toLowerCase())}</b>${rel.reason?` — ${esc(rel.reason.replace('model inputs missing (imputed with training medians)','readings were missing in the files, so typical values were used instead'))}`:''}.</p>` : '';
-  // the steps tile: a ring that fills with the planned work done (the same progress the Live view shows)
+  const tc = ttCounts(b); const rel = b.reliability || {};
+  const tip = 'Compared with the plant’s ideal batch · score 100 or more counts as an anomaly';
+  const srow = (cls, href, kind, lead, title, sub, t) => `<a class="n-srow ${cls}" href="${href}"${kind?` data-kind="${kind}"`:''}${t?` title="${esc(t)}"`:''}>${lead}<span class="t"><b>${title}</b><span>${sub}</span></span>${ic('chevron-right','go')}</a>`;
+  const strip = (k, title, c, none) => srow(c.crit?'bad':c.warn?'warn':'ok', `#anomalies/${k}`, k, `<span class="n-num">${c.n}</span>`, title, c.n ? [c.crit?`${c.crit} serious`:'', c.warn?`${c.warn} to check`:'', c.info?plural(c.info,'note'):''].filter(Boolean).join(' · ') : none);
+  const stripT = (k, title, c) => srow(ttLevelOf(c)==='na'?'':ttLevelOf(c), `#anomalies/${k}`, k, `<span class="n-num">${c.has?c.n:'–'}</span>`, title, ttCountText(c,k), tip);
   const pc = Math.max(0, Math.min(100, +b.progress_pct || 0)), RING = 2 * Math.PI * 21;
-  const stepsTile = `<a class="btile steps" href="#phases" title="Open the 14 production steps"><span class="ring"><svg viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="21"/><circle class="rg" cx="25" cy="25" r="21" style="stroke-dasharray:${RING.toFixed(1)};--off:${(RING * (1 - pc / 100)).toFixed(1)}"/></svg><b>${b.current_phase}</b></span>`
-    + `<span class="t"><b>Production steps</b><span>${v.done ? 'all 14 steps are done' : `step ${b.current_phase} of 14 · still running`}</span></span><span class="go">→</span></a>`;
-  return `${fileWarning}
-  <div class="bhead ${v.level}"><div class="bh-top"><div class="ico">${ORB_ICON[v.level]}</div><div style="min-width:0">
-    <div class="eyebrow">${v.done?'Finished batch':`Batch in progress · step ${b.current_phase} of 14`} · checked ${esc(fmtTime(S.res.uploaded_at||S.res.generated_at)||'')}</div>
-    <h1>Batch ${esc(b.batch_id)} <span class="pill ${VERDICT_PILL[v.level]}"><i></i>${esc(v.title)}</span></h1>
-    <p class="lead">${esc(v.text)}</p>
-    <p class="small muted tech" style="margin:8px 0 0">${esc(b.train?('Train '+b.train+' · '):'')}${esc(b.lot?('Lot '+b.lot+' · '):'')}${esc(S.res.filename||'')} · prediction ${esc(rel.level||'')}${rel.reason?' ('+esc(rel.reason)+')':''}</p></div></div>
-    <div class="btiles">${stepsTile}${tc ? stripT('quality','Quality anomalies',tc.quality)+stripT('time','Time anomalies',tc.time) : strip('quality','Quality Detection',kc.quality,'nothing found')+strip('time','Time Detection',kc.time,'every step ran in its normal time')}</div>
-    ${tc?'<p class="bnote">Compared with the plant’s ideal batch · score 100 or more counts as an anomaly.</p>':''}<span class="shine"></span></div>
-  <div class="qgrid">${qCardHtml('ph', b)}${qCardHtml('sg', b)}</div>${relNote}
-  <div class="panel tpanel" style="margin-top:16px"><h2>How the prediction changed during the batch</h2><p class="small muted">After every step the system predicts the final value again. Each dot is one step; the dashed line is the lab result.</p><div class="chart" id="homeTrend"></div></div>
-  <div style="margin-top:16px">${bannerHtml()}</div>`;
+  const ring = `<span class="n-ring"><svg viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="21"/><circle class="rg" cx="25" cy="25" r="21" style="stroke-dasharray:${RING.toFixed(1)};--off:${(RING * (1 - pc / 100)).toFixed(1)}"/></svg><b>${b.current_phase}</b></span>`;
+  const relWord = (REL_LABEL[rel.level]||rel.level||'').replace(' confidence','').toLowerCase();
+  const relRow = rel.level ? `<div class="n-srow ${rel.level==='ok'?'ok':rel.level==='unreliable'?'bad':'warn'}"><span class="n-ico">${ic('shield-check')}</span><span class="t"><b>Confidence in the prediction: ${esc(relWord)}</b><span>${rel.reason ? esc(rel.reason.replace('model inputs missing (imputed with training medians)','readings were missing in the files, so typical values were used instead')) : esc(REL_LABEL[rel.level]||'')}</span></span></div>` : '';
+  const status = `<section class="n-card n-status ${v.level}"><div class="n-verdict"><span class="n-orb">${ORB_ICON[v.level]}</span><div><span class="n-k">Batch result</span><b>${esc(v.title)}</b></div></div>
+    <div class="n-srows">${srow('steps', '#phases', '', ring, 'Production steps', v.done ? 'all 14 steps are done' : `step ${b.current_phase} of 14 · still running`, 'Open the 14 production steps')}
+      ${tc ? stripT('quality','Quality anomalies',tc.quality)+stripT('time','Time anomalies',tc.time) : strip('quality','Quality Detection',kc.quality,'nothing found')+strip('time','Time Detection',kc.time,'every step ran in its normal time')}${relRow}</div>
+    ${tc?`<p class="n-foot">${tip}.</p>`:''}</section>`;
+  const leg = `<div class="qleg"><span><i class="l-ok"></i>allowed range</span><span><i class="l-a"></i>lab result</span><span><i class="l-p"></i>prediction</span><span><i class="l-l"></i>likely range</span></div>`;
+  const quality = card({cls:'n-quality', icon:'target', title:'Final quality', sub:'What the lab measured, next to what the system predicted, for pH and for specific gravity', body:`<div class="n-qgrid">${qColHtml('ph', b)}${qColHtml('sg', b)}</div>${leg}`});
+  const head = pageHead({eyebrow:`${ic(v.done?'circle-check':'activity')}${v.done?'Finished batch':`Batch in progress · step ${b.current_phase} of 14`} · checked ${esc(fmtTime(S.res.uploaded_at||S.res.generated_at)||'')}`,
+    title:`Batch ${esc(b.batch_id)} <span class="pill ${VERDICT_PILL[v.level]}"><i></i>${esc(v.title)}</span>`, text:esc(v.text),
+    meta:`<span class="tech">${esc(b.train?('Train '+b.train+' · '):'')}${esc(b.lot?('Lot '+b.lot+' · '):'')}${esc(S.res.filename||'')} · prediction ${esc(rel.level||'')}${rel.reason?' ('+esc(rel.reason)+')':''}</span>`,
+    side:`<a class="n-btn" href="#twin">${ic('monitor-dot')}Live view</a><a class="n-btn" href="#predict">${ic('chart-spline')}Prediction details</a><a class="n-btn" href="#phases">${ic('layout-grid')}The 14 steps</a>`});
+  const journey = card({cls:'n-journey', icon:'chart-spline', title:'How the prediction changed during the batch', sub:'After every step the system predicts the final value again. Each dot is one step; the dashed line is the lab result.', body:'<div class="chart" id="homeTrend"></div>'});
+  return `${fileWarning}${head}<div class="n-res">${quality}${status}</div>${journey}<div class="n-notes">${bannerHtml()}</div>`;
+}
+/* one quality number (pH or SG) on Batch result: a gauge, the lab result next to the prediction, one sentence. Display only. */
+function qColHtml(t, b){
+  const p=(b.prediction&&b.prediction[t])||{}; const act=b.actual?b.actual[t]:null; const pred=p.value; const spec=specOf(t); const d=t==='ph'?2:3;
+  const dom = t==='ph' ? [8.6,10.7] : [1.56,1.67];
+  const v = act!=null ? act : pred; const ok = v==null ? null : inSpec(t,v);
+  const diff = act!=null && pred!=null ? pred-act : null; const tiny = t==='ph'?0.005:0.0005;
+  const note = diff!=null ? (Math.abs(diff)<tiny ? 'The prediction matched the lab result.' : `The prediction was <b>${fmt(Math.abs(diff),d)} ${diff>0?'higher':'lower'}</b> than the lab result — ${Math.abs(diff)<=Q_TOL[t]?'a close match':'a clear difference'}.`)
+    : act!=null ? 'No prediction is available for this batch.'
+    : pred!=null ? 'The lab has not measured this batch yet, so the prediction is the best estimate for now.'
+    : 'There is not enough data in the files to predict this value.';
+  const val = (cls, label, x, sub) => { const out = x!=null && !inSpec(t,x);
+    return `<div class="n-val ${cls}"><span class="k">${label}</span>${x!=null?`<span class="v ${out?'out':''}">${fmt(x,d)}</span>`:`<span class="v none">${cls==='act'?'Not measured yet':'No prediction'}</span>`}<span class="s ${out?'out':''}">${out?'outside the allowed range':sub}</span></div>`; };
+  const label = `${Q_TITLE[t][0]}: allowed range ${spec[0]} to ${spec[1]}${act!=null?', lab result '+fmt(act,d):''}${pred!=null?', prediction '+fmt(pred,d):''}`;
+  return `<div class="n-q" data-q="${t}" style="--c:${t==='ph'?'var(--s-ph)':'var(--s-sg)'}">
+    <div class="n-q-h"><div><h3>${Q_TITLE[t][0]}</h3><span>${Q_TITLE[t][1]}</span></div>${ok==null?'<span class="badge na">No value yet</span>':ok?'<span class="badge ok">✓ Inside the allowed range</span>':'<span class="badge bad">✕ Outside the allowed range</span>'}</div>
+    <div class="n-q-g">${gaugeSvg({dom, spec, lo:p.lo, hi:p.hi, act, pred, d, marks:[[spec[0], spec[0].toFixed(2)], [spec[1], spec[1].toFixed(2)]], label})}</div>
+    <div class="n-q-v">${val('act','Actual · lab result',act,'measured by the lab')}${val('pred','Predicted by the system',pred,p.lo!=null?`likely between ${fmt(p.lo,d)} and ${fmt(p.hi,d)}`:(pred!=null?'estimated from the batch records':'&nbsp;'))}</div>
+    <p class="n-q-note">${note}</p></div>`;
 }
 function wireHome(){
   const b=S.batch; if(!b) return;
@@ -3052,7 +3431,7 @@ function wireHome(){
       c.onmousemove=ev=>{ const e=b.timeline.find(x=>x.phase==c.dataset.k); if(!e) return; const p=e['pred_'+c.dataset.t]; const d=c.dataset.t==='ph'?2:3;
         tip(ev,`<b>After step ${e.phase}</b> · ${esc(e.short||'')}<br>predicted final ${c.dataset.t==='ph'?'pH':'SG'} <b>${fmt(p.value,d)}</b>${p.lo!=null?`<br><span style="opacity:.8">likely ${fmt(p.lo,d)} to ${fmt(p.hi,d)}</span>`:''}`); }; }); }
   const f=$('#actualForm'); if(f) f.onsubmit=submitActual;
-  document.querySelectorAll('.pstrip a[data-kind], .btile[data-kind]').forEach(a=>a.onclick=()=>{ S.filt.cat=a.dataset.kind; });
+  document.querySelectorAll('.pstrip a[data-kind], .btile[data-kind], .n-srow[data-kind]').forEach(a=>a.onclick=()=>{ S.filt.cat=a.dataset.kind; });
 }
 function heroTrainSvg(){
   return `<svg viewBox="0 0 440 290" role="img" aria-label="Process train">
@@ -3348,13 +3727,13 @@ function processTimingsHtml(b){
     </tr>`;
   }).join('');
 
-  return `<div class="panel" style="margin-top:16px" id="processTimingsSection">
-    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px">
-      <div>
-        <h2 style="margin:0 0 4px">How long did each step take?</h2>
-        <p class="small muted" style="margin:0">When every step started and finished, how long it took and how long the recipe plans for it. Green = on time, red = slower than planned.</p>
-      </div>
-      <div class="tech" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+  return `<section class="n-card n-timing" id="processTimingsSection">
+    <div class="n-card-h">
+      <div class="n-card-t"><span class="n-card-i">${ic('timer')}</span><div class="n-card-tt">
+        <h2>How long did each step take?</h2>
+        <p>When every step started and finished, how long it took and how long the recipe plans for it. Green = on time, red = slower than planned.</p>
+      </div></div>
+      <div class="n-card-a tech">
         <span class="tag ok">Target Cycle: ${totalTgt} min</span>
         ${totalAct != null ? `<span class="tag" style="font-weight:700">Actual Cycle: ${fmt(totalAct, 1)} min (${totalVar > 0 ? '+' : ''}${fmt(totalVar, 1)} min)</span>` : ''}
         <span class="tag doc">${onTimeCount} / 14 on-target</span>
@@ -3362,23 +3741,24 @@ function processTimingsHtml(b){
       </div>
     </div>
 
-    <div class="grid4" style="margin:14px 0 16px;gap:10px">
-      <div class="stat mini">
+    <div class="n-card-b">
+    <div class="n-minis">
+      <div class="n-mini">
         <div class="l">Planned working time</div>
         <div class="v" style="font-size:22px;color:var(--accent)">${totalTgt} <small style="font-size:12px;color:var(--muted)">min (${fmtDur(totalTgt)})</small></div>
         <div class="d">what the recipe allows for all 14 steps</div>
       </div>
-      <div class="stat mini">
+      <div class="n-mini">
         <div class="l">Actual working time</div>
         <div class="v" style="font-size:22px;color:var(--ink)">${totalAct != null ? fmt(totalAct, 1) : '—'} <small style="font-size:12px;color:var(--muted)">min</small></div>
         <div class="d">${totalVar != null ? (totalVar > 0 ? fmtDur(totalVar) + ' more than planned' : (totalVar < 0 ? fmtDur(totalVar) + ' less than planned' : 'exactly as planned')) : 'still running'}</div>
       </div>
-      <div class="stat mini">
+      <div class="n-mini">
         <div class="l">Steps on time</div>
         <div class="v" style="font-size:22px;color:${delayedCount === 0 ? 'var(--good-text)' : 'var(--crit)'}">${onTimeCount} / 14 <small style="font-size:12px;color:var(--muted)">steps</small></div>
         <div class="d">${delayedCount} step${delayedCount===1?'':'s'} ran slow</div>
       </div>
-      <div class="stat mini">
+      <div class="n-mini">
         <div class="l">Records in the files</div>
         <div class="v" style="font-size:22px;color:var(--ink)">${sts.length} <small style="font-size:12px;color:var(--muted)">operations</small></div>
         <div class="d">every action the plant system logged</div>
@@ -3437,33 +3817,38 @@ function processTimingsHtml(b){
         </table>
       </div>
     </details>` : ''}
-  </div>`;
+  </div></section>`;
 }
 
 /* ============================================================ twin ============================================================ */
 function twinHtml(){
   const b=S.batch, res=S.res; const view = S.phaseView ?? b.current_phase; const entry=entryOf(); const st=b.status; const replaying = view!==b.current_phase;
-  return `${bannerHtml(false)}
-  <div class="strip">
-    <div class="id">Batch ${esc(b.batch_id)}<small>${esc(b.train?('Train '+b.train):'')} ${esc(b.lot?('· Lot '+b.lot):'')} · ${esc(res.filename||'')}</small></div>
-    <div class="progress"><div class="cap"><span>Step <b>${entry.phase}</b> of 14 — ${esc(entry.name)}</span><span>${replaying?'looking back at step '+entry.phase+' (the batch is now at step '+b.current_phase+')':(st.complete?'batch finished':'batch still running')}</span></div>
-      <div class="bar"><i style="width:${replaying?pct(entry.phase):b.progress_pct}%"></i></div>
-      <div class="cap"><span class="muted" title="${esc(b.progress_basis)}">${replaying?pct(entry.phase).toFixed(1):b.progress_pct} % of the planned work done · ${st.phases_completed} of 14 steps finished</span><span class="muted">${esc(fmtTime(st.last_record))}</span></div></div>
-    <a href="#anomalies" class="pill ${entry.anomaly_summary.status}" title="Open the problems found"><i></i><span class="simple-only">${problemsText(entry.anomaly_summary.by_severity)}</span><span class="tech">${entry.anomaly_summary.status==='normal'?'no anomalies':entry.anomaly_summary.by_severity.critical+' critical · '+entry.anomaly_summary.by_severity.warning+' warning'}</span></a>
-    <span class="pill ${b.reliability.level}" title="${esc(b.reliability.reason)}"><i></i><span class="simple-only">${esc(REL_LABEL[b.reliability.level]||b.reliability.level)}</span><span class="tech">prediction ${esc(b.reliability.level)}</span></span>
-    <div class="replay"><button id="replayBtn" title="Play the batch back step by step">${S.replayTimer?'■ Stop':'▶ Play back'}</button><input type="range" id="phaseRange" min="${b.timeline[0].phase}" max="${b.current_phase}" value="${view}" aria-label="Step to view" title="Drag to look at an earlier step"></div>
-  </div>
-  <div class="twin">
-    <div class="panel schem" style="padding:10px 10px 6px">${schematicSvg(b, entry)}<div class="vessel-detail" id="vesselDetail"></div>
-      <div class="legend"><span><b style="border-color:var(--flow)"></b>material</span><span><b style="border-color:var(--steam)"></b>steam jacket</span><span><b style="border-color:var(--chill)"></b>chilled jacket</span><span><b style="border-color:var(--vac)"></b>vacuum</span><span><b style="border-color:var(--product)"></b>finished paste</span><span class="muted">a tank fills up as its ingredients go in · click a tank to learn about its step</span></div>
-      <div class="heatbar"><span>Colour the tanks by:</span>${[['off','Nothing'],['temp','Temperature'],['vac','Vacuum (pressure)']].map(([v,l])=>`<button class="chip ${(S.heat||'off')===v?'on':''}" onclick="S.heat='${v}';render()">${l}</button>`).join('')}
-        ${S.heat==='temp'?'<span>25 °C</span><i class="scale" style="background:linear-gradient(90deg,hsl(220 78% 54%),hsl(290 78% 54%),hsl(360 78% 54%))"></i><span>70 °C</span>':S.heat==='vac'?'<span>0</span><i class="scale" style="background:linear-gradient(90deg,hsl(190 72% 70%),hsl(265 72% 38%))"></i><span>−760 mmHg</span>':''}
-        ${S.heat&&S.heat!=='off'?'<span class="muted">readings recorded at the step shown · only the gel kettle and the mixer are measured, the other tanks stay grey</span>':'<span class="muted">moving dots = material or vacuum flowing in the step shown</span>'}</div>
-      <div class="lgd" style="padding:8px 6px 0"><span><i style="background:var(--good)"></i>step is fine</span><span><i style="background:var(--crit)"></i>something to look at</span><span><i style="background:var(--accent-wash);border:2px solid var(--accent)"></i>current step</span><span class="muted">click a box to see the batch at that step</span></div>
-      <div class="rail" id="rail">${railHtml(b, view)}</div></div>
-    <div class="kpis">${kpiHtml('ph', entry, b)}${kpiHtml('sg', entry, b)}<div class="panel chart" id="trend"></div></div>
-  </div>
-  ${processTimingsHtml(b)}`;
+  const sv = entry.anomaly_summary.by_severity || {}; const rl = b.reliability || {};
+  const head = pageHead({eyebrow:`${ic('monitor-dot')}Live view${b.train?' · Train '+esc(b.train):''}${b.lot?' · Lot '+esc(b.lot):''}${res.filename?' · '+esc(res.filename):''}`,
+    title:`Batch ${esc(b.batch_id)}`, text:esc(GUIDE.twin[1]),
+    side:`<div class="replay n-replay"><button id="replayBtn" class="${S.replayTimer?'on':''}" title="Play the batch back step by step">${S.replayTimer?ic('square')+'Stop':ic('play')+'Play back'}</button><input type="range" id="phaseRange" min="${b.timeline[0].phase}" max="${b.current_phase}" value="${view}" aria-label="Step to view" title="Drag to look at an earlier step"><span class="n-rv">step <b>${view}</b> of ${b.current_phase}</span></div>`});
+  const done = replaying ? pct(entry.phase) : (+b.progress_pct || 0);
+  const kp = kpiRow([
+    {icon:'workflow', label: replaying ? 'Looking back at step' : 'Step', value: entry.phase, unit:'of 14', sub: esc(entry.name)},
+    {icon:'activity', label:'Planned work done', value:(replaying?pct(entry.phase).toFixed(1):b.progress_pct), unit:'%', title:b.progress_basis,
+      sub:`${st.phases_completed} of 14 steps finished · ${replaying?'the batch is now at step '+b.current_phase:(st.complete?'batch finished':'batch still running')}<span class="n-kpi-bar"><i style="width:${Math.max(1,Math.min(100,done))}%"></i></span>`},
+    {icon:'triangle-alert', label:'Findings at this step', value:(sv.critical||0), unit:'serious', href:'#anomalies', tone:entry.anomaly_summary.status==='normal'?'ok':sv.critical?'bad':'warn', title:'Open the problems found',
+      sub:`<span class="simple-only">${problemsText(sv)}</span><span class="tech">${entry.anomaly_summary.status==='normal'?'no anomalies':(sv.critical||0)+' critical · '+(sv.warning||0)+' warning'}</span>`},
+    {icon:'shield-check', label:'Prediction', tone:'txt '+(rl.level==='ok'?'ok':rl.level==='unreliable'?'bad':'warn'), title:rl.reason||'',
+      value:`<span class="simple-only">${esc(REL_LABEL[rl.level]||rl.level||'')}</span><span class="tech">prediction ${esc(rl.level||'')}</span>`, sub:esc(rl.reason||'')},
+    {icon:'clock', label:'Last record', tone:'txt', value:esc(fmtTime(st.last_record)||'—')},
+  ]);
+  const chips = `<div class="heatbar"><span>Colour the tanks by:</span>${[['off','Nothing'],['temp','Temperature'],['vac','Vacuum (pressure)']].map(([v,l])=>`<button class="chip ${(S.heat||'off')===v?'on':''}" onclick="S.heat='${v}';render()">${l}</button>`).join('')}</div>`;
+  const scale = S.heat==='temp'?'<span>25 °C</span><i class="scale" style="background:linear-gradient(90deg,hsl(220 78% 54%),hsl(290 78% 54%),hsl(360 78% 54%))"></i><span>70 °C</span>':S.heat==='vac'?'<span>0</span><i class="scale" style="background:linear-gradient(90deg,hsl(190 72% 70%),hsl(265 72% 38%))"></i><span>−760 mmHg</span>':'';
+  const plant = card({cls:'n-plant n-scan', icon:'factory', title:'Plant view', side:chips,
+    sub: S.heat&&S.heat!=='off' ? 'readings recorded at the step shown · only the gel kettle and the mixer are measured, the other tanks stay grey' : 'moving dots = material or vacuum flowing in the step shown',
+    body:`<div class="schem">${schematicSvg(b, entry)}</div>${scale?`<div class="n-heatscale">${scale}</div>`:''}<div class="vessel-detail" id="vesselDetail"></div>
+      <div class="legend"><span><b style="border-color:var(--flow)"></b>material</span><span><b style="border-color:var(--steam)"></b>steam jacket</span><span><b style="border-color:var(--chill)"></b>chilled jacket</span><span><b style="border-color:var(--vac)"></b>vacuum</span><span><b style="border-color:var(--product)"></b>finished paste</span><span class="muted">a tank fills up as its ingredients go in · click a tank to learn about its step</span></div>`});
+  const side = `<div class="n-live-side kpis">${kpiHtml('ph', entry, b)}${kpiHtml('sg', entry, b)}<section class="n-card n-trend"><div class="n-card-b"><div class="chart" id="trend"></div></div></section></div>`;
+  const rail = card({cls:'n-railcard', icon:'layout-grid', title:'The 14 steps', sub:'click a box to see the batch at that step',
+    side:`<div class="lgd" style="margin:0"><span><i style="background:var(--good)"></i>step is fine</span><span><i style="background:var(--crit)"></i>something to look at</span><span><i style="background:var(--accent-wash);border:2px solid var(--accent)"></i>current step</span></div>`,
+    body:`<div class="rail" id="rail">${railHtml(b, view)}</div>`});
+  return `${head}${kp}<div class="n-live">${plant}${side}</div>${rail}${processTimingsHtml(b)}<div class="n-notes">${bannerHtml(false)}</div>`;
 }
 function wireTwin(){
   const b=S.batch; const entry=entryOf();
@@ -3646,7 +4031,7 @@ function predictHtml(){
     const badgeText = act != null ? (isAccurate ? '✓ Estimate matched the lab' : '⚠ Estimate was off') : (isAccurate ? '✓ Expected inside the allowed range' : '⚠ Expected outside the allowed range');
     const badgeTech = isAccurate ? '✓ Model Prediction Accurate' : '⚠ Significant Deviation';
 
-    return `<div class="panel compare ${isAccurate?'ok':'bad'}">
+    return `<div class="n-card n-cmp compare ${isAccurate?'ok':'bad'}" style="--c:${t==='ph'?'var(--s-ph)':'var(--s-sg)'}">
       <div class="card-head">
         <div><div class="eyebrow">${t==='ph'?'pH · acidity of the paste':'SG · specific gravity'}</div><h2 style="font-size:16px">${esc(title)} — estimate vs lab result</h2></div>
         <span class="badge ${isAccurate?'ok':'bad'}"><span class="simple-only">${badgeText}</span><span class="tech">${badgeTech}</span></span>
@@ -3675,7 +4060,7 @@ function predictHtml(){
     if (!ev || (!ev.ph && !ev.sg)) return '';
     const mPh = (ev.ph && ev.ph.metrics) || {};
     const mSg = (ev.sg && ev.sg.metrics) || {};
-    return `<div class="panel" style="margin-top:16px">
+    return `<div class="n-card n-plain">
       <h2>Model Prediction Accuracy Metrics</h2>
       <p class="small muted" style="margin-bottom:12px">Statistical evaluation across all active compounding phases against MES laboratory actuals.</p>
       <div class="tablewrap">
@@ -3733,7 +4118,7 @@ function predictHtml(){
 
   // Phase-by-phase accuracy table with green/red design
   const phaseAccuracyTable = () => {
-    return `<div class="panel" style="margin-top:16px">
+    return `<div class="n-card n-plain">
       <h2>All 14 Phases · Model Accuracy & Prediction Differences</h2>
       <p class="small muted" style="margin-bottom:12px">Green tags indicate accurate prediction within interval and specifications; red tags highlight phases with notable process deviation or model error.</p>
       <div class="tablewrap">
@@ -3787,7 +4172,7 @@ function predictHtml(){
 
   // Root-cause engineering explanation cards
   const explanations = () => {
-    return `<div class="panel" style="margin-top:16px">
+    return `<div class="n-card n-plain">
       <h2>Engineering Analysis: Reasons for Prediction Errors & Differences</h2>
       <p class="small muted" style="margin-bottom:12px">Physicochemical and equipment mechanisms governing observed differences between model predictions and plant measurements.</p>
       <div class="grid2" style="gap:12px">
@@ -3826,19 +4211,22 @@ function predictHtml(){
     </div>`;
   };
 
-  return `${bannerHtml()}
-  <div class="grid2">
+  const pP = entry.pred_ph||{}, pS = entry.pred_sg||{}, aP = b.actual&&b.actual.ph, aS = b.actual&&b.actual.sg;
+  const mP = (ev&&ev.ph&&ev.ph.metrics)||{}, mS = (ev&&ev.sg&&ev.sg.metrics)||{};
+  const predHead = pageHead({eyebrow:`${ic('chart-spline')}This batch · Batch ${esc(b.batch_id)}${entry.phase!==b.current_phase?' · seen at step '+entry.phase:''}`, title:'Prediction details', text:esc(GUIDE.predict[1])})
+    + kpiRow([
+      {icon:'droplet', label:'Final pH estimate', value: pP.value!=null ? fmt(pP.value,2) : '—', sub: aP!=null ? `lab result ${fmt(aP,2)}` : 'no lab result yet', tone: pP.value==null ? '' : inSpec('ph',pP.value) ? 'ok' : 'bad'},
+      {icon:'scale', label:'Final SG estimate', value: pS.value!=null ? fmt(pS.value,3) : '—', sub: aS!=null ? `lab result ${fmt(aS,3)}` : 'no lab result yet', tone: pS.value==null ? '' : inSpec('sg',pS.value) ? 'ok' : 'bad'},
+      mP.mae!=null ? {icon:'target', label:'pH error over the steps', value: fmt(mP.mae,3), unit:'MAE', sub:'plant target 0.15 or less'} : null,
+      mS.mae!=null ? {icon:'target', label:'SG error over the steps', value: fmt(mS.mae,4), unit:'MAE', sub:'plant target 0.020 or less'} : null,
+    ]);
+  return `${predHead}
+  <div class="n-grid2">
     ${compCard('ph', 'Final pH', 9.00, 10.30, 9.65, 'pH')}
     ${compCard('sg', 'Final SG', 1.580, 1.650, 1.620, 'g/cc')}
   </div>
-  <div class="tech">
-  ${metricsTable()}
-  ${phaseAccuracyTable()}
-  ${processTimingsHtml(b)}
-  ${explanations()}
-  </div>
-  <div class="grid2" style="margin-top:16px">
-    <div class="panel chart" id="trend2"></div>
+  <div class="n-grid2 n-predmid">
+    <section class="n-card n-trend"><div class="n-card-b"><div class="chart" id="trend2"></div></div></section>
     <div class="panel simple-only">
       <h2>How to read these charts</h2>
       <ul class="small" style="margin:10px 0 0 18px;padding:0;line-height:1.7">
@@ -3855,7 +4243,11 @@ function predictHtml(){
       <h3 style="margin-top:10px">SG drivers</h3>${drivers('sg')}
     </div>
   </div>
-  <div class="grid2" style="margin-top:16px">
+  ${ntabs('pred', [['acc','Accuracy','target'],['time','Steps & timing','timer'],['why','Engineering analysis','microscope'],['lab','Lab result & calibration','flask-conical']])}
+  <div ${npane('pred','acc','acc')}>${metricsTable()}${phaseAccuracyTable()}</div>
+  <div ${npane('pred','time','acc')}>${processTimingsHtml(b)}</div>
+  <div ${npane('pred','why','acc')}>${explanations()}</div>
+  <div ${npane('pred','lab','acc')}><div class="n-grid2 n-labgrid">
     <div class="panel">
       <h2>Enter the lab result</h2>
       <p class="small muted">Type what the lab measured for the finished paste. The batch is checked again, the result is saved, and future estimates get better.</p>
@@ -3876,7 +4268,8 @@ function predictHtml(){
       ${cal.ph&&cal.ph.n?`<p class="small"><b>pH Calibration:</b> Offset ${cal.ph.offset>=0?'+':''}${cal.ph.offset} derived from ${cal.ph.n} real batches (${esc(cal.ph.batches.join(', '))}).</p><p class="small"><b>SG Calibration:</b> ${cal.sg&&cal.sg.n?`Offset ${cal.sg.offset>=0?'+':''}${cal.sg.offset} from ${cal.sg.n} batches`:'No SG offset applied yet'}.</p><p class="small muted">${esc(cal.basis||'')}</p>`:'<p class="small muted">No plant calibration offset active yet. As real batch measurements are uploaded or entered, the Bayesian calibration automatically updates.</p>'}
     </div>
   </div>
-  ${techHint('the accuracy tables, the reasons behind each estimate and the calibration details')}`;
+  </div>${techHint('the accuracy tables, the reasons behind each estimate and the calibration details')}
+  <div class="n-notes">${bannerHtml()}</div>`;
 }
 function wirePredict(){ renderTrend(S.batch, S.phaseView ?? S.batch.current_phase, $('#trend2')); const f=$('#actualForm'); if(f) f.onsubmit=submitActual; }
 async function submitActual(e){ e.preventDefault(); const fd=new FormData(e.target); const body={ph:fd.get('ph'),sg:fd.get('sg')};
@@ -4515,95 +4908,24 @@ function ttTableHtml(kind, rows, b){
 function ttSectionHtml(b, kind){
   const isTime = kind === 'time';
   const t = ttOf(b);
-  const tc = ttCounts(b);
   const rows = (t && t[kind]) || [];
   const all = !!TTV.all[kind];
   if(!isTime) TTV.allq = rows; else TTV.allt = rows;
-
   const anomaliesOnly = rows.filter(r => r.level === 'anomaly' || r.level === 'scale');
   const shown = all ? rows : anomaliesOnly;
-
   const startTime = b.batch_start ? fmtTtDate(b.batch_start) : 'recent';
   const recipeName = b.recipe || '';
-
-  const headHtml = `
-    <div class="tt-title-bar">
-      <div class="tt-title-left">
-        <div class="tt-title-row">
-          <h2 class="tt-main-title">Batch ${esc(b.batch_id)} · ${isTime ? 'Time anomalies' : 'Quality anomalies'}</h2>
-        </div>
-        <p class="tt-desc">${isTime ? 'Time' : 'Quality'} anomalies for batch <b>${esc(b.batch_id)}</b> started ${esc(startTime)}${recipeName ? ` · recipe <b>${esc(recipeName)}</b>` : ''}${b.train ? ` · train <b>${esc(b.train)}</b>` : ''}</p>
-      </div>
-      <div class="tt-title-right">
-        <div class="tt-showall-wrap">
-          <label class="tt-switch-toggle" title="Toggle between showing only anomalies vs all checked items">
-            <input type="checkbox" data-ttall="${kind}" ${all ? 'checked' : ''}>
-            <span class="tt-switch-slider"></span>
-          </label>
-          <span class="tt-showall-label">Show All</span>
-        </div>
-      </div>
-    </div>
-  `;
-
-  const paretoHead = `
-    <div class="tt-section-head">
-      <h3>Biggest deviations</h3>
-    </div>
-  `;
-
-  let paretoBody;
-  if(!shown.length){
-    paretoBody = `
-      <div class="tt-alert-green">
-        <svg class="tt-check-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.8 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
-        <span>There are no significant ${kind} anomalies for this batch.</span>
-      </div>
-    `;
-  } else {
-    paretoBody = ttParetoSvgHtml(b, kind, shown);
-  }
-
-  const tableHead = `
-    <div class="tt-section-head" style="margin-top:24px">
-      <h3>Anomaly table</h3>
-    </div>
-  `;
-
-  let tableBody;
-  if(!shown.length){
-    tableBody = `
-      <div class="tt-alert-green">
-        <svg class="tt-check-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.8 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
-        <span>There are no significant ${kind} anomalies for this batch.</span>
-      </div>
-    `;
-  } else {
-    tableBody = ttTableHtml(kind, shown, b);
-  }
-
-  const footNote = `
-    <p class="tt-summary-footnote">
-      ${shown.length} ${isTime ? 'slow steps' : 'values'} displayed ${all ? '(Showing all checked)' : `(${rows.length - shown.length} within normal limits - toggle "Show All" to view)`} · Ideal and limits based on train ${esc(b.train || 'INOCM3')}
-    </p>
-  `;
-
-  // AI Advisor Section Deck
-  const advisorDeckHtml = ttAdvisorDeckHtml(b, kind, shown);
-
-  return `
-    <div class="tt-panel" id="tt-panel-${kind}">
-      ${headHtml}
-      ${paretoHead}
-      ${paretoBody}
-      ${tableHead}
-      ${tableBody}
-      ${footNote}
-      ${advisorDeckHtml}
-    </div>
-  `;
+  const ctx = `${isTime ? 'Time' : 'Quality'} anomalies for batch <b>${esc(b.batch_id)}</b> started ${esc(startTime)}${recipeName ? ` · recipe <b>${esc(recipeName)}</b>` : ''}${b.train ? ` · train <b>${esc(b.train)}</b>` : ''}`;
+  const toggle = `<div class="tt-showall-wrap"><label class="tt-switch-toggle" title="Toggle between showing only anomalies vs all checked items"><input type="checkbox" data-ttall="${kind}" ${all ? 'checked' : ''}><span class="tt-switch-slider"></span></label><span class="tt-showall-label">Show All</span></div>`;
+  const ok = `<div class="tt-alert-green">${ic('circle-check','tt-check-icon')}<span>There are no significant ${kind} anomalies for this batch.</span></div>`;
+  const foot = `${shown.length} ${isTime ? 'slow steps' : 'values'} displayed ${all ? '(Showing all checked)' : `(${rows.length - shown.length} within normal limits - toggle "Show All" to view)`} · Ideal and limits based on train ${esc(b.train || 'INOCM3')}`;
+  return `<div class="n-tt" id="tt-panel-${kind}">
+    <div class="n-toolbar"><span class="n-ctx">${ctx}</span>${toggle}</div>
+    ${card({cls:'n-pareto', icon:'chart-column', title:'Biggest deviations', sub: isTime ? 'The ten steps furthest from the ideal batch, in minutes' : 'The ten values furthest from the plant’s normal range, by score', body: shown.length ? ttParetoSvgHtml(b, kind, shown) : ok})}
+    ${card({cls:'n-ttable', icon:'table-2', title:'Anomaly table', sub: foot, body: shown.length ? ttTableHtml(kind, shown, b) : ok})}
+    ${ttAdvisorDeckHtml(b, kind, shown)}
+  </div>`;
 }
-
 function timeChartHtml(b, timeList){
   const pts = b.phase_timings || []; if(!pts.length) return {html:'', rest:timeList};
   const byStep = {}, rest = [];
@@ -4634,68 +4956,31 @@ function problemsHtml(){
   const entry = S.mode==='simple' ? latest : entryOf();
   const tc = ttCounts(b);
   const allAnoms = (entry.anomalies||[]).slice().sort(bySeverity);
-
   let kind = S.filt.cat;
-  if(!['quality','time'].includes(kind)){
-    kind = 'quality';
-    S.filt.cat = 'quality';
-  }
-
-  const tCnt = tc ? tc.time : {n:0, watch:0, rows:0, has:false};
-  const qCnt = tc ? tc.quality : {n:0, watch:0, rows:0, has:false};
-  const totalAnomalies = tCnt.n + qCnt.n;
-
-  const tabsHtml = '';   // the two kinds are two pages in the menu now
-
-  let contentHtml = '';
+  if(!['quality','time'].includes(kind)){ kind = 'quality'; S.filt.cat = 'quality'; }
+  const isTime = kind === 'time';
+  const seg = `<div class="n-seg" role="tablist">${[['quality','Quality','flask-conical'],['time','Time','timer']].map(([k,l,i])=>`<a class="${k===kind?'on':''}" href="#anomalies/${k}">${ic(i)}${l}${tc?` <b>${tc[k].has?tc[k].n:'–'}</b>`:''}</a>`).join('')}</div>`;
+  const head = pageHead({eyebrow:`${ic('triangle-alert')}Anomaly Detection · Batch ${esc(b.batch_id)}`, title: isTime ? 'Time anomalies' : 'Quality anomalies', text: esc(GUIDE.anomalies[1]), side: seg});
+  let contentHtml = '', kp = '';
   if(tc){
-    if(kind === 'time'){
-      contentHtml = ttSectionHtml(b, 'time');
-    } else if(kind === 'quality'){
-      contentHtml = ttSectionHtml(b, 'quality');
-    } else {
-      contentHtml = ttSectionHtml(b, 'time') + '<div style="margin-top:24px"></div>' + ttSectionHtml(b, 'quality');
-    }
+    const c = tc[kind];
+    kp = kpiRow([
+      {icon:'octagon-alert', label:'Anomalies', value: c.has ? c.n : '–', sub:'score 100 or more', tone: !c.has ? '' : c.n ? 'bad' : 'ok'},
+      {icon:'scan-line', label:'More to watch', value: c.has ? c.watch : '–', sub:'score 50 to 99', tone: c.watch ? 'warn' : ''},
+      {icon:'list-checks', label: isTime ? 'Slow steps listed' : 'Values checked', value: c.has ? c.rows : '–', sub: c.has ? 'compared with the plant’s ideal batch' : 'could not be checked — table missing in the upload'},
+      {icon:'gauge', label:'Highest score', value: c.has && c.max!=null ? (c.max>=1000 ? '999+' : Math.round(c.max)) : '–', sub:'100 = at the edge of the normal range', tone: c.max>=100 ? 'bad' : c.max>=50 ? 'warn' : ''},
+    ]);
+    contentHtml = ttSectionHtml(b, kind);
   } else {
     const qList = allAnoms.filter(a=>kindOf(a)==='quality');
     const tList = allAnoms.filter(a=>kindOf(a)==='time');
     const chart = timeChartHtml(b, tList);
-
-    const timeFallback = `
-      <div class="tt-panel">
-                <div class="tt-title-bar">
-          <div class="tt-title-left"><div class="tt-title-row"><h2 class="tt-main-title">${esc(b.batch_id)} Timing</h2></div>
-          <p class="tt-desc">Step timing against recipe targets for batch <b>${esc(b.batch_id)}</b></p></div>
-        </div>
-        <div class="tt-section-head"><h3>Step Timings Chart</h3></div>
-        ${chart.html}
-        <div class="tt-section-head" style="margin-top:24px"><h3>Timing Deviations</h3></div>
-        ${tList.length ? findingList(tList) : `<div class="tt-alert-green"><svg class="tt-check-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.8 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span>There are no significant time anomalies for this batch.</span></div>`}
-      </div>
-    `;
-
-    const qualFallback = `
-      <div class="tt-panel">
-                <div class="tt-title-bar">
-          <div class="tt-title-left"><div class="tt-title-row"><h2 class="tt-main-title">${esc(b.batch_id)} Quality</h2></div>
-          <p class="tt-desc">Recipe and parameter checks for batch <b>${esc(b.batch_id)}</b></p></div>
-        </div>
-        <div class="tt-section-head"><h3>Quality &amp; Parameter Deviations</h3></div>
-        ${qList.length ? findingList(qList) : `<div class="tt-alert-green"><svg class="tt-check-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.8 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span>There are no significant quality anomalies for this batch.</span></div>`}
-      </div>
-    `;
-
-    if(kind === 'time') contentHtml = timeFallback;
-    else if(kind === 'quality') contentHtml = qualFallback;
-    else contentHtml = timeFallback + '<div style="margin-top:24px"></div>' + qualFallback;
+    const okBox = what => `<div class="tt-alert-green">${ic('circle-check','tt-check-icon')}<span>There are no significant ${what} anomalies for this batch.</span></div>`;
+    contentHtml = isTime
+      ? card({icon:'timer', title:`${esc(b.batch_id)} Timing`, sub:`Step timing against recipe targets for batch <b>${esc(b.batch_id)}</b>`, body:`<h3>Step Timings Chart</h3>${chart.html}<h3 style="margin-top:22px">Timing Deviations</h3>${tList.length ? findingList(tList) : okBox('time')}`})
+      : card({icon:'flask-conical', title:`${esc(b.batch_id)} Quality`, sub:`Recipe and parameter checks for batch <b>${esc(b.batch_id)}</b>`, body:`<h3>Quality &amp; Parameter Deviations</h3>${qList.length ? findingList(qList) : okBox('quality')}`});
   }
-
-  return `
-    <div class="tt-view-container">
-      ${tabsHtml}
-      ${contentHtml}
-    </div>
-  `;
+  return `${head}${kp}${contentHtml}`;
 }
 function wireFilters(){
   document.querySelectorAll('[data-filt]').forEach(s=>s.onclick=()=>{ S.filt[s.dataset.filt]=s.dataset.v; render(); });
@@ -4776,16 +5061,24 @@ function wireFilters(){
 
 function validationHtml(res, b){
   const v=(res&&res.validation)||{files:[],issues:[]};
-  const files = `<h3>Files in the upload</h3><div class="tablewrap"><table><thead><tr><th>File</th><th>Result</th><th>What was found</th></tr></thead><tbody>${v.files.map(f=>`<tr><td>${esc(f.name)}</td><td>${f.status==='parsed'?'<span class="tag ok">✓ read</span>':f.status==='ignored'?'<span class="tag warning">not used</span>':'<span class="tag critical">could not be read</span>'}</td><td class="small">${f.batches?'batch '+esc(f.batches.join(', '))+' · '+f.rows+' rows':esc(f.reason||'')}</td></tr>`).join('')}</tbody></table></div>`;
+  const FST = {parsed:['file-spreadsheet','ok','✓ read','ok'], ignored:['file-warning','warn','not used','warning']};
+  const files = `<div class="n-files">${v.files.map(f=>{ const [icn, tone, word, tag] = FST[f.status] || ['file-x-2','bad','could not be read','critical'];
+    return `<div class="n-file ${tone}"><span class="n-file-i">${ic(icn)}</span><div class="n-file-b"><b title="${esc(f.name)}">${esc(f.name)}</b><span>${f.batches?'batch '+esc(f.batches.join(', '))+' · '+f.rows+' rows':esc(f.reason||'')}</span></div><span class="tag ${tag}">${word}</span></div>`; }).join('') || '<p class="muted small">No files.</p>'}</div>`;
   const mapping = v.files.filter(f=>f.column_mapping).map(f=>`<details><summary>Column mapping for ${esc(f.name)}</summary><table><tbody>${Object.entries(f.column_mapping).map(([sheet,m])=>`<tr><td>${esc(sheet)}</td><td class="small">${Object.entries(m).map(([c,o])=>`<code>${esc(c)}</code> ← ${esc(o)}`).join(' · ')}</td></tr>`).join('')}</tbody></table></details>`).join('');
   const issues = (b? b.data_quality : v.issues)||[];
   const sevWord = {error:'Error', critical:'Serious', warning:'To check', info:'Note'};
   const li = issues.length? `<ul class="dqlist">${issues.map(i=>`<li><span class="tag ${i.severity==='error'?'critical':i.severity}">${sevWord[i.severity]||esc(i.severity)}</span> <code class="tech">${esc(i.code)}</code> ${esc(i.message)}</li>`).join('')}</ul>` : '<p class="muted small">✓ No problems were found in the data.</p>';
   const notes = b&&b.map_notes&&b.map_notes.length? `<div class="tech"><h3>Phase mapping notes</h3><ul class="dqlist">${b.map_notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul></div>`:'';
   const recs = b&&b.records&&b.records.length? `<details><summary>Show every record that was read (${b.records.length})</summary><div style="max-height:380px;overflow:auto"><table><thead><tr><th>#</th><th>Unit</th><th>Step / material</th><th>Start</th><th>End</th><th class="num">Target</th><th class="num">Actual</th><th>UOM</th><th>Phase</th></tr></thead><tbody>${b.records.map(r=>`<tr><td>${r.step??''}</td><td>${esc(r.equipment||r.unit_code)}</td><td>${esc(r.procedure)}</td><td class="small">${esc(r.start_time||'')}</td><td class="small">${esc(r.end_time||'running')}</td><td class="num">${r.target??''}</td><td class="num">${r.actual??''}</td><td>${esc(r.uom||'')}</td><td>${r.phase??'—'}${r.is_side_prep?' <span class="muted">(prep)</span>':''}</td></tr>`).join('')}</tbody></table></div></details>`:'';
-  return `${res&&!res.ok?`<div class="banner"><b>The upload could not be analysed.</b> ${esc(res.error||'')}</div>`:''}${files}<div class="tech">${mapping}</div><h3 style="margin-top:12px">Checks on the data${b?' of batch '+esc(b.batch_id):''}</h3>${li}${notes}${recs}`;
+  const nRead = v.files.filter(f=>f.status==='parsed').length, nIgn = v.files.filter(f=>f.status==='ignored').length, nBad = v.files.length - nRead - nIgn;
+  const nSer = issues.filter(i=>i.severity==='error'||i.severity==='critical').length, nChk = issues.filter(i=>i.severity==='warning').length;
+  return `${pageHead({eyebrow:`${ic('file-check-2')}More${b?' · Batch '+esc(b.batch_id):''}${res&&res.filename?' · '+esc(res.filename):''}`, title:'File check', text:esc(GUIDE.validation[1])})}
+  ${kpiRow([{icon:'file-spreadsheet', label:'Files read', value:nRead, unit:'of '+v.files.length, tone:'ok'}, {icon:'file-warning', label:'Not used', value:nIgn, unit:'files', tone:nIgn?'warn':''},
+    {icon:'file-x-2', label:'Could not be read', value:nBad, unit:'files', tone:nBad?'bad':''}, {icon:'list-checks', label:'Problems in the data', value:issues.length, sub:`${nSer} serious · ${nChk} to check`, tone:nSer?'bad':nChk?'warn':'ok'}])}
+  ${res&&!res.ok?`<div class="banner"><b>The upload could not be analysed.</b> ${esc(res.error||'')}</div>`:''}
+  <div class="n-grid2">${card({icon:'folder-open', title:'Files in the upload', body: files + `<div class="tech" style="margin-top:12px">${mapping}</div>`})}${card({icon:'list-checks', title:`Checks on the data${b?' of batch '+esc(b.batch_id):''}`, body: li + notes})}</div>
+  ${recs ? card({icon:'table-2', title:'Every record that was read', sub:'Unit, step or material, times, target and actual of each record in the files', body: recs}) : ''}`;
 }
-
 /* ============================================================ phases ============================================================ */
 function illus(n, size=200, animate=true){
   const ex = S.kb && S.kb.explanations && S.kb.explanations.find(e=>e.n===n); const p = ex? ex.illustration : {vessel:'tank',label:'',vacuum:0};
@@ -4827,17 +5120,27 @@ function stepState(b, n){
   return {cls:p.status==='active'?'run':'ok', word:p.status==='active'?'Running now':'Fine', dur, an, p};
 }
 function phasesHtml(){
-  const kb=S.kb; if(!kb || !kb.explanations) return '<div class="panel empty nv-load">Loading…</div>';
-  const b=S.batch;
+  const kb=S.kb; if(!kb || !kb.explanations) return loadingHtml('Loading…');
+  const b=S.batch; const tt = !!(b && ttOf(b));
   const cut = s => { s=String(s||''); return s.length>150 ? s.slice(0,147).replace(/\s+\S*$/,'')+'…' : s; };
   const cnt = {ok:0, warn:0, bad:0, pending:0};   // how many steps have each colour (counted from the tiles below)
   const tiles = kb.explanations.map(e => { const s=stepState(b, e.n); const k = s.cls==='run' ? 'ok' : s.cls; if(k in cnt) cnt[k]++;
+    const ph = (kb.phases||[]).find(x=>x.n===e.n) || {};
+    const dur = s.p && s.p.duration_min!=null ? s.p.duration_min : null, tgt = (s.p && s.p.target_min!=null) ? s.p.target_min : (ph.dur_target ?? e.dur_target);
+    const bar = dur!=null && tgt ? `<span class="tbar" title="${fmt(dur,0)} min taken · ${tgt} min planned (the mark)"><i style="width:${Math.min(100, dur/tgt*50).toFixed(1)}%"></i><em style="left:50%"></em></span>` : `<span class="tbar idle" title="${tgt?tgt+' min planned':''}"><em style="left:50%"></em></span>`;
     return `<button class="stile ${s.cls}" data-step="${e.n}" aria-expanded="false" aria-label="Step ${e.n}: ${esc(e.short)}${s.word?' — '+esc(s.word):''}">
-      <span class="top"><span class="sn">${e.n}</span>${illus(e.n,60,false)}</span>
-      <b>${esc(e.short)}</b>${s.word?`<span class="st"><i></i>${esc(s.word)}</span>`:''}<span class="sd">${esc(s.dur || (e.dur_target+' min planned'))}</span>
+      <span class="top"><span class="sn">${String(e.n).padStart(2,'0')}</span>${ph.stage?`<span class="stg">Stage ${esc(ph.stage)}</span>`:''}${illus(e.n,60,false)}</span>
+      <b>${esc(e.short)}</b>${s.word?`<span class="st"><i></i>${esc(s.word)}</span>`:''}${bar}<span class="sd">${esc(s.dur || (e.dur_target+' min planned'))}</span>
       <span class="more">${esc(cut(e.what))}<em>Click to open the details</em></span></button>`; }).join('');
-  return `<div class="sgrid" id="sgrid">${tiles}</div>
-  <div class="lgd" style="margin-top:14px">${b?`<span><i style="background:var(--good)"></i>fine <b class="lc">${cnt.ok}</b></span><span><i style="background:var(--warn)"></i>something to ${ttOf(b)?'watch':'check'} <b class="lc">${cnt.warn}</b></span><span><i style="background:var(--crit)"></i>${ttOf(b)?'anomaly':'serious problem'} <b class="lc">${cnt.bad}</b></span><span><i style="background:var(--line-2)"></i>not reached yet <b class="lc">${cnt.pending}</b></span>`:''}<span class="muted">Point at a step to zoom in · click it to open the details${b?` · the colours are for batch ${esc(b.batch_id)}`:''}</span></div>`;
+  const kp = b ? kpiRow([
+    {icon:'circle-check', label:'Fine', value:cnt.ok, unit:'steps', tone:'ok', sub:'nothing to look at'},
+    {icon:'scan-line', label: tt ? 'Something to watch' : 'Something to check', value:cnt.warn, unit:'steps', tone: cnt.warn ? 'warn' : '', sub: tt ? 'score 50 to 99' : 'smaller findings'},
+    {icon:'octagon-alert', label: tt ? 'With an anomaly' : 'With a serious problem', value:cnt.bad, unit:'steps', tone: cnt.bad ? 'bad' : '', sub: tt ? 'score 100 or more' : 'act on these first'},
+    {icon:'hourglass', label:'Not reached yet', value:cnt.pending, unit:'steps', sub: b.status && b.status.complete ? 'the batch is finished' : `the batch is at step ${b.current_phase}`},
+  ]) : '';
+  return `${pageHead({eyebrow:`${ic('layout-grid')}This batch${b?' · Batch '+esc(b.batch_id):''}`, title:'The 14 production steps', text:esc(GUIDE.phases[1])})}${kp}
+  <div class="sgrid" id="sgrid">${tiles}</div>
+  <div class="lgd n-stepsleg" style="margin-top:14px">${b?`<span><i style="background:var(--good)"></i>fine</span><span><i style="background:var(--warn)"></i>something to ${tt?'watch':'check'}</span><span><i style="background:var(--crit)"></i>${tt?'anomaly':'serious problem'}</span><span><i style="background:var(--line-2)"></i>not reached yet</span><span><i style="background:var(--grad)"></i>time taken · the mark is the planned time</span>`:''}<span class="muted">Point at a step to zoom in · click it to open the details${b?' · the colours are for batch '+esc(b.batch_id):''}</span></div>`;
 }
 function stepDetailHtml(n){
   const kb=S.kb; const ex=kb.explanations.find(e=>e.n===n); const p=kb.phases.find(x=>x.n===n); const b=S.batch;
@@ -4980,52 +5283,51 @@ function listCsv(){
 }
 async function renderList(){
   const c = $('#content');
-  if(!LIST.rows) c.innerHTML = guideHtml('list') + '<div class="panel empty nv-load">Reading the stored batches…</div>';
+  const head = pageHead({eyebrow:ic('table-2')+'All batches', title:'Batch performance list', text:esc(GUIDE.list[1])});
+  if(!LIST.rows) c.innerHTML = head + loadingHtml('Reading the stored batches…');
   if(!S.static){ try{ S.history = await api('/api/history'); }catch(e){} }
   const rows = await loadList(); if(S.route!=='list') return;
   LIST.rows = rows;
-  if(!rows.length){ c.innerHTML = guideHtml('list') + emptyHtml(); return; }
+  if(!rows.length){ c.innerHTML = head + emptyHtml(); return; }
   const trains = [...new Set(rows.map(r=>r.train).filter(Boolean))].sort();
   const cnt = k => rows.filter(r => listKey(r)===k).length;
-  const chip = (k, label, cls='') => `<button class="chip ${cls} ${LIST.res===k?'on':''}" data-lres="${k}">${label} <span class="n">${k==='all'?rows.length:cnt(k)}</span></button>`;
-  c.innerHTML = `${guideHtml('list')}
-  <div class="panel">
-    <div class="card-head" style="align-items:center"><div><h2>Batch performance list</h2><p class="small muted" style="margin:4px 0 0">The latest check of every batch · <span id="listCount"></span></p></div>
-      <div class="ltools"><input type="text" id="listQ" placeholder="Search batch, train or lot…" value="${esc(LIST.q)}" aria-label="Search batches">
+  const tile = (k, label, icon, tone, sub) => ({icon, label, value: k==='all' ? rows.length : cnt(k), unit:'batches', tone, sub, btn:true, on: LIST.res===k, attrs:`data-lres="${k}" type="button"`});
+  c.innerHTML = `${head}
+  ${kpiRow([tile('all','All','layers','','every batch in the history'), tile('ok','Success','circle-check','ok','finished, pH and SG in range'), cnt('na') ? tile('na','In progress','activity','warn','not finished yet') : null, tile('bad','Fail','octagon-alert','bad','quality anomaly or out of range')], 'n-filters')}
+  ${card({cls:'n-listcard', icon:'table-2', title:'Batch performance list', sub:'The latest check of every batch · <span id="listCount"></span>',
+    side:`<div class="ltools"><label class="n-search">${ic('search')}<input type="text" id="listQ" placeholder="Search batch, train or lot…" value="${esc(LIST.q)}" aria-label="Search batches"></label>
         ${trains.length>1?`<select id="listTrain" aria-label="Train"><option value="all">All trains</option>${trains.map(t=>`<option ${LIST.train===t?'selected':''}>${esc(t)}</option>`).join('')}</select>`:''}
-        <button id="listCsv" title="Download the rows shown as a spreadsheet file (CSV)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4v12m0 0-4-4m4 4 4-4M4 20h16"/></svg>Download</button></div></div>
-    <div class="filters chips" style="margin:14px 0 12px"><span class="muted">Show</span>${chip('all','All')}${chip('ok','Success')}${cnt('na')?chip('na','In progress','warn'):''}${chip('bad','Fail','crit')}</div>
-    <div class="tablewrap lwrap" id="listBox"></div>
-    <div class="lgd" style="margin-top:12px"><span><i style="background:var(--good)"></i>Success — finished, pH and SG in range, no quality anomaly</span><span><i style="background:var(--warn)"></i>In progress</span><span><i style="background:var(--crit)"></i>Fail — quality anomaly, or pH / SG out of range</span><span class="muted">click a column title to sort · click a row to open the batch</span></div>
-  </div>`;
+        <button id="listCsv" title="Download the rows shown as a spreadsheet file (CSV)">${ic('download')}Download</button></div>`,
+    body:`<div class="tablewrap lwrap" id="listBox"></div>
+    <div class="lgd" style="margin-top:12px"><span><i style="background:var(--good)"></i>Success — finished, pH and SG in range, no quality anomaly</span><span><i style="background:var(--warn)"></i>In progress</span><span><i style="background:var(--crit)"></i>Fail — quality anomaly, or pH / SG out of range</span><span class="muted">click a column title to sort · click a row to open the batch</span></div>`})}`;
   drawListTable();
   $('#listQ').oninput = e => { LIST.q = e.target.value; drawListTable(); };
   const tr = $('#listTrain'); if(tr) tr.onchange = e => { LIST.train = e.target.value; drawListTable(); };
   const re = $('#listReal'); if(re) re.onchange = e => { LIST.real = e.target.checked; drawListTable(); };
   $('#listCsv').onclick = listCsv;
   c.querySelectorAll('[data-lres]').forEach(b => b.onclick = () => { LIST.res = b.dataset.lres; c.querySelectorAll('[data-lres]').forEach(x => x.classList.toggle('on', x.dataset.lres===LIST.res)); drawListTable(); });
+  afterRender();
 }
-
 async function renderHistory(){
   if(!S.static){ try{ S.history = await api('/api/history'); }catch(e){} }
   const h=S.history; const c=$('#content'); if(!h){ c.innerHTML='<div class="empty">History unavailable.</div>'; return; }
   const rows = h.uploads.flatMap(u=>u.batches.map(b=>({...b, filename:u.filename, source:u.source, data_label:u.data_label, uploaded_at:u.uploaded_at, upload_id:u.id, elapsed_s:u.elapsed_s})));
   const st=h.stats||{}; const cal=h.calibration||{};
   const STATUS_WORD = {normal:'no problems', warning:'to check', critical:'serious', error:'not readable', reference:'reference'};
-  c.innerHTML = `${guideHtml('history')}<div class="grid4">
-    <div class="stat"><div class="v">${st.n_batches??0}</div><div class="l">batches checked</div><div class="d">${st.n_complete??0} of them finished all 14 steps</div></div>
-    <div class="stat"><div class="v">${st.n_with_actual??0}</div><div class="l">have a lab result</div><div class="d">${cal.ph&&cal.ph.n?`${cal.ph.n} used to fine-tune the estimates`:'none used for fine-tuning yet'}<span class="tech">${cal.ph&&cal.ph.n?` · pH offset ${cal.ph.offset>=0?'+':''}${cal.ph.offset}`:''}</span></div></div>
-    <div class="stat"><div class="v" style="color:${(st.n_critical??0)>0?'var(--crit)':'inherit'}">${st.n_critical??0}</div><div class="l">had a serious problem</div><div class="d">at least one "Serious" finding</div></div>
-    <div class="stat"><div class="v">${st.n_uploads??0}</div><div class="l">uploads in total</div><div class="d">last one ${esc(fmtTime(st.last_upload)||'—')}</div></div></div>
-  <div class="grid2" style="margin-top:16px"><div class="panel chart" id="hchart1"></div><div class="panel chart" id="hchart2"></div></div>
-  <div class="panel" style="margin-top:16px">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:12px;flex-wrap:wrap">
+  c.innerHTML = `${pageHead({eyebrow:ic('history')+'All batches', title:'Past batches', text:esc(GUIDE.history[1])})}${kpiRow([
+    {icon:'layers', label:'Batches checked', value:st.n_batches??0, sub:`${st.n_complete??0} of them finished all 14 steps`},
+    {icon:'flask-conical', label:'Have a lab result', value:st.n_with_actual??0, sub:`${cal.ph&&cal.ph.n?`${cal.ph.n} used to fine-tune the estimates`:'none used for fine-tuning yet'}<span class="tech">${cal.ph&&cal.ph.n?` · pH offset ${cal.ph.offset>=0?'+':''}${cal.ph.offset}`:''}</span>`},
+    {icon:'octagon-alert', label:'Had a serious problem', value:st.n_critical??0, sub:'at least one "Serious" finding', tone:(st.n_critical??0)>0?'bad':'ok'},
+    {icon:'upload', label:'Uploads in total', value:st.n_uploads??0, sub:`last one ${esc(fmtTime(st.last_upload)||'—')}`}])}
+  <div class="n-grid2"><section class="n-card"><div class="n-card-b"><div class="chart" id="hchart1"></div></div></section><section class="n-card"><div class="n-card-b"><div class="chart" id="hchart2"></div></div></section></div>
+  <div class="n-card n-plain">
+    <div class="n-plain-h">
       <div>
         <h2 style="margin:0 0 4px">All batches checked so far</h2>
         <p class="small muted" style="margin:0">Click a row to open that batch again. The tick box "Fine-tune" decides whether the batch's lab result may be used to improve future estimates (made-up examples are never used).</p>
       </div>
       <div style="display:flex;align-items:center;gap:10px">
-        <input id="histFilter" type="text" placeholder="Search by batch number, file or result…" style="width:280px" aria-label="Search batches">
+        <label class="n-search">${ic('search')}<input id="histFilter" type="text" placeholder="Search by batch number, file or result…" aria-label="Search batches"></label>
         <span id="histCount" class="small muted" style="white-space:nowrap">${rows.length} batches</span>
       </div>
     </div>
@@ -5085,16 +5387,21 @@ function modelHtml(){
   const tbl = t => `<h3>${t==='ph'?'Final pH':'Final SG'}</h3><div class="tablewrap"><table><thead><tr><th>Phase</th><th>Selected</th><th class="num">CV MAE</th><th class="num">CV RMSE</th><th class="num">CV R²</th><th class="num">Mean RMSE</th><th class="num">Physics RMSE</th><th class="num">Constrained GBM RMSE</th><th class="num">Hold-out RMSE</th><th>Interval</th><th class="num">90 % cov.</th><th class="num">50 % cov.</th></tr></thead><tbody>${row(t)}</tbody></table></div>`;
   const cal = kb.calibration||{};
   const dirs = s.doc_directions? Object.entries(s.doc_directions).map(([t,d])=>`<p class="small"><b>${t.toUpperCase()}</b>: ${Object.entries(d).map(([f,v])=>`<code>${esc(f)}</code> ${v>0?'↑':'↓'}`).join(' · ')}</p>`).join(''):'';
-  return `<div class="panel"><h2>Model card</h2><p class="small">Trained ${esc(s.trained_at)} on <b>${esc(s.data_label)}</b>: ${s.n_batches} batches (${esc(s.batch_date_range.join(' → '))}), ${s.n_rows} batch×phase rows. Validation: ${esc(s.validation)}. Candidates per phase and target: ${esc((s.candidates||[]).join(', '))}; the lowest CV RMSE is kept. Intervals are either global OOF residual quantiles or conditional quantile bands, whichever is better calibrated on the hold-out.</p>
-  <p class="small"><b>Limits.</b> ${/synthetic/i.test(s.data_label)?'Before phase 7 no pH information exists in the process record (the silicate lever is the only quantified pH driver), so the model falls back to the historical mean/prior. SG gains information at phases 8, 11 and 14.':'Besides the step records the models use the measured pH and SG of the batches that ran just before this one (recent plant history, last 3 days). That carries the slow drift of raw materials and lab equipment, so a useful estimate exists from step 1; on the data of this plant the later steps add little on top, and a later step never uses a less accurate model than an earlier one.'} ${/synthetic/i.test(s.data_label)?'<b>These figures come from synthetic demonstration data</b> whose label model is an assumption (docs/MODEL_CARD.md) — they show the pipeline works, not how predictable the real plant is.':''}</p>
-  <h3>Physics-informed constraints</h3><p class="small muted">The constrained gradient-boosting candidate may only move in the documented direction for these inputs:</p>${dirs}
-  <h3>Plant calibration (adaptive)</h3><p class="small">${cal.ph&&cal.ph.n?`pH offset ${cal.ph.offset>=0?'+':''}${cal.ph.offset} from ${cal.ph.n} real batch(es) [${esc((cal.ph.batches||[]).join(', '))}]; SG ${cal.sg&&cal.sg.n?`offset ${cal.sg.offset>=0?'+':''}${cal.sg.offset} from ${cal.sg.n}`:'none yet'}.`:'No real batch with a known result yet.'} ${esc(cal.basis||'')}</p>
-  ${tbl('ph')}${tbl('sg')}</div>`;
+  const modelHead = pageHead({eyebrow:ic('brain-circuit')+'More · for data scientists', title:'Model details', text:esc(GUIDE.model[1])}) + kpiRow([
+    {icon:'database', label:'Batches in training', value:s.n_batches, sub:esc((s.batch_date_range||[]).map(x=>String(x).slice(0,10)).join(' → '))},
+    {icon:'layers', label:'Batch × step rows', value:s.n_rows},
+    {icon:'cpu', label:'Model types tried', value:(s.candidates||[]).length, sub:'for every step and target; the lowest error is kept'},
+    {icon:'calendar-clock', label:'Trained', tone:'txt', value:esc(String(s.trained_at||'').slice(0,16))}]);
+  return `${modelHead}<div class="n-grid2"><div class="n-card n-plain"><h2>Model card</h2><p class="small">Trained ${esc(s.trained_at)} on <b>${esc(s.data_label)}</b>: ${s.n_batches} batches (${esc(s.batch_date_range.join(' → '))}), ${s.n_rows} batch×phase rows. Validation: ${esc(s.validation)}. Candidates per phase and target: ${esc((s.candidates||[]).join(', '))}; the lowest CV RMSE is kept. Intervals are either global OOF residual quantiles or conditional quantile bands, whichever is better calibrated on the hold-out.</p>
+  <p class="small"><b>Limits.</b> ${/synthetic/i.test(s.data_label)?'Before phase 7 no pH information exists in the process record (the silicate lever is the only quantified pH driver), so the model falls back to the historical mean/prior. SG gains information at phases 8, 11 and 14.':'Besides the step records the models use the measured pH and SG of the batches that ran just before this one (recent plant history, last 3 days). That carries the slow drift of raw materials and lab equipment, so a useful estimate exists from step 1; on the data of this plant the later steps add little on top, and a later step never uses a less accurate model than an earlier one.'} ${/synthetic/i.test(s.data_label)?'<b>These figures come from synthetic demonstration data</b> whose label model is an assumption (docs/MODEL_CARD.md) — they show the pipeline works, not how predictable the real plant is.':''}</p></div>
+  <div class="n-card n-plain"><h2>Physics-informed constraints</h2><p class="small muted">The constrained gradient-boosting candidate may only move in the documented direction for these inputs:</p>${dirs}
+  <h3>Plant calibration (adaptive)</h3><p class="small">${cal.ph&&cal.ph.n?`pH offset ${cal.ph.offset>=0?'+':''}${cal.ph.offset} from ${cal.ph.n} real batch(es) [${esc((cal.ph.batches||[]).join(', '))}]; SG ${cal.sg&&cal.sg.n?`offset ${cal.sg.offset>=0?'+':''}${cal.sg.offset} from ${cal.sg.n}`:'none yet'}.`:'No real batch with a known result yet.'} ${esc(cal.basis||'')}</p></div></div>
+  ${card({icon:'table-2', title:'Accuracy step by step', sub:'Errors of the models for every step, on batches they had not seen', side: ntabs('model', [['ph','Final pH','droplet'],['sg','Final SG','scale']]), body:`<div ${npane('model','ph','ph')}>${tbl('ph')}</div><div ${npane('model','sg','ph')}>${tbl('sg')}</div>`})}`;
 }
 /* Help: how the prediction works, in plain words (numbers from docs/MODEL_CARD.md, model of 2026-11-19) */
 function predictHelpHtml(){
   const ul = '<ul class="small" style="margin:8px 0 0 18px;padding:0">';
-  return `<div class="panel" id="helpPredict" style="margin-top:18px"><h2>How the system predicts pH and SG</h2>
+  return `<div class="n-card n-plain n-doc" id="helpPredict"><h2 id="h-predict">How the system predicts pH and SG</h2>
     <p class="small" style="max-width:90ch">The prediction uses two things: what happened in this batch's 14 steps, and the lab results of the batches made just before it. The system learned how these go together from <b>1,466 real batches</b> (June to September 2026).</p>
     <div class="how3" style="margin-top:12px">
       <div class="how"><span class="n">1</span><b>This batch's records</b><span class="t">From the uploaded files: how much of each material went in (kg), how long each step took, and settings such as temperature and vacuum. More is known after every step.</span></div>
@@ -5122,15 +5429,21 @@ function predictHelpHtml(){
       <li>The <b>lab result always has the final word</b>; the prediction is an early warning.</li></ul>
     <p class="small" style="margin-top:12px">For one batch, step by step: <a href="#predict">Prediction details</a>.<span class="tech"> All model figures: <a href="#model">Model details</a> and <code>docs/MODEL_CARD.md</code>.</span></p></div>`;
 }
+/* Help as a small documentation site: a list of sections on the left, the sections as cards on the right */
+function helpPage(){
+  const toc = [['h-start','Start here','book-open'],['h-colours','Colours and words','circle-dot'],['h-pipeline','The analysis pipeline','workflow'],['h-glossary','Glossary','list-tree'],['h-predict','How the prediction works','chart-spline']];
+  return `${pageHead({eyebrow:ic('circle-help')+'More', title:'Help', text:'What the words, numbers and colours mean, how the system reaches its answers and how accurate it is.'})}
+  <div class="n-docs"><nav class="n-toc" aria-label="Sections"><b>On this page</b>${toc.map(([id,l,i])=>`<button type="button" data-jump="${id}">${ic(i)}${l}</button>`).join('')}</nav><div class="n-docs-b">${helpHtml()}${predictHelpHtml()}</div></div>`;
+}
 function helpHtml(){
   const steps=(S.kb&&S.kb.model_steps)||[];
-  return `<div class="panel"><h2>Start here</h2>
+  return `<div class="n-card n-plain n-doc"><h2 id="h-start">Start here</h2>
     <p class="small" style="max-width:90ch">Colgate Anomaly Detection checks a toothpaste batch from the files the plant system exports. It tells you three things: <b>is the quality going to be OK</b>, <b>did anything go wrong on the way</b>, and <b>where should you look first</b>.</p>
     <div class="how3" style="margin-top:12px">
       <div class="how"><span class="n">1</span><b>Upload</b><span class="t">Press <b style="display:inline;font-size:inherit">Upload batch</b> at the top right and add the files of one batch.</span></div>
       <div class="how"><span class="n">2</span><b>Read the summary</b><span class="t"><a href="#result">Batch result</a> shows the lab result next to the prediction, for pH and for specific gravity (SG).</span></div>
       <div class="how"><span class="n">3</span><b>Look at the findings</b><span class="t"><a href="#anomalies">Problems found</a> lists the quality and the timing problems, most important first.</span></div></div>
-    <h3 style="margin-top:20px">What the colours and words mean</h3>
+    <h3 id="h-colours" style="margin-top:20px">What the colours and words mean</h3>
     <div class="tablewrap" style="margin-top:8px"><table><tbody>
       <tr><td style="width:190px"><span class="pill normal"><i></i>Success</span></td><td>The batch is finished, pH and SG are inside the allowed range and no quality anomaly was found.</td></tr>
       <tr><td><span class="pill warning"><i></i>In progress</span></td><td>The batch is not finished yet; the result is decided when all 14 steps are done.</td></tr>
@@ -5139,10 +5452,10 @@ function helpHtml(){
       <tr><td><span class="tag doc">Recipe rule</span> <span class="tag stat-ev">Unusual vs past batches</span></td><td>Why something was flagged: a limit written in the recipe was crossed · or the reading is different from normal good batches (unusual, not proven to be a fault).</td></tr>
       <tr><td><b>Simple</b> / <b>Expert</b></td><td>The switch at the top right. <b>Simple</b> shows plain words only. <b>Expert</b> adds every technical table, model figure and source reference.</td></tr>
     </tbody></table></div>
-    <div class="tech"><h3 style="margin-top:20px">The analysis pipeline</h3>
+    <div class="tech"><h3 id="h-pipeline" style="margin-top:20px">The analysis pipeline</h3>
     <div class="steps" style="margin-top:12px">${steps.map((s,i)=>`<div class="step"><span class="n">${i+1}</span><b>${esc(s.title)}</b><span>${esc(s.text)}</span></div>`).join('')}</div></div>
     <div class="grid2" style="margin-top:18px">
-      <div><h3>Glossary</h3><ul class="small" style="margin:8px 0 0 18px;padding:0">
+      <div><h3 id="h-glossary">Glossary</h3><ul class="small" style="margin:8px 0 0 18px;padding:0">
         <li><b>Batch</b> — one 5,200 kg lot of toothpaste, made in 14 steps over about five hours.</li>
         <li><b>Estimate / prediction</b> — what the system expects the final pH and SG to be, worked out from what has happened in the batch so far.</li>
         <li><b>Lab result</b> — what the laboratory actually measured on the finished paste. It always has the final word.</li>
