@@ -2094,7 +2094,9 @@ function renderCtx(){
 const CRUMBS = {login:'Log in',home:'Home',result:'Batch result',anomalies:'Anomaly Detection',phases:'The 14 production steps',list:'Batch performance list',help:'Help',twin:'Live view',predict:'Prediction details',validation:'File check',history:'Past batches',model:'Model details'};
 const SUBS = {home:'Colgate Anomaly Detection',result:'What the lab measured and what the system predicted',anomalies:'Quality anomaly detection and time anomaly detection for this batch',phases:'Point at a step to zoom in · click it to open the details',list:'All batches side by side: result, quality, problems and timing',help:'What the words, numbers and colours mean',twin:'Where the batch is now and the quality the system expects',predict:'Accuracy tables and the reasons behind the prediction',validation:'Which files were read and what was wrong in them',history:'Every upload: open it, delete it or use it for fine-tuning',model:'Accuracy of the prediction models, for data scientists'};
 function render(){
-  document.body.classList.toggle('quiet', !!S.quiet);
+  const pageKey = S.route === 'anomalies' ? 'anomalies/' + S.filt.cat : S.route;
+  S.calm = !!S.quiet || pageKey === S.pageKey;   // a redraw of the page that is open (play back, step slider, step boxes, live update): no entrance effects
+  document.body.classList.toggle('quiet', S.calm);
   renderNav(); renderCtx();
   $('#crumb').textContent = CRUMBS[S.route]||'Home';
   $('#crumbsub').textContent = SUBS[S.route]||'';
@@ -2122,15 +2124,14 @@ function render(){
   document.body.classList.toggle('on-landing', ldPage);
   document.body.classList.toggle('ai-hide', S.static || S.route === 'login' || ldPage);   // no chat on the home and login pages
   if(ldPage && S.ai && S.ai.open && $('#aiPanel')) aiClose();                              // going there closes it
-  const pageKey = S.route === 'anomalies' ? 'anomalies/' + S.filt.cat : S.route;   // a new page fades in (not on a live update or during the landing swipe)
-  if(pageKey !== S.pageKey){ S.pageKey = pageKey; if(!S.quiet && !STILL && !ldPage){ c.classList.remove('pg-in'); void c.offsetWidth; c.classList.add('pg-in'); } }
+  if(pageKey !== S.pageKey){ S.pageKey = pageKey; if(!S.calm && !STILL && !ldPage){ c.classList.remove('pg-in'); void c.offsetWidth; c.classList.add('pg-in'); } }   // a new page fades in
   afterRender();
 }
 /* ---------- post-render interactions: count-up numbers, scroll reveal, cards one after the other, animated bars ---------- */
 const ENTER_SEL = '#content > .guide, #content > .banner, #content > .bhead, #content > .strip, #content .qgrid > .qcard, #content .ktabs > .ktab, #content .sgrid > .stile, '
   + '#content .fnds > .prow, #content .pstrip > a, #content .anom-grid > .anom, #content .kpis > .kpi, #content .tchart > .trow, #content .stage-strip > .ss, #content .tt-panel, #content > .tt-advisor-deck';
 function afterRender(){
-  const reduce = STILL || S.quiet;   // S.quiet: a live update redraws the page without the entrance animations
+  const reduce = STILL || S.quiet || S.calm;   // a live update or a redraw of the open page comes without the entrance animations
   // count-up on big numbers
   document.querySelectorAll('.stat .v, .kpi .val, .gz .v, .qbox .v, .ktab .n, .pstrip .n').forEach(el => {
     if(el.dataset.counted || reduce) return; el.dataset.counted='1';
