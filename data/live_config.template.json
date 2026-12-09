@@ -1,0 +1,26 @@
+{
+  "_comment": "Colgate CDC Twin - AVEVA InBatch Live Connection Configuration Template",
+  "kind": "mssql",
+  "server": "YOUR_PLANT_SQL_SERVER_HOST_OR_IP",
+  "port": "1433",
+  "database": "InBatchHistory",
+  "auth": "sql",
+  "user": "cdc_twin_reader",
+  "driver": "ODBC Driver 17 for SQL Server",
+  "encrypt": false,
+  "trust_cert": true,
+  "schema": "dbo",
+  "tables": {
+    "batch": "BatchIdLog",
+    "in": "MaterialInput",
+    "out": "MaterialOutput",
+    "process": "ProcessVar",
+    "detail": "BatchDetail",
+    "time": ""
+  },
+  "poll_seconds": 60,
+  "watch": 3,
+  "lookback_hours": 0,
+  "enabled": false,
+  "timeout": 8
+}

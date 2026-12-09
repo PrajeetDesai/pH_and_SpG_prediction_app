@@ -1,282 +1,382 @@
-# CDC Batch Twin — phase-wise prediction of final pH & specific gravity
+# Colgate Anomaly Detection — pH & SG prediction for toothpaste batches
 
-A runnable digital twin for the 5,200 kg Colgate Dental Care (CDC) compounding train (T-133 gel kettle → T-153 Liyuan
-vacuum mixer → T-141 drop tank). **Quick start: Windows `run.bat`, macOS/Linux `./run.sh` — see `START_HERE.md`.**
+A web dashboard that predicts the **final pH** and the **final specific gravity (SG)** of a Colgate Dental Care (CDC)
+toothpaste batch **while the batch is still being made**, and points out **quality and time anomalies** step by step.
 
-Upload the MES step export of a running batch as a ZIP and get, for every phase completed so far:
+It follows the 5,200 kg CDC compounding train (T-133 gel kettle → T-153 Liyuan vacuum mixer → T-141 drop tank) through
+its 14 ISA-88 production steps. You upload the batch export from the plant's MES (or connect the MES database directly);
+after every finished step the system predicts the final quality, shows how sure it is, and compares the batch with the
+plant's ideal batch.
 
-* predicted **final pH** and **final specific gravity** with 90 % / 50 % intervals, the documented physics prior next to
-  the ML value, and the top drivers of the prediction;
-* the batch's position in the 14-phase ISA-88 sequence, progress %, and the equipment schematic in its current state;
-* a **Golden Batch comparison** (robust z and P05–P95 position of every phase variable, documented bands shown separately);
-* **quality / time / process anomalies**, each with phase, observed, expected, severity, evidence level (documented rule ·
-  statistical · data quality), reason, recommended investigation and source document;
-* actual-vs-predicted evaluation once the in-process pH / SG checks are present or entered;
-* a **plant calibration** that learns from every real batch with a known result (leave-one-out, shrunk), a **history**
-  of all uploads with charts, an animated **processing walk** through the 14 phases with real compute times, and
-  illustrated, plain-language **phase pages** for people who do not know the process.
+![Batch result page](docs/screenshots/v6_result.png)
 
-> **Training data — read `docs/MODEL_CARD.md`.** The shipped models are trained on the real MES export of 1,466
-> batches (June–September 2026) with measured final pH / SG, validated by batch-grouped CV, a chronological hold-out and an
-> independent 15-batch test set. Besides the step records the models use the **recent plant history** (measured results of the
-> preceding batches), which carries the slow raw-material / probe drift the step data cannot see. Retraining is one command (below).
+---
 
-![dashboard](docs/screenshots/v4_twin.png)
+## Contents
 
-## 1. Install & run
+1. [Features](#features)
+2. [Screenshots](#screenshots)
+3. [Technologies](#technologies)
+4. [Installation](#installation)
+5. [Running the application](#running-the-application)
+6. [How it works](#how-it-works)
+7. [Pages of the dashboard](#pages-of-the-dashboard)
+8. [Upload format](#upload-format)
+9. [Live database](#live-database)
+10. [Login](#login)
+11. [AI assistant C.A.D.I.](#ai-assistant-cadi)
+12. [Model and accuracy](#model-and-accuracy)
+13. [Retraining on your own history](#retraining-on-your-own-history)
+14. [Tests](#tests)
+15. [Project layout](#project-layout)
+16. [Design notes](#design-notes)
 
-| | |
+---
+
+## Features
+
+**Prediction**
+- Final **pH** and **SG** predicted after every one of the 14 steps, with a likely range (90 % interval).
+- A documented **physics prior** next to the machine-learning value, and the **top drivers** of each prediction.
+- **Plant calibration** that learns from every real batch with a known lab result (leave-one-out, shrunk), so the
+  predictions follow slow drift in raw materials and probes.
+- **Actual vs predicted**: enter the lab result and the batch is re-evaluated, with the error shown step by step.
+
+**Anomaly detection**
+- **Quality anomalies**: ingredient amounts, temperatures, vacuum and the predicted pH / SG, each compared with the
+  plant's ideal batch and given a score (100 or more = anomaly, 50–99 = worth a look).
+- **Time anomalies**: how long each step took compared with the ideal batch.
+- Rule-based checks from the recipe documents (limits, interlocks) and **data-quality** checks on the export itself,
+  each with its evidence level, so "statistically unusual" is never shown as a confirmed fault.
+
+**Dashboard**
+- **Batch result** with pH / SG gauges, the verdict (success / fail) and "What to look at first".
+- **Live view**: a drawing of the plant's tanks with the batch moving through them, a 14-step rail and **play back**
+  of the batch step by step.
+- **The 14 steps**: an illustrated, plain-language page for every step, for people who do not know the process.
+- **Batch performance list** and **history** of every upload, with search, charts and re-analysis.
+- Upload of a ZIP, Excel or CSV export (drag and drop, several files, or a whole plant history at once).
+- Direct connection to the plant's **MES database** (SQL Server through ODBC), read-only.
+- **C.A.D.I.**, an AI chat that answers questions about the stored batches and about files added to the chat.
+- Optional **login** with admin and user roles.
+- Dark and light theme, works on desktop, tablet and phone, runs fully offline (fonts and icons are local).
+
+## Screenshots
+
+| Home | Live view |
+|---|---|
+| ![Home](docs/screenshots/v6_home.png) | ![Live view](docs/screenshots/v6_live_view.png) |
+| **Quality anomalies** | **Manage past batches** |
+| ![Quality anomalies](docs/screenshots/v6_anomalies.png) | ![History](docs/screenshots/v6_history.png) |
+
+## Technologies
+
+| Part | Technology |
+|---|---|
+| Language | Python 3.10 or newer (developed on 3.12) |
+| Web server / API | Flask |
+| Data processing | pandas, NumPy, openpyxl (Excel) |
+| Machine learning | scikit-learn (ridge, random forest, gradient boosting, monotonic-constrained gradient boosting), joblib |
+| Storage | SQLite (`data/history.db`) for uploads, results and lab values |
+| Live database | pyodbc (SQL Server through ODBC Driver 17 / 18) |
+| AI assistant | Anthropic Claude API (`anthropic` SDK) · local Ollama model as fallback · faster-whisper (speech-to-text) · Pillow (images) |
+| Front end | one single-page app (`app/static/index.html`): plain JavaScript, inline SVG charts, no build step, no CDN needed |
+| Fonts and icons | Inter, Space Grotesk, JetBrains Mono (served locally, SIL Open Font Licence) · Lucide icons (ISC) |
+| Tests | pytest |
+
+## Installation
+
+You need **Python 3.10 or newer** and **Git**.
+
+```bash
+git clone https://github.com/prajeet-desai-ssm/pH_and_SpG_prediction_app.git
+cd pH_and_SpG_prediction_app
+```
+
+**Easiest — one-click launchers** (they do the installation for you, see the next section).
+
+**Manual installation**
+
+```bash
+python -m venv .venv
+# Windows
+.venv\Scripts\activate
+# macOS / Linux
+source .venv/bin/activate
+
+pip install -r requirements.txt
+```
+
+`requirements.txt` holds everything. Some packages are only needed for one feature, and the dashboard works without them:
+`pyodbc` (live database), `anthropic` (Claude in the chat), `pillow` and `faster-whisper` (pictures, audio and video in
+the chat). `faster-whisper` downloads its speech model (about 460 MB) the first time an audio file is added to the chat.
+
+The trained models are included in `models/`, so no training is needed before the first start.
+
+## Running the application
+
+| System | How |
 |---|---|
 | Windows | double-click **`run.bat`** |
 | macOS / Linux | **`./run.sh`** |
-| manually | `python -m venv .venv` · activate · `pip install -r requirements.txt` · `python app/server.py` |
+| Manually | activate `.venv`, then `python app/server.py` |
 
-Python ≥ 3.10. The launchers create `.venv`, install the requirements, train the models only if `models/` is empty, and
-open **http://127.0.0.1:8050**. Trained artifacts are included, so the first start is quick. Everything runs offline
-(the page tries two Google fonts and falls back to system fonts).
+The launchers create `.venv`, install the requirements, train the models only if `models/cdc_models.joblib` is missing,
+start the server and open **http://127.0.0.1:8050** in the browser. Close the window (or press Ctrl+C) to stop it.
 
-## 2. Pages
+On the first start a new, empty history database (`data/history.db`) is created with the bundled reference batches.
+Click **Upload batch** and choose one of the sample files to see a full analysis.
 
-| Page | What it shows |
+**Server options**
+
+| Option | Default | Meaning |
+|---|---|---|
+| `--port` | `8050` | port of the web server |
+| `--host` | `127.0.0.1` | `0.0.0.0` makes the dashboard reachable from other computers and phones on the network (the firewall must allow the port; turn the login on first) |
+| `--db` | `data/history.db` | history database |
+| `--models` | `models/` | folder with the trained models |
+| `--no-browser` | off | do not open the browser |
+| `--debug` | off | Flask debug mode |
+
+Example: `python app/server.py --port 8052 --no-browser`
+
+**Environment variables (all optional)**
+
+| Variable | Use |
 |---|---|
-| Home | purpose, animated process train, latest result, calibration/history counters, the 8 analysis steps |
-| Analyse a batch | drag-and-drop upload or a bundled sample → processing overlay that walks phase 1 → 14 with the real compute time of each step |
-| Live twin | stateful schematic (vessel fill = mass charged, active vessel, live transfer lines), 14-phase rail with operative durations, predicted pH/SG tiles with spec bars and 90 % bands, trend by phase, replay |
-| Predictions | drivers of the prediction (with documented directions), actual vs predicted by phase, entry of measured results, plant-calibration state |
-| Anomalies · Golden comparison · Data validation | for the current batch |
-| All 14 phases → Phase n | illustrated page per phase: what happens / why it matters / what can go wrong, recipe, interlocks, the batch's values vs documented bands, phase anomalies, golden rows |
-| History | every upload: time, file, batch, phase, progress, predictions with bands, actuals, anomaly counts, status; charts of predicted vs actual; reopen, enter actuals, include/exclude from calibration, delete |
-| Model & validation | model card: per-phase accuracy of the selected model vs baselines and the physics-constrained model, interval kind and coverage, monotonic constraints, calibration |
-| How it works | the 8 steps, glossary, upload format, running locally |
+| `ANTHROPIC_API_KEY` | key for Claude in the chat |
+| `LLM_PROVIDER` | `auto` (default), `anthropic`, `ollama` or `offline` |
+| `OLLAMA_MODEL` | local model for the chat, default `llama3.2:3b` |
+| `CDC_LIVE_PASSWORD` | password of the live-database login, for an automatic start |
 
-Command line, no server:
+**Command line, without the server**
 
 ```bash
 python scripts/predict_zip.py data/sample_upload/sample_real_batch_04267.zip
 python scripts/predict_zip.py my_batch.zip --json result.json --actual-ph 9.72 --actual-sg 1.619
 ```
 
-## 3. Upload format
+## How it works
 
-A ZIP (or a single `.xlsx` / `.csv`) with one or more batch exports in the layout of `Batch_04267_Timings`:
+```mermaid
+flowchart LR
+    A["Batch export<br/>ZIP · Excel · CSV"] --> C["1. Read and check"]
+    B[("Plant MES database")] --> C
+    C --> D["2. Map records to<br/>the 14 steps"]
+    D --> E["3. Features per step<br/>+ recent plant history"]
+    E --> F["4. Predict final pH and SG<br/>+ likely range"]
+    D --> G["5. Anomaly detection<br/>vs the ideal batch"]
+    F --> H[("History<br/>SQLite")]
+    G --> H
+    H --> I["Dashboard"]
+    H --> J["C.A.D.I. chat"]
+```
+
+1. **Read and check** (`cdc_twin/ingest.py`) — the upload is opened safely (path traversal and zip bombs are refused),
+   every table is recognised by its columns, and the data is checked for broken timestamps, duplicates and missing values.
+   The live database gives the same tables (`cdc_twin/livedb.py`), so both ways in share one analysis.
+2. **Map to the 14 steps** (`cdc_twin/phase_mapping.py`) — every MES record is placed in one of the 14 ISA-88 steps;
+   the batch status (finished or running) and the progress are worked out.
+3. **Features** (`cdc_twin/features.py`) — for step *k* only records of steps 1…*k* are used (no look into the future).
+   The measured results of the preceding batches are added, because they carry the slow raw-material and probe drift.
+4. **Predict** (`cdc_twin/predict.py`, `cdc_twin/model.py`) — the model of the current step predicts the final pH and SG
+   with a 90 % interval. The documented physics (`cdc_twin/physics.py`) is shown next to it, and the plant calibration
+   (`cdc_twin/calibration.py`) corrects the remaining offset.
+5. **Anomalies** (`cdc_twin/ttanomaly.py`, `cdc_twin/anomaly.py`, `cdc_twin/golden.py`) — every value and every step time
+   is compared with the plant's ideal batch (`models/tt_baseline.json`) and scored; the recipe rules and data-quality
+   checks are added.
+6. **Store and show** (`cdc_twin/history.py`, `app/server.py`) — the result is stored in the SQLite history and shown in
+   the dashboard. The chat reads the same stored results through read-only tools.
+
+The analysis runs as a background job; the page follows its progress step by step.
+
+## Pages of the dashboard
+
+| Page | What it shows |
+|---|---|
+| Home | what the system does, the latest batch with its pH / SG gauges, a way to start |
+| Batch result | verdict, lab result vs prediction for pH and SG, number of anomalies, confidence, "What to look at first" |
+| Anomaly Detection | **Quality anomalies** and **Time anomalies**: biggest deviations, a full table with score, ideal and difference |
+| The 14 steps | one page per step: what happens, why it matters, what can go wrong, the batch's values |
+| Live view | plant drawing with the tanks, step rail, pH / SG gauges, how the prediction changed, play back |
+| Prediction details | drivers of the prediction, actual vs predicted by step, entry of lab results, calibration |
+| Batch performance list | all batches with their results, filters and search |
+| Manage past batches | every upload: re-open, enter lab values, include / exclude from calibration, delete |
+| File check | files, column mapping and data-quality checks of the upload |
+| Model details | model card: accuracy per step, intervals, calibration |
+| Help | the steps explained, a glossary, the upload format |
+
+## Upload format
+
+A ZIP (or a single `.xlsx` / `.csv`, or several tables together) with one or more batch exports in the layout of
+`Batch_04267_Timings`:
 
 | Step | Unit Code | Unit / Equipment | Procedure (Phase/Material) | Operation | Category | Start Time | End Time | Duration (min) | Target | Actual | Actual 2 | UOM | Stage # |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 
-* Header aliases are recognised (`Batch ID`, `Start`, `Setpoint`, `Value`, … see `cdc_twin/ingest.py::ALIASES`).
-  Required: a unit code or name, the step/material column, start time and actual.
-* Batch id from a `Batch ID` column, a title row like `… Batch 04267 (Train INOCM3, Lot …)`, the sheet name or the file name.
-* Train-1 tags (T-131…) and Train-3 MES codes (M3331 / T-331…) are both understood.
-* Unsupported files are listed as *ignored*; unsafe ZIP members (path traversal, zip bombs) are rejected. There is no limit on
-  the number of files or the size of an upload: a whole plant history can be uploaded as one ZIP.
-* MES exports (one folder per batch with `Batch Raw Details-*.csv` and `Batch Time Detail-*.csv`) are understood directly.
-  A zipped export folder (one folder around all the batch folders) is split into its batches; every batch gets its own
-  History entry. On the plant PC this takes about 3 s per batch, so a 1,484-batch export takes a bit over an hour.
-* An upload that gives no batch keeps no copy of its file. `python scripts/compact_history.py` lists older failed
-  uploads that still hold one; `--delete` removes them and shrinks `data/history.db`. Deleting an upload on the
-  History page gives its space back too.
-* A running batch is simply an export truncated at the current time (records still running have no end time).
+- Header aliases are recognised (`Batch ID`, `Start`, `Setpoint`, `Value`, … see `cdc_twin/ingest.py::ALIASES`).
+  Required: a unit code or name, the step / material column, start time and actual.
+- Batch id from a `Batch ID` column, a title row like `… Batch 04267 (Train INOCM3, Lot …)`, the sheet name or the file name.
+- Train-1 tags (T-131…) and Train-3 MES codes (M3331 / T-331…) are both understood.
+- MES exports (one folder per batch with `Batch Raw Details-*.csv` and `Batch Time Detail-*.csv`) are read directly. A
+  zipped export folder is split into its batches, and every batch gets its own history entry (about 3 s per batch).
+- There is no limit on the number of files or the size of an upload.
+- A running batch is simply an export cut off at the current time (records still running have no end time).
+- Unsupported files are listed as *ignored*.
 
-Sample uploads in `data/sample_upload/`:
+**Sample uploads** in `data/sample_upload/`:
 
-| file | what it shows |
+| File | What it shows |
 |---|---|
-| `sample_real_batch_04267.zip` | the real complete batch from the attachments (pH 9.78, SG 1.62) |
+| `sample_real_batch_04267.zip` | a real complete batch (pH 9.78, SG 1.62) |
 | `sample_synthetic_complete.zip` | a synthetic complete batch with in-process checks |
-| `sample_in_progress_phase6.zip` | a batch stopped during gel cooking (phases 7–14 pending) |
+| `sample_in_progress_phase6.zip` | a batch stopped during gel cooking (steps 7–14 pending) |
 | `sample_in_progress_phase11.zip` | a batch stopped after SLS dosing |
 | `sample_multi_batch.zip` | three batches at different stages in one ZIP (xlsx + csv + an ignored txt) |
-| `sample_bad_data.zip` | broken timestamps, duplicates, a missing silicate actual, an unmappable csv, a png |
+| `sample_bad_data.zip` | broken timestamps, duplicates, a missing silicate value, an unreadable csv, a png |
 
-## 3b. Live database (second way in)
+## Live database
 
-Besides uploading files, the dashboard can read the batches straight from the plant's MES batch-history database and
-predict while a batch runs: **Upload batch → Live database**.
+Besides uploads, the dashboard can read batches straight from the plant's MES batch-history database and predict while
+a batch runs: **Upload batch → Live database**.
 
-* **What it reads** — the same five tables that are in an export: batch header (`BatchIdLog`), material charges
-  (`MaterialInput`), transfers (`MaterialOutput`), process parameters (`ProcessVar`) and the event log (`BatchDetail`).
-  Table names, schema and the check interval can be changed under *Advanced*. Column names are matched loosely
-  (`Unit_or_Connection` = `UnitOrConnection`, `Action_CD` stands in for `Code`, …).
-* **How** — `cdc_twin/livedb.py` turns the rows back into the export CSV files, so a live batch goes through exactly
-  the same analysis as an upload (models and rules unchanged). The newest batches (default 3) are checked every
-  60 s; a batch is analysed again only when its tables changed, and it keeps **one** history entry that is updated in
-  place. The open batch page refreshes by itself.
-* **Connection** — SQL Server through ODBC (`pyodbc`, ODBC Driver 17/18): Windows sign-in (recommended) or a SQL
-  login; or any database through an ODBC connection string. Ask IT for a **read-only** login (`db_datareader`): the
-  dashboard only sends the `SELECT` statements written in `livedb.py`, but the database decides what a login may do.
-* **Password** — never written to disk (`data/live_db.json` holds the settings without it). It is kept in memory while
-  the server runs; for an automatic start after a restart set the environment variable `CDC_LIVE_PASSWORD`.
-* **Safety** — table / column names are checked and quoted, values are passed as parameters, and the live endpoints
-  refuse requests sent by other web sites.
-* **Demo** — *Database: Demo database → Start the live demo* copies real batches from the history into
-  `data/live_demo.db` and plays one of them as if it were running now (also `python scripts/live_demo_db.py build|play`).
-* The plant system's *Phase timings* summary is not part of the MES database; without it the prediction differed by at
-  most 0.011 pH and 0.001 SG on four test batches (it can be mapped too if the database has it).
+- **What it reads** — the five tables of an export: batch header (`BatchIdLog`), material charges (`MaterialInput`),
+  transfers (`MaterialOutput`), process parameters (`ProcessVar`) and the event log (`BatchDetail`). Table names, schema
+  and the check interval can be changed under *Advanced*; `data/live_config.template.json` shows all settings.
+- **How** — the rows are turned back into export files, so a live batch goes through exactly the same analysis as an
+  upload. The newest batches (default 3) are checked every 60 s, and a batch is analysed again only when its data changed.
+- **Connection** — SQL Server through ODBC (`pyodbc`, ODBC Driver 17 / 18), with Windows sign-in or a SQL login, or any
+  database through an ODBC connection string. Use a **read-only** login (`db_datareader`).
+- **Password** — never written to disk; kept in memory while the server runs, or set `CDC_LIVE_PASSWORD`.
+- **Demo** — *Database: Demo database → Start the live demo* plays a stored batch as if it were running now
+  (also `python scripts/live_demo_db.py build|play`).
 
-## 3c. Login
+## Login
 
-The login is **off until the first account exists**, so the dashboard opens as before. To turn it on, open the
-dashboard **on the server computer itself** and click **Log in → Create the admin account**. After that, every page and
-every `/api` call needs a login, and the admin adds the other people under their own name in the top bar.
+The login is **off until the first account exists**. To turn it on, open the dashboard **on the server computer itself**
+and click **Log in → Create the admin account**. After that every page and every `/api` call needs a login.
 
-* **Roles** — `admin`: everything, plus the accounts, the live-database settings and deleting batches. `user`:
-  everything else.
-* **Storage** — `data/users.json`, next to the history database, holds the accounts. A password is stored only as a
-  salted PBKDF2-SHA256 hash. `data/session.key` signs the login cookie, which is HttpOnly and SameSite=Lax. With
-  *Keep me logged in* the cookie lasts 30 days; without it, it lasts until the browser closes.
-* **Safety** —
-  * A new password or a removed account ends that account's open sessions.
-  * After 5 wrong passwords, logins from that address and for that name wait 60 s.
-  * Other web sites cannot post to the dashboard.
-  * The first account can only be made from the server computer (127.0.0.1).
-* **Forgot the admin password / manage from the command line** (on the server computer):
+- **Roles** — `admin`: everything, plus accounts, live-database settings and deleting batches. `user`: everything else.
+- **Storage** — `data/users.json` (passwords only as salted PBKDF2-SHA256 hashes); `data/session.key` signs the
+  HttpOnly, SameSite=Lax login cookie. Both files are created locally and are not part of the repository.
+- **Safety** — 5 wrong passwords lock that address and name for 60 s; other web sites cannot post to the dashboard; the
+  first account can only be made from the server computer.
+- **Command line** (on the server computer):
   `python scripts/users.py list | add <name> [--admin] | reset-password <name> | make-admin <name> | remove <name> | off`
-  (`off` removes all accounts, which switches the login off again).
 
-## 3d. AI assistant C.A.D.I. (chat)
+## AI assistant C.A.D.I.
 
-The green **Ask C.A.D.I.** button at the bottom right opens a chat with C.A.D.I. (Colgate Anomaly & Digital-twin Intelligence). It answers questions about the stored batches, this
-website and the project, and about files that are added to the chat.
+**C.A.D.I.** (Colgate Anomaly & Digital-twin Intelligence) is the chat behind the **Ask C.A.D.I.** button. It answers
+questions about the stored batches, the dashboard and the project, and about files added to the chat.
 
-* **How it answers** — it uses Claude Opus 5.5 (`claude-opus-5-5`) through the official `anthropic` SDK, with
-  streaming, adaptive thinking at effort `high`, and the server-side refusal fallback (`fallbacks="default"`).
-  * The system prompt holds the rules against guessing, the website's own rules (verdict, anomaly
-    score), START_HERE, this README and the 14 steps. It is prompt-cached.
-  * Every number about a batch comes from read-only tools that run on this server over the history database, the
-    same stored results the pages show: `list_batches`, `get_batch`, `get_anomalies`, `get_step`,
-    `compare_with_ideal`, `get_overview`, `get_model_accuracy` and `lookup_reading`.
-  * When the data does not hold the answer, it says so. It cannot change anything in the dashboard.
-* **Files** (📎, drag and drop, or paste) — the files are read on the server (`cdc_twin/chatfiles.py`):
-  * Pictures go to Claude as images; large or unusual formats are converted or scaled down first.
-  * PDF goes as a document.
-  * Word `.docx`, PowerPoint `.pptx`, Excel, CSV, JSON, code and text go as their text.
-  * ZIP is opened and the files inside are read.
-  * **Audio** becomes a transcript with time stamps. The transcript is made locally by `faster-whisper` (model
-    "small", about 460 MB, downloaded once to `data/speech_model/`), so the sound itself never leaves the server.
-  * **Video** becomes 12 still frames plus a transcript of its sound.
-  * Old `.doc`/`.ppt` files and programs are refused with a reason. A file that is too long is cut, and the chat
-    says so.
-* **API key** — set the environment variable `ANTHROPIC_API_KEY` on the server, for example
-  `setx ANTHROPIC_API_KEY sk-ant-...`, then restart. Alternatively an admin can paste the key in the chat window (⚙).
-  A pasted key is kept in memory only, never written to disk. When the login is off, only the server computer
-  itself can set the key.
-* **Privacy** — the question, the parts of the batch data the answer needs, and the added files (or their text) are
-  sent to Anthropic's API. The chat window says so. Conversations stay in the server's memory for at most 6 hours
-  of no use.
-* **Without an Anthropic key** (`cdc_twin/chatlocal.py`) — the order is: Anthropic (when a key is set), then the local
-  Ollama model at `localhost:11434`, then offline. Set the order with `LLM_PROVIDER=auto|anthropic|ollama|offline` and
-  the local model with `OLLAMA_MODEL`. The default local model is `llama3.2:3b`; `-cloud` models are never used.
-  * Fixed questions are always answered by code from the stored data, whichever brain is chosen: batch result,
-    failed batches, pH/SG range, anomalies, step info, greetings, and the dashboard's own words (quality / time
-    anomaly, likely range, verdict, pH, SG, the 14 steps).
-  * Every other question goes to the model, in any language; the answer is always in English. Facts about the plant
-    come only from the stored data ("This is not in the data." otherwise); general questions are answered from the
-    model's own knowledge.
-  * The local model gets the data as short sentences, not JSON. The open batch always comes first, and the model reads
-    it ahead when the chat window opens (and once at server start). Ollama keeps the start of the last prompt in
-    memory, so only the new question has to be read.
-  * On Windows the dashboard puts Ollama's engine (`llama-server.exe`) at below-normal priority while it works. Ollama
-    starts it above normal, and on a PC with no graphics card that froze the browser (clicks, the chat's close
-    button, the page swipe) until the answer was done. Set `OLLAMA_PRIORITY=keep` to leave the priority alone.
-  * With Ollama nothing leaves this computer.
-  * On this server's CPU (Xeon X3430, no AVX) the model reads about 3 words per second and writes about 1.5.
-    * A question about the open batch or a general question: the first words come after about 5–20 s.
-    * A question about another batch: about 2 minutes, because that batch's data must be read first.
-  * `qwen3:4b` was tried first and dropped: it wrote its reasoning into the answer.
-* **Guards** — the chat needs a login when the login is on. Other web sites cannot use it. Each person sees only
-  their own chats and files.
+- **Brains, in order** — Claude (`claude-opus-5-5`, when `ANTHROPIC_API_KEY` is set) → a local Ollama model at
+  `localhost:11434` (default `llama3.2:3b`) → offline fixed answers. Choose with `LLM_PROVIDER`.
+- **No guessing** — every number about a batch comes from read-only tools over the history database (`list_batches`,
+  `get_batch`, `get_anomalies`, `get_step`, `compare_with_ideal`, …). When the data does not hold the answer, it says so.
+  Common questions (batch result, failed batches, anomalies, step info) are answered by code from the stored data.
+- **Files** — pictures, PDF, Word, PowerPoint, Excel, CSV, JSON, text and ZIP; audio becomes a transcript made locally
+  by `faster-whisper`, video becomes still frames plus a transcript.
+- **Language** — questions may be in any language; answers are always in English.
+- **Privacy** — with Claude, the question, the batch data the answer needs and the added files are sent to Anthropic's
+  API (the chat window says so). With Ollama nothing leaves the computer. A pasted API key is kept in memory only.
 
-## 4. Interpreting a result
+## Model and accuracy
 
-* **Banner** — data mode (uploaded records, no live feed), which data the models were trained on, and the plant
-  calibration in force (offset and number of real batches; the batch being analysed never calibrates itself).
-* **Batch strip** — current phase, progress (% of the 295-min target cycle, duration-weighted) and the phases completed,
-  anomaly status, prediction reliability (ok / degraded / unreliable with the reason), *Replay phases* (steps through
-  the phases actually present in the upload — no values are fabricated) and a phase slider.
-* **Schematic** — vessels fill with the share of recipe mass charged; the active vessel is outlined; transfer lines are
-  drawn only for transfers in the data (faint = pending). Values printed in the vessels are recorded gate values.
-  Hover a vessel for everything recorded there. The 14-phase rail shows completed ✓ / active / pending, the operative
-  duration vs target, and anomaly dots.
-* **Prediction tiles** — value, 90 % interval, specification bar (green = in spec), the selected model with its
-  cross-validated RMSE / R², the physics prior (pH: 9.65 + 0.082 × silicate deviation once dosed; SG: ρ_ideal × (1 − air))
-  and, when known, the actual value and the error. Before phase 7 the pH tile says it is using the prior because no
-  pH information exists yet — this is intended.
-* **Trend charts** — prediction by phase with the 90 % band and the specification band; the actual value as a dashed line.
-* **Anomalies** — filter by category/severity. *documented rule* = a limit or interlock from the recipe documents;
-  *statistical* = unusual relative to the Golden envelope (not a confirmed fault); *data quality* = problems in the export.
-* **Golden comparison** — every variable through the current phase vs the envelope (median, robust SD, P05–P95) and vs
-  its documented band.
-* **Phase detail** — the phase's objective, materials, interlocks, recorded values, physics state and the prediction drivers.
-* **Actual vs predicted** — enter measured values; the batch is re-evaluated and the error by phase is tabulated.
-* **Data validation** — files, column mapping, data-quality checks, phase-mapping notes and the mapped records.
-* **Model & limits** — the model card tables (also in `docs/MODEL_CARD.md`).
+The shipped models are trained on the real MES export of **1,466 batches (June–September 2026)** with measured final pH
+and SG. For every step and target, mean · physics prior · ridge · random forest · gradient boosting · physics-constrained
+gradient boosting · hybrids are compared by batch-grouped 5-fold cross-validation, and the best is kept. A chronological
+hold-out and an independent test set are reported.
 
-## 5. Retrain on your own history
+Independent test on 15 batches kept out of training (prediction at the end of the batch):
+
+| | pH | SG |
+|---|---|---|
+| Mean absolute error | 0.038 | 0.0022 |
+| RMSE | 0.055 | 0.0030 |
+| RMSE of always predicting the training mean | 0.092 | 0.0037 |
+| Lab results inside the 90 % interval | 87 % | 87 % |
+
+The full model card, with accuracy per step and the known limits, is in [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md).
+
+## Retraining on your own history
 
 ```bash
-python scripts/train.py --data /path/to/history.zip --label "plant-history-2026"   # ZIP, folder of files, folder of MES batch folders
+python scripts/train.py --data /path/to/history.zip --label "plant-history-2026"   # ZIP, folder of files, or folder of MES batch folders
 python scripts/train.py --data /path/to/export_dir --exclude 3533,3597             # keep named batches out of training (test set)
 python scripts/write_model_card.py                                                 # refresh docs/MODEL_CARD.md
 pytest -q tests/
 ```
 
-Training needs ≥ 20 labelled batches (final PHC/SPG records). It builds the feature table (batch × phase), the Golden
-envelope from in-spec batches, trains and compares mean / physics / ridge / random-forest / gradient-boosting /
-physics-hybrid models per phase and target with batch-grouped 5-fold CV plus a chronological hold-out, keeps the best
-by CV RMSE, derives interval quantiles from out-of-fold residuals and reports MAE / RMSE / R² / coverage per phase.
-The batches in `models/training_feature_table.csv` never feed the plant calibration: the model has already seen them, so
-their errors are close to zero and would hide the real bias on new batches.
+Training needs at least 20 batches with final pH / SG records (about 10 minutes). It builds the feature table
+(batch × step), the ideal-batch envelope from in-spec batches, trains and compares the candidate models, derives the
+intervals from out-of-fold errors and writes everything to `models/`. Restart the server afterwards.
 
 To regenerate the synthetic demonstration data: `python scripts/generate_demo_data.py --n 240`.
 
-## 6. Model (v2)
+## Tests
 
-Per phase and target the candidates are: mean · documented-physics prior · ridge · random forest · gradient boosting ·
-**physics-constrained gradient boosting** (monotonic constraints in the documented directions, `model.DOC_DIRECTIONS`) ·
-hybrids (physics prior + ML residual). Selection by batch-grouped 5-fold CV RMSE; chronological hold-out reported.
-Intervals: global OOF residual quantiles or conditional quantile bands, whichever is better calibrated on the hold-out.
-**Plant calibration** (`cdc_twin/calibration.py`): offset = Σ(actual − raw model)/(n+1) from real batches with known
-results, interval widened to the residual spread from n ≥ 3, leave-one-out, synthetic samples excluded. SG actuals are
-compared at the MES 2-decimal resolution (±0.005).
-
-## 7. Project layout
-
-```
-cdc_twin/            python package
-  knowledge.py       14 phases, materials, bands, interlocks, CQAs — every number cites its source document
-  ingest.py          ZIP safety, file discovery, column mapping, data-quality validation
-  phase_mapping.py   MES records → 14 phases, batch status, progress
-  features.py        leakage-safe per-phase features, operative durations, FEATURE_DOC
-  physics.py         documented physics: rho_ideal, SG = rho_ideal(1-eps_air), pH silicate lever, spec checks
-  golden.py          Golden Batch envelope and live comparison
-  anomaly.py         quality / time / process / data-quality anomaly rules
-  model.py           training, batch-grouped validation, constrained GBM, intervals, artifacts, driver attribution
-  calibration.py     adaptive plant calibration from real results (leave-one-out, shrunk)
-  history.py         SQLite history of uploads / results / actuals (data/history.db)
-  explain.py         plain-language phase explanations + illustration parameters
-  predict.py         end-to-end analysis engine with per-phase progress events (used by the app and the CLI)
-  synth.py           synthetic demonstration generator (clearly labelled)
-app/server.py        Flask API (job-based analysis with progress polling, history, calibration) + dashboard
-app/static/index.html  the dashboard: routed single-page app, vanilla JS, inline SVG, no CDN dependency
-app/static/fonts       Inter, Space Grotesk and JetBrains Mono, served locally (SIL Open Font Licence, licence files next to them)
-app/static/vendor      licence of the Lucide icons (ISC) whose drawings are copied into index.html
-run.bat · run.sh · START_HERE.md   one-click start
-scripts/             build_reference.py · generate_demo_data.py · train.py · predict_zip.py · write_model_card.py · screenshot_dashboard.py
-data/raw             the four source workbooks;  data/reference  real batches & capability bands extracted to csv
-data/demo            synthetic history (zip);  data/sample_upload  sample ZIPs
-models/              trained artifacts, metrics, golden envelope, feature docs
-docs/                DATA_INVENTORY.md · PHASE_MAP.md · MODEL_CARD.md · screenshots/
-tests/               pytest suite (ingest, mapping, no-leakage, physics, anomalies, synthetic round-trip, engine)
+```bash
+pytest -q
 ```
 
-## 8. Design notes
+56 tests cover reading and checking uploads, step mapping, no data leakage from future steps, physics, anomalies, the
+synthetic round trip, the analysis engine, the API, login, the live database and the chat.
 
-* **Phase numbering** follows the ISA-88 workbooks (PFD / Criticality / Breakdown); the PDF's numbering is cross-walked
-  in `docs/PHASE_MAP.md`.
-* **No leakage**: features for phase k are computed from records of phases ≤ k only; PHC / SPG are labels, never inputs;
-  training is split by batch, never by row. `tests/test_pipeline.py::test_no_leakage_from_future_phases` enforces it.
-* **Documented vs learned**: only two quantitative relations exist in the sources (0.082 pH/kg silicate; SG = ρ_ideal(1−ε));
-  they are the physics priors. Every other documented effect is a constraint/warning, and its magnitude is learned.
-* **Statistically unusual ≠ fault**: the evidence level is attached to every anomaly and shown in the UI.
-* **Missing data is never silently valid**: missing inputs are listed, the reliability pill degrades, durations of
-  running phases are undefined, and ingest errors make the prediction *unreliable*.
+## Project layout
+
+```
+app/
+  server.py              Flask API (background analysis jobs, history, calibration, live DB, login, chat) + serves the dashboard
+  static/index.html      the dashboard: single-page app, plain JavaScript, inline SVG
+  static/fonts/          Inter, Space Grotesk, JetBrains Mono (local, with licences)
+  static/vendor/         licence of the Lucide icons used in index.html
+cdc_twin/                Python package
+  knowledge.py           14 steps, materials, bands, interlocks, quality attributes, each with its source document
+  ingest.py              upload safety, file discovery, column mapping, data-quality checks
+  phase_mapping.py       MES records → 14 steps, batch status, progress
+  features.py            per-step features without leakage, step durations, feature documentation
+  physics.py             documented physics: ideal density, SG = ρ_ideal (1 − air), pH silicate lever, spec checks
+  model.py               training, batch-grouped validation, constrained gradient boosting, intervals, drivers
+  predict.py             end-to-end analysis engine with progress events (used by the app and the command line)
+  calibration.py         plant calibration from real lab results
+  golden.py              ideal-batch envelope and comparison
+  ttanomaly.py           quality and time anomaly tables, scored against the plant's ideal batch
+  anomaly.py             rule-based quality / time / process / data-quality anomalies
+  history.py             SQLite history of uploads, results and lab values
+  livedb.py              live MES database connection and demo player
+  auth.py                accounts, password hashing, sessions
+  assistant.py           C.A.D.I. with Claude and read-only tools
+  chatlocal.py           C.A.D.I. with a local Ollama model or offline answers
+  chatfiles.py           reading files added to the chat
+  explain.py             plain-language step explanations
+  synth.py               synthetic demonstration data (clearly labelled)
+scripts/                 train.py · predict_zip.py · write_model_card.py · users.py · live_demo_db.py · export_static.py ·
+                         build_tt_baseline.py · reanalyse_history.py · compact_history.py · generate_demo_data.py · …
+models/                  trained models, metrics, ideal-batch baseline, feature table, feature documentation
+data/raw/                the four source workbooks (process flow, step breakdown, criticality, ideal batch)
+data/reference/          real batches and capability bands extracted to CSV
+data/sample_upload/      sample uploads (see above)
+data/demo/               synthetic demonstration history
+docs/                    MODEL_CARD.md · DATA_INVENTORY.md · PHASE_MAP.md · static_preview.html · screenshots/
+tests/                   pytest suite
+run.bat · run.sh         one-click start
+START_HERE.md            short start guide
+```
+
+Not in the repository (created locally): `.venv/`, `data/history.db`, `data/users.json`, `data/session.key`,
+`data/live_db.json`, `data/_uploads/`, `data/speech_model/`.
+
+## Design notes
+
+- **Step numbering** follows the ISA-88 workbooks (process flow / criticality / breakdown); the PDF's numbering is
+  cross-walked in [`docs/PHASE_MAP.md`](docs/PHASE_MAP.md).
+- **No leakage** — features for step *k* come from steps ≤ *k* only; final pH / SG are labels, never inputs; training is
+  split by batch, never by row. `tests/test_pipeline.py::test_no_leakage_from_future_phases` enforces it.
+- **Documented vs learned** — only two quantitative relations exist in the sources (0.082 pH per kg silicate;
+  SG = ρ_ideal (1 − ε_air)); they are the physics priors. Every other documented effect is a constraint or a warning,
+  and its size is learned.
+- **Statistically unusual ≠ fault** — every anomaly carries its evidence level (documented rule · statistical · data quality).
+- **Missing data is never silently valid** — missing inputs are listed, the prediction confidence drops, and reading
+  errors make the prediction *unreliable*.
+- The batches used for training never feed the plant calibration: the model has already seen them, so their errors
+  would hide the real offset on new batches.

@@ -16,6 +16,8 @@ data/speech_model/
 data/*.db
 data/*.db-*
 data/*.json
+# the live-database settings template has no password or server name: keep it
+!data/live_config.template.json
 # backup copies made before earlier changes (git keeps the history from now on)
 *.pre_*
 *.before_*
@@ -23,3 +25,25 @@ models_backup*/
 # personal / scratch files
 .claude/settings.local.json
 scratch_*
+
+# Python build / tool caches
+*.py[cod]
+build/
+dist/
+*.egg-info/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# secrets and local settings (API keys, passwords)
+.env
+.env.*
+*.env
+
+# editors and operating systems
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
