@@ -66,11 +66,12 @@ SYNTHETIC_SAMPLES = {"sample_synthetic_complete.zip", "sample_in_progress_phase6
                      "sample_multi_batch.zip", "sample_bad_data.zip"}
 app = Flask(__name__, static_folder=str(STATIC), static_url_path="/static")
 app.config["MAX_CONTENT_LENGTH"] = 1024 * 1024 * 1024
-ENGINE: Engine | None = None
-HIST: History | None = None
-LIVE: livedb.LiveRunner | None = None
-AUTH: auth.Users | None = None
-CHAT: ai.Assistant | None = None
+# filled in once by create_app(), before the first request, so the handlers below use them directly
+ENGINE: Engine = None  # type: ignore[assignment]
+HIST: History = None  # type: ignore[assignment]
+LIVE: livedb.LiveRunner = None  # type: ignore[assignment]
+AUTH: auth.Users = None  # type: ignore[assignment]
+CHAT: ai.Assistant = None  # type: ignore[assignment]
 JOBS: dict[str, dict] = {}
 LOCK = threading.Lock()
 app.config.update(SESSION_COOKIE_NAME="cdc_session", SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax",
@@ -140,8 +141,8 @@ def auth_setup():
         return _json({"ok": False, "error": "The first account can only be made on the server computer itself."}, 403)
     b = request.get_json(silent=True) or {}
     try:
-        AUTH.add(b.get("name"), b.get("password"), "admin", b.get("display") or "")
-        u = AUTH.verify(b.get("name"), b.get("password"), request.remote_addr or "")
+        AUTH.add(b.get("name") or "", b.get("password") or "", "admin", b.get("display") or "")
+        u = AUTH.verify(b.get("name") or "", b.get("password") or "", request.remote_addr or "")
     except auth.AuthError as ex:
         return _json({"ok": False, "error": str(ex)}, 400)
     _start_session(u, True)
@@ -154,7 +155,7 @@ def auth_login():
         return _json({"ok": False, "error": "Login is not set up yet."}, 400)
     b = request.get_json(silent=True) or {}
     try:
-        u = AUTH.verify(b.get("name"), b.get("password"), request.remote_addr or "")
+        u = AUTH.verify(b.get("name") or "", b.get("password") or "", request.remote_addr or "")
     except auth.AuthError as ex:
         return _json({"ok": False, "error": str(ex)}, 401)
     _start_session(u, bool(b.get("remember")))
@@ -192,7 +193,7 @@ def auth_users():
 def auth_user_add():
     b = request.get_json(silent=True) or {}
     try:
-        AUTH.add(b.get("name"), b.get("password"), b.get("role") or "user", b.get("display") or "")
+        AUTH.add(b.get("name") or "", b.get("password") or "", b.get("role") or "user", b.get("display") or "")
     except auth.AuthError as ex:
         return _json({"ok": False, "error": str(ex)}, 400)
     return _json({"ok": True, "users": AUTH.list()})
@@ -521,16 +522,16 @@ def analyze():
     files = [f for f in request.files.getlist("files") if f and f.filename] or [f for f in [request.files.get("file")] if f and f.filename]
     if not files:
         return _json({"ok": False, "error": "no file in the upload"}, 400)
-    bad = [pathlib.Path(f.filename).name for f in files if not f.filename.lower().endswith(ALLOWED_UPLOAD)]
+    bad = [pathlib.Path(f.filename or "").name for f in files if not (f.filename or "").lower().endswith(ALLOWED_UPLOAD)]
     if bad:
         return _json({"ok": False, "error": f"unsupported file type: {', '.join(bad)} — upload .csv, .xlsx or a .zip"}, 400)
     if len(files) == 1:
         f = files[0]
         return jsonify(job=_start_job(f.read(), pathlib.Path(f.filename or "upload.zip").name, "upload"))
-    zips = [pathlib.Path(f.filename).name for f in files if f.filename.lower().endswith(".zip")]
+    zips = [pathlib.Path(f.filename or "").name for f in files if (f.filename or "").lower().endswith(".zip")]
     if zips:
         return _json({"ok": False, "error": "upload one ZIP on its own, or several CSV / Excel tables together — not both"}, 400)
-    loose = [(pathlib.Path(f.filename).name, f.read()) for f in files]
+    loose = [(pathlib.Path(f.filename or "").name, f.read()) for f in files]
     hint = (request.form.get("batch") or "").strip() or None
     data, name = bundle_files(loose, hint)
     roles = {n: export_role(n, raw) for n, raw in loose}
@@ -543,7 +544,7 @@ def identify():
     out = []
     for f in request.files.getlist("files"):
         raw = f.read()
-        out.append({"name": pathlib.Path(f.filename).name, "size": len(raw), "role": export_role(f.filename, raw)})
+        out.append({"name": pathlib.Path(f.filename or "").name, "size": len(raw), "role": export_role(f.filename or "", raw)})
     return jsonify(files=out, roles={k: {"title": v[0], "export": v[1], "note": v[2]} for k, v in EXPORT_ROLES.items()})
 
 
@@ -596,7 +597,7 @@ def history_delete(uid):
 def history_actual(uid, bid):
     body = request.get_json(force=True) or {}
     name, data = HIST.get_file(uid)
-    if data is None:
+    if data is None or name is None:
         return _json({"ok": False, "error": "the original file of this upload is not stored"}, 404)
     vals = {k: (float(body[k]) if body.get(k) not in (None, "") else None) for k in ("ph", "sg")}
     old = HIST.get_result(uid) or {}
@@ -710,14 +711,14 @@ def live_action(action):
             what = body.get("action")
             path = ROOT / livedb.DEFAULTS["path"]
             if what == "build":
-                if LIVE.demo and LIVE.demo.alive():
+                if LIVE.demo and LIVE.demo.alive() and LIVE.demo.thread:
                     LIVE.demo.stop(); LIVE.demo.thread.join(5)
                 out = livedb.build_demo(HIST, path, int(body.get("n") or 6))
                 return _json({**out, "status": LIVE.status()})
             if what == "play":
                 if not path.exists():
                     livedb.build_demo(HIST, path, 6)
-                if LIVE.demo and LIVE.demo.alive():
+                if LIVE.demo and LIVE.demo.alive() and LIVE.demo.thread:
                     LIVE.demo.stop(); LIVE.demo.thread.join(5)
                 LIVE.demo = livedb.DemoPlayer(path, body.get("log_id"), float(body.get("minutes") or 4)).start()
                 for _ in range(50):        # the page follows the demo batch: wait until its number is known
