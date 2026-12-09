@@ -235,6 +235,21 @@ A ZIP (or a single `.xlsx` / `.csv`, or several tables together) with one or mor
 | `sample_multi_batch.zip` | three batches at different stages in one ZIP (xlsx + csv + an ignored txt) |
 | `sample_bad_data.zip` | broken timestamps, duplicates, a missing silicate value, an unreadable csv, a png |
 
+**Full plant export for testing** — `data/test_batches/CDC_AUG_FROM_3300_TO_4783.zip` (47 MB, 555 MB unpacked) is the
+plant's MES export of batches 03300–04783: 1,484 batch folders from 16 June to 5 September 2026, trains INOCM1 and
+INOCM3, each folder with the batch tables (`Batch Raw Details-*.csv`, `Batch Time Detail-*.csv`, quality and time
+anomaly tables).
+
+- **Test the dashboard** — *Upload batch* → choose the ZIP. Every batch becomes its own history entry; at about 3 s per
+  batch the whole export takes a bit over an hour. To test a few batches, unzip it and upload the CSV files of one batch
+  folder together.
+- **Retrain** — unzip it first, then `python scripts/train.py --data <unzipped folder>/CDC_AUG_FROM_3300_TO_4783 --exclude 3533,3597`.
+  An unzipped export folder is read on all CPUs and the duplicate folders are skipped
+  (see [Retraining](#retraining-on-your-own-history)).
+- **Note** — the shipped models were trained on this export (1,466 batches with a final pH / SG; the batches of the
+  independent test were kept out), so its accuracy on these batches is not an independent test. Folders 03518, 03755
+  and 04454 are copies of 03517, 03754 and 04455; one batch has a pH of 0.0 recorded by mistake.
+
 ## Live database
 
 Besides uploads, the dashboard can read batches straight from the plant's MES batch-history database and predict while
@@ -356,6 +371,7 @@ models/                  trained models, metrics, ideal-batch baseline, feature 
 data/raw/                the four source workbooks (process flow, step breakdown, criticality, ideal batch)
 data/reference/          real batches and capability bands extracted to CSV
 data/sample_upload/      sample uploads (see above)
+data/test_batches/       full plant export of 1,484 batches for testing (ZIP, see above)
 data/demo/               synthetic demonstration history
 docs/                    MODEL_CARD.md · DATA_INVENTORY.md · PHASE_MAP.md · static_preview.html · screenshots/
 tests/                   pytest suite
